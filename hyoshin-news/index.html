@@ -168,6 +168,8 @@
   .stamp.pop{animation:stampPop .5s ease}
   @keyframes stampPop{0%{transform:rotate(-9deg) scale(1.7);opacity:0}60%{transform:rotate(-9deg) scale(.95);opacity:1}100%{transform:rotate(-9deg) scale(1)}}
   .streak-hint{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--ink-faint);margin:0}
+  .streak-sub{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:2px}
+  .streak-sub .streak-hint{flex-basis:auto;margin:0}
 
   /* ── 오늘의 세 소식 ─────────────────── */
   .briefbox{
@@ -451,7 +453,7 @@
   @media print{
     html,body{background:#fff;color:#000}
     body{padding-bottom:0;background-image:none}
-    .topbar,.printbar,.printhint,#view-paper,#view-dict,.sheetpop{display:none !important}
+    .topbar,.printbar,.printhint,#view-paper,#view-dict,#view-board,.sheetpop{display:none !important}
     main{padding:0;max-width:none}
     #view-print{display:block !important}
     .a4-wrap{overflow:visible;border:none;border-radius:0;height:auto !important;background:none}
@@ -469,6 +471,86 @@
     border-radius:16px;padding:9px 13px;font-size:13.5px;color:var(--ink-soft);line-height:1.65;
   }
   .firstnote.on{display:block}
+
+  /* ── 스티커판 ───────────────────────── */
+  #view-board{max-width:480px;margin:0 auto}
+  .board-link{
+    font-family:Jua,sans-serif;font-size:13.5px;color:var(--ink-soft);
+    background:var(--card);border:2px solid var(--rule);border-radius:999px;
+    padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+    line-height:1.3;
+  }
+  .board-link:active{transform:translateY(1px)}
+  .bhead{text-align:center;margin:2px 0 12px}
+  .bhead h2{margin:0 0 3px;font-size:27px;line-height:1.2}
+  .bhead p{margin:0;font-size:13.5px;color:var(--ink-faint);line-height:1.55}
+  .bsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .bsum .c{
+    background:var(--card);border:2px solid var(--rule);border-radius:18px;
+    padding:10px 4px 9px;text-align:center;box-shadow:var(--shadow);
+  }
+  .bsum .n{display:block;font-family:Jua,sans-serif;font-size:27px;line-height:1.1;color:var(--coral)}
+  .bsum .l{display:block;font-size:11.5px;font-weight:800;color:var(--ink-faint);margin-top:2px}
+  .bgoal{
+    background:var(--card);border:2px solid var(--rule);border-radius:18px;
+    padding:11px 13px 12px;margin-bottom:12px;
+  }
+  .bgoal .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font-family:Jua,sans-serif;font-size:14.5px;color:var(--ink-soft)}
+  .bgoal .row span:last-child{font-size:13px;color:var(--coral)}
+  .bgoal .track{
+    height:12px;border-radius:999px;background:var(--paper2);
+    border:1.5px solid var(--rule);margin-top:8px;overflow:hidden;
+  }
+  .bgoal .fill{
+    height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .5s ease;
+  }
+  .bgoal .bnote{font-family:Gaegu,sans-serif;font-size:13.5px;color:var(--ink-faint);margin:7px 0 0;line-height:1.5}
+  .sboard{
+    background:var(--card);border:2px solid var(--rule);border-radius:22px;
+    box-shadow:var(--shadow);padding:13px 11px 14px;margin-bottom:12px;
+  }
+  .sboard .bh{display:flex;align-items:center;justify-content:space-between;margin:0 3px 10px}
+  .sboard .bh b{font-family:Jua,sans-serif;font-weight:400;font-size:16px}
+  .sboard .bh span{font-size:12px;font-weight:800;color:var(--ink-faint)}
+  .sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .scell{
+    position:relative;aspect-ratio:1 / 1;border-radius:16px;padding:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--paper);border:2px dashed var(--rule);
+    font-family:inherit;color:inherit;overflow:hidden;
+  }
+  .scell .no{
+    position:absolute;top:4px;left:6px;font-size:9px;font-weight:800;
+    color:var(--ink-faint);opacity:.75;line-height:1;
+  }
+  .scell .goal{font-size:19px;line-height:1;opacity:.35}
+  .scell.filled{
+    border-style:solid;cursor:default;
+    background:var(--mbg,var(--sun-soft));border-color:var(--mbd,var(--sun));
+  }
+  .scell .em{font-size:23px;line-height:1;transform:rotate(var(--tilt,-5deg))}
+  .scell .dt{margin-top:3px;font-size:9.5px;font-weight:800;color:var(--ink-soft);letter-spacing:-.02em}
+  .scell.jump{cursor:pointer}
+  .scell.jump:active{transform:scale(.95)}
+  .scell.ms{box-shadow:inset 0 0 0 2.5px var(--sun)}
+  .scell .crown{position:absolute;top:2px;right:4px;font-size:12px;line-height:1}
+  .bstamp{
+    width:100%;font-family:Jua,sans-serif;font-size:17px;color:#4A3A27;
+    background:var(--sun);border:2px solid var(--sun-deep);border-radius:18px;
+    padding:13px;cursor:pointer;box-shadow:0 3px 0 var(--sun-deep);margin:1px 0 6px;
+  }
+  .bstamp:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+  .bstamp.done{
+    background:var(--mint);border-color:#2E9C84;color:#1B4B3F;
+    box-shadow:0 3px 0 #2E9C84;cursor:default;
+  }
+  @media (max-width:430px){
+    .tabs{gap:5px}
+    .tabs button{font-size:12px;padding:8px 2px}
+    .tabs button .ico{font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -476,6 +558,7 @@
 <header class="topbar">
   <nav class="tabs" role="tablist" aria-label="신문 화면 고르기">
     <button role="tab" data-view="paper" aria-selected="true"><span class="ico">🐣</span>신문 1면 보기</button>
+    <button role="tab" data-view="board" aria-selected="false"><span class="ico">🏅</span>스티커판</button>
     <button role="tab" data-view="print" aria-selected="false"><span class="ico">🖨️</span>1장 프린트 미리보기</button>
     <button role="tab" data-view="dict" aria-selected="false"><span class="ico">📖</span>국어사전</button>
   </nav>
@@ -501,6 +584,26 @@
     <div class="a4-wrap" id="a4wrap">
       <div class="a4" id="a4"></div>
     </div>
+  </section>
+
+  <!-- ═══════════ 스티커판 ═══════════ -->
+  <section class="view" id="view-board" role="tabpanel">
+    <div class="bhead">
+      <h2>🏅 스티커판</h2>
+      <p>신문을 읽고 도장을 찍을 때마다 스티커가 하나씩 붙어요.</p>
+    </div>
+    <div class="bsum">
+      <div class="c"><span class="n" id="sbTotal">0</span><span class="l">모은 스티커</span></div>
+      <div class="c"><span class="n" id="sbStreak">0</span><span class="l">연속 읽기</span></div>
+      <div class="c"><span class="n" id="sbLeft">10</span><span class="l">다음 목표까지</span></div>
+    </div>
+    <div class="bgoal">
+      <div class="row"><span id="sbGoalText">다음 목표 10개</span><span id="sbGoalCount">0 / 10</span></div>
+      <div class="track"><div class="fill" id="sbFill"></div></div>
+      <p class="bnote" id="sbTip">첫 스티커를 붙여 볼까요?</p>
+    </div>
+    <div id="sbBoards"></div>
+    <button class="bstamp" id="sbStamp" type="button">오늘 신문 도장 찍기</button>
   </section>
 
   <!-- ═══════════ 국어사전 ═══════════ -->
@@ -544,7 +647,7 @@
       dateLabel: "2026년 12월 13일 일요일",
       dateShort: "12월 13일 (일)",
       stampDate: "12.13",
-      place: "우리 동네",
+      place: "광주 서구 화정2동",
       shicho: "일요일 아침판",
       minutes: "3분이면 다 읽어요",
       tagline: "일요일 아침이에요! 오늘은 <b>별똥별</b>과 <b>축구</b> 이야기를 골랐어요. 마음에 드는 기사 하나를 엄마에게 들려주세요.",
@@ -780,7 +883,12 @@
     stamp.setAttribute("aria-hidden","true");
     var hint = el("p","streak-hint","");
     hint.id = "streakHint";
-    row.appendChild(badge); row.appendChild(stamp); row.appendChild(hint);
+    var blink = el("button","board-link","🏅 스티커판");
+    blink.type = "button";
+    blink.addEventListener("click", function(){ show("board"); });
+    var sub = el("div","streak-sub");
+    sub.appendChild(hint); sub.appendChild(blink);
+    row.appendChild(badge); row.appendChild(stamp); row.appendChild(sub);
     box.appendChild(row);
 
     /* 오늘의 세 소식 */
@@ -938,7 +1046,7 @@
       b.type = "button";
       b.setAttribute("aria-current", k === current ? "true" : "false");
       b.innerHTML = "제" + ed.no + "호 · " + esc(ed.dateShort) + (k === TODAY ? ' <span class="dot">오늘</span>' : "");
-      b.addEventListener("click", function(){ current = k; buildPaper(EDITIONS[k]); renderEditions(); renderPrint(EDITIONS[k]); renderDict(""); window.scrollTo({top:0,behavior:"smooth"}); });
+      b.addEventListener("click", function(){ current = k; buildPaper(EDITIONS[k]); renderEditions(); buildPrint(EDITIONS[k]); renderDict(""); window.scrollTo({top:0,behavior:"smooth"}); });
       wrap.appendChild(b);
     });
     var note = document.getElementById("editionsNote");
@@ -1049,7 +1157,7 @@
         if(k && k.indexOf(READ_PREFIX) === 0){ out.push(k.slice(READ_PREFIX.length)); }
       }
     }catch(e){}
-    return out;
+    return out.sort();
   }
   function addDays(iso, n){
     var d = new Date(iso + "T12:00:00");
@@ -1082,10 +1190,9 @@
     }
   }
   function markRead(){
-    var dates = readDates();
-    if(dates.indexOf(current) !== -1){ renderStreak(); return; }
-    try{ localStorage.setItem(READ_PREFIX + current, "1"); }catch(e){}
+    if(!markDate(current)){ renderStreak(); renderBoard(); return; }
     renderStreak();
+    renderBoard();
     var stamp = document.getElementById("stamp");
     if(stamp){
       stamp.classList.remove("pop");
@@ -1093,6 +1200,118 @@
       stamp.classList.add("pop");
     }
   }
+
+  /* ── 스티커판 ───────────────────────── */
+  var STICKERS = ["🐣","🐥","🌈","⭐","🌟","🍀","🌸","🍓","🐻","🐰","🦊","🎈","🚀","🌙","🍎","🐬","🦋","🐼","🌷","🎀","🧸"];
+  var PASTELS = [
+    ["var(--mint-soft)","var(--mint)"],
+    ["var(--coral-soft)","var(--coral)"],
+    ["var(--sky-soft)","var(--sky)"],
+    ["var(--sun-soft)","var(--sun)"],
+    ["var(--grape-soft)","var(--grape)"]
+  ];
+  var MS_ICON = { 10:"👑", 20:"🎁", 30:"🏆" };
+  function latestKey(){ var ks = Object.keys(EDITIONS).sort(); return ks[ks.length - 1]; }
+  function stickerOf(k){
+    var h = 0;
+    for(var i = 0; i < k.length; i++){ h = (h * 31 + k.charCodeAt(i)) % 9973; }
+    return STICKERS[h % STICKERS.length];
+  }
+  function d2(n){ return (n < 10 ? "0" : "") + n; }
+  function dshort(k){ var p = k.split("-"); return d2(+p[1]) + "." + d2(+p[2]); }
+  function dlabel(k){
+    var p = k.split("-");
+    var wd = ["일","월","화","수","목","금","토"][new Date(k + "T12:00:00").getDay()];
+    return (+p[1]) + "월 " + (+p[2]) + "일 (" + wd + ")";
+  }
+  function boardStreak(dates){
+    var has = {};
+    dates.forEach(function(d){ has[d] = 1; });
+    var L = latestKey();
+    var cur = has[L] ? L : addDays(L, -1);
+    var n = 0;
+    while(has[cur]){ n++; cur = addDays(cur, -1); }
+    return n;
+  }
+  function renderBoard(){
+    var dates = readDates();
+    var total = dates.length;
+    var L = latestKey();
+    var next = (Math.floor(total / 10) + 1) * 10;
+    var left = next - total;
+    var pos = ((next - 1) % 30) + 1;
+    var icon = MS_ICON[pos] || "⭐";
+
+    document.getElementById("sbTotal").textContent = total;
+    document.getElementById("sbStreak").textContent = boardStreak(dates);
+    document.getElementById("sbLeft").textContent = left;
+    document.getElementById("sbGoalText").textContent = "다음 목표 " + next + "개 " + icon;
+    document.getElementById("sbGoalCount").textContent = total + " / " + next;
+    document.getElementById("sbFill").style.width = Math.min(100, Math.round(total / next * 100)) + "%";
+    document.getElementById("sbTip").textContent = total === 0
+      ? "아직 스티커가 없어요. 오늘 신문을 읽고 도장을 찍으면 첫 스티커가 붙어요!"
+      : "스티커 " + left + "개를 더 모으면 " + icon + " " + next + "개 목표를 채워요!";
+
+    /* 30칸씩 판을 만들고, 30칸이 다 차면 다음 판이 이어져요 */
+    var boards = Math.max(1, Math.ceil((total + 1) / 30));
+    var h = "";
+    for(var b = 0; b < boards; b++){
+      var from = b * 30 + 1;
+      var got = Math.max(0, Math.min(30, total - b * 30));
+      h += '<div class="sboard"><div class="bh"><b>제 ' + (b + 1) + '판</b><span>' + got + ' / 30</span></div><div class="sgrid">';
+      for(var i = from; i <= from + 29; i++){
+        var key = dates[i - 1];
+        var p = ((i - 1) % 30) + 1;
+        var ms = p % 10 === 0;
+        if(key){
+          var pc = PASTELS[i % PASTELS.length];
+          var cls = "scell filled" + (ms ? " ms" : "") + (EDITIONS[key] ? " jump" : "");
+          h += '<button type="button" class="' + cls + '" data-key="' + esc(key) + '" ' +
+               'style="--mbg:' + pc[0] + ';--mbd:' + pc[1] + '" ' +
+               'aria-label="' + esc(dlabel(key)) + (EDITIONS[key] ? ' 신문 보기' : ' 읽음') + '">' +
+               '<span class="no">' + i + '</span>' +
+               '<span class="em" style="--tilt:' + (((i * 7) % 9) - 4) + 'deg">' + stickerOf(key) + '</span>' +
+               '<span class="dt">' + dshort(key) + '</span>' +
+               (ms ? '<span class="crown" aria-hidden="true">' + (MS_ICON[p] || "⭐") + '</span>' : "") +
+               '</button>';
+        }else{
+          h += '<div class="scell' + (ms ? " ms" : "") + '"><span class="no">' + i + '</span>' +
+               (ms ? '<span class="goal" aria-hidden="true">' + (MS_ICON[p] || "⭐") + '</span>' : "") + '</div>';
+        }
+      }
+      h += '</div></div>';
+    }
+    document.getElementById("sbBoards").innerHTML = h;
+
+    var done = dates.indexOf(L) !== -1;
+    var sb = document.getElementById("sbStamp");
+    sb.textContent = done ? "오늘 신문 도장을 찍었어요 ✓" : "오늘 신문 도장 찍기";
+    sb.classList.toggle("done", done);
+    sb.disabled = done;
+  }
+  function markDate(key){
+    if(readDates().indexOf(key) !== -1) return false;
+    try{ localStorage.setItem(READ_PREFIX + key, "1"); }catch(e){}
+    return true;
+  }
+  function openEdition(k){
+    if(!EDITIONS[k]) return;
+    current = k;
+    buildPaper(EDITIONS[k]);
+    renderEditions();
+    buildPrint(EDITIONS[k]);
+    renderDict("");
+    show("paper");
+  }
+  document.getElementById("sbBoards").addEventListener("click", function(e){
+    var cell = e.target.closest ? e.target.closest(".scell.jump") : null;
+    if(cell && cell.dataset.key) openEdition(cell.dataset.key);
+  });
+  document.getElementById("sbStamp").addEventListener("click", function(){
+    if(!markDate(latestKey())) return;
+    renderStreak();
+    renderBoard();
+  });
 
   /* ── 낱말 팝업 ───────────────────────── */
   var pop = document.getElementById("pop");
@@ -1118,6 +1337,7 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
   var views = {
     paper: document.getElementById("view-paper"),
+    board: document.getElementById("view-board"),
     print: document.getElementById("view-print"),
     dict: document.getElementById("view-dict")
   };
@@ -1126,6 +1346,7 @@
     Object.keys(views).forEach(function(k){ views[k].classList.toggle("on", k === name); });
     try{ sessionStorage.setItem("hnp_tab", name); }catch(e){}
     if(name === "print"){ fitA4(); }
+    if(name === "board"){ renderBoard(); }
     window.scrollTo(0,0);
   }
   tabs.forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.view); }); });
@@ -1163,6 +1384,7 @@
   buildPaper(EDITIONS[current]);
   buildPrint(EDITIONS[current]);
   renderDict("");
+  renderBoard();
   var saved = null;
   try{ saved = sessionStorage.getItem("hnp_tab"); }catch(e){}
   show(saved && views[saved] ? saved : "paper");
