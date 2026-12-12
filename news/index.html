@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdf">
+<title>윤서신문</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="윤서신문">
+<meta name="application-name" content="윤서신문">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="윤서신문">
+<meta property="og:description" content="매일 아침 3분, 어린이 신문">
+<meta property="og:image" content="icon-512.png">
+<style>
+  :root{
+    --paper:#f3ecdf;
+    --card:#fffdf7;
+    --ink:#1a1712;
+    --ink-soft:#4a443a;
+    --ink-faint:#8b8272;
+    --rule:#d8cdb8;
+    --red:#b2231b;
+    --blue:#1f5da8;
+    --orange:#bf5a10;
+    --purple:#7a3fa8;
+    --teal:#0f6f66;
+    --green:#3f6b2a;
+    --shadow:0 1px 0 rgba(26,23,18,.06), 0 10px 26px -18px rgba(26,23,18,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#16130f;
+      --card:#201c16;
+      --ink:#f2ead9;
+      --ink-soft:#c9bfae;
+      --ink-faint:#8f8574;
+      --rule:#3b342a;
+      --red:#ef7b6f;
+      --blue:#8fb8f0;
+      --orange:#e5a061;
+      --purple:#c6a2e8;
+      --teal:#6fc8bb;
+      --green:#9dc97f;
+      --shadow:0 1px 0 rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(140,120,90,.10) 1px, transparent 1px);
+    background-size:4px 4px;
+  }
+  @media (prefers-color-scheme: dark){ body::before{opacity:.35} }
+
+  /* ── 탭 ─────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .tabs{display:flex;gap:6px;max-width:920px;margin:0 auto}
+  .tabs button{
+    flex:1 1 0;min-width:0;
+    font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.25;
+    color:var(--ink-soft);background:var(--card);
+    border:1px solid var(--rule);border-radius:11px;
+    padding:9px 4px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .tabs button .ico{font-size:15px}
+  .tabs button[aria-selected="true"]{
+    background:var(--ink);color:var(--paper);border-color:var(--ink);
+  }
+  .tabs button:active{transform:scale(.97)}
+
+  main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:14px 12px 0}
+  .view{display:none}
+  .view.on{display:block}
+
+  /* ── 1면 ─────────────────────────────── */
+  .sheet{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:16px 15px 20px;
+    overflow:hidden;
+  }
+  .sheet::after{
+    content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;
+    background:linear-gradient(135deg, transparent 48%, var(--rule) 49%, transparent 52%);
+    opacity:.5;pointer-events:none;
+  }
+  .dateline{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:12px;color:var(--ink-faint);letter-spacing:.01em;
+    border-bottom:1px solid var(--rule);padding-bottom:8px;
+  }
+  .dateline b{color:var(--red);font-weight:800}
+  .brief-chip{
+    white-space:nowrap;font-size:11px;font-weight:700;color:var(--ink-soft);
+    border:1px solid var(--rule);border-radius:999px;padding:2px 9px;
+    background:var(--paper);
+  }
+  .masthead-wrap{text-align:center;padding:14px 0 6px}
+  .kicker{
+    font-size:10.5px;letter-spacing:.32em;color:var(--ink-faint);
+    text-transform:uppercase;font-weight:700;
+  }
+  h1.masthead{
+    font-family:"Black Han Sans",Jua,sans-serif;font-weight:400;
+    font-size:clamp(30px,9.2vw,46px);line-height:1.08;
+    margin:6px 0 2px;letter-spacing:-.02em;
+  }
+  .masthead-rule{
+    display:flex;align-items:center;gap:8px;margin:8px auto 0;max-width:320px;
+  }
+  .masthead-rule::before,.masthead-rule::after{content:"";flex:1;border-top:3px double var(--ink);opacity:.8}
+  .masthead-rule span{font-size:11px;color:var(--ink-faint);letter-spacing:.18em}
+  .tagline{
+    font-family:Hahmlet,serif;font-size:15px;line-height:1.6;color:var(--ink-soft);
+    text-align:center;margin:10px 6px 0;
+  }
+  .tagline em{font-style:normal;color:var(--red);font-weight:700}
+
+  .streak-row{text-align:center;margin:14px 0 4px;position:relative}
+  .streak{
+    font-family:inherit;font-size:14px;font-weight:800;
+    color:#7a3a06;background:linear-gradient(#ffe9bd,#ffd88f);
+    border:1.5px solid #e0a83f;border-radius:999px;
+    padding:9px 18px;cursor:pointer;box-shadow:0 3px 0 #d99a2c;
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .streak:active{transform:translateY(2px);box-shadow:0 1px 0 #d99a2c}
+  .streak.done{background:linear-gradient(#dff0d8,#c4e3b6);border-color:#7ba765;color:#2f5122;box-shadow:0 3px 0 #719a5c}
+  .streak-hint{font-size:11.5px;color:var(--ink-faint);margin:7px 0 0}
+  .stamp{
+    position:absolute;right:2px;top:-6px;
+    width:64px;height:64px;border:2.5px solid var(--red);border-radius:50%;
+    color:var(--red);font-family:"Black Han Sans",sans-serif;font-size:15px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    transform:rotate(-14deg) scale(.4);opacity:0;pointer-events:none;
+  }
+  .stamp span{font-size:9px;letter-spacing:.02em;font-family:Pretendard,sans-serif;font-weight:800}
+  .stamp.pop{animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes stampIn{
+    0%{opacity:0;transform:rotate(-30deg) scale(1.7)}
+    60%{opacity:1;transform:rotate(-14deg) scale(.94)}
+    100%{opacity:.92;transform:rotate(-14deg) scale(1)}
+  }
+
+  .briefbox{
+    margin:16px 0 4px;border:1px solid var(--rule);border-radius:12px;
+    background:var(--paper);padding:12px 13px 10px;
+  }
+  .briefbox h2{
+    font-family:Jua,sans-serif;font-weight:400;font-size:15px;margin:0 0 7px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .briefbox ol{margin:0;padding-left:20px}
+  .briefbox li{font-size:13.5px;line-height:1.62;margin:3px 0;color:var(--ink-soft)}
+  .briefbox li b{color:var(--ink)}
+
+  .weatherbox{
+    display:flex;gap:10px;align-items:flex-start;
+    margin:10px 0 2px;padding:10px 12px;border:1px dashed var(--rule);border-radius:12px;
+    font-size:12.5px;color:var(--ink-soft);
+  }
+  .weatherbox .wico{font-size:20px;line-height:1.1}
+  .weatherbox b{color:var(--ink)}
+  .weatherbox .credit{display:block;font-size:10.5px;color:var(--ink-faint)}
+  .weatherbox a{color:var(--ink-faint);text-decoration:underline}
+
+  /* ── 기사 ─────────────────────────────── */
+  .article{
+    margin-top:20px;padding-top:18px;border-top:1px solid var(--rule);
+  }
+  .article:first-of-type{border-top:none}
+  .sect{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    padding:3px 10px;border-radius:999px;
+    background:color-mix(in srgb, var(--blue) 12%, transparent);
+    color:var(--blue);
+  }
+  .sect.soc{background:color-mix(in srgb, var(--blue) 13%, transparent);color:var(--blue)}
+  .sect.eco{background:color-mix(in srgb, var(--orange) 14%, transparent);color:var(--orange)}
+  .sect.cul{background:color-mix(in srgb, var(--purple) 14%, transparent);color:var(--purple)}
+  .sect.his{background:color-mix(in srgb, var(--teal) 14%, transparent);color:var(--teal)}
+  .sect.spo{background:color-mix(in srgb, var(--green) 15%, transparent);color:var(--green)}
+  .sect.sci{background:color-mix(in srgb, var(--red) 12%, transparent);color:var(--red)}
+  h3.head{
+    font-family:Hahmlet,serif;font-weight:700;
+    font-size:21px;line-height:1.42;letter-spacing:-.01em;
+    margin:9px 0 10px;
+  }
+  .article p{font-size:15px;line-height:1.78;margin:0 0 10px;color:var(--ink-soft)}
+  .article p.lede{color:var(--ink);font-weight:600;border-left:3px solid var(--red);padding-left:10px}
+  figure{margin:12px 0 14px}
+  figure img{
+    width:100%;height:auto;display:block;border-radius:8px;
+    border:1px solid var(--rule);background:#0b0b0d;
+  }
+  figure img.wide{aspect-ratio:16/10;object-fit:cover;height:auto}
+  figure img.tall{aspect-ratio:4/3;object-fit:cover;object-position:50% 10%;height:auto}
+  figcaption{font-size:11.5px;color:var(--ink-faint);line-height:1.5;margin-top:6px}
+  .dict-word{
+    border-bottom:1.5px dotted var(--red);cursor:pointer;
+    padding-bottom:.5px;
+  }
+  .dict-word:active{background:color-mix(in srgb, var(--red) 12%, transparent)}
+
+  .tip{
+    border:1px solid var(--rule);border-left:3px solid var(--red);
+    background:var(--paper);border-radius:8px;padding:10px 12px;margin:12px 0 4px;
+    font-size:13.5px;line-height:1.7;color:var(--ink-soft);
+  }
+  .tip h4{margin:0 0 6px;font-size:13px;color:var(--ink);font-family:Jua,sans-serif;font-weight:400}
+  .tip ul{margin:0;padding-left:18px}
+  .tip li{margin:2px 0}
+
+  table.price{
+    width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13px;
+    background:var(--card);
+  }
+  table.price caption{
+    caption-side:top;text-align:left;font-size:12px;color:var(--ink-faint);
+    padding-bottom:6px;font-weight:700;
+  }
+  table.price th,table.price td{
+    border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left;
+  }
+  table.price thead th{
+    font-size:11.5px;color:var(--ink-faint);font-weight:700;
+    border-bottom:1.5px solid var(--ink);
+  }
+  table.price td.num{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink)}
+  .up{color:var(--red);font-weight:800}
+  .down{color:var(--blue);font-weight:800}
+
+  .chart{margin:14px 0 4px}
+  .chart .ctitle{font-size:12.5px;font-weight:800;margin-bottom:2px}
+  .chart .csub{font-size:11.5px;color:var(--ink-faint);margin-bottom:10px}
+  .bar{display:grid;grid-template-columns:44px 1fr 66px;gap:8px;align-items:center;margin:7px 0}
+  .bar .lab{font-size:12px;color:var(--ink-soft);text-align:right}
+  .track{position:relative;height:20px;background:color-mix(in srgb, var(--ink) 6%, transparent);border-radius:4px;min-width:0}
+  .fill{
+    position:absolute;left:0;top:0;bottom:0;
+    width:var(--w);background:var(--blue);border-radius:4px;
+    transform-origin:left center;animation:grow .8s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .val{font-size:11.5px;font-weight:800;color:var(--blue);white-space:nowrap;text-align:right}
+  .axis{display:flex;justify-content:space-between;margin:0 74px 0 52px;border-top:1px solid var(--rule);padding-top:3px;font-size:10px;color:var(--ink-faint)}
+
+  /* ── 사자성어 · 속담 ─────────────────── */
+  .wisdom{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+  .wisdom .card{
+    border:1px solid var(--rule);border-radius:12px;background:var(--paper);
+    padding:13px 14px;margin-bottom:12px;
+  }
+  .wisdom .lab{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.04em}
+  .wisdom .hanja{
+    font-family:Hahmlet,serif;font-size:26px;font-weight:700;letter-spacing:.08em;
+    margin:4px 0 2px;
+  }
+  .wisdom .reading{font-size:13px;color:var(--ink-soft);font-weight:700;margin-bottom:6px}
+  .wisdom .mean{font-size:13.5px;line-height:1.7;color:var(--ink-soft);margin:0}
+  .wisdom .use{font-size:12.5px;color:var(--ink-faint);margin:8px 0 0}
+
+  /* ── 오늘의 영어 한 줄 ───────────────── */
+  .wisdom .card.en{
+    background:linear-gradient(165deg, color-mix(in srgb, var(--blue) 9%, var(--paper)), var(--paper) 70%);
+    border-color:color-mix(in srgb, var(--blue) 34%, var(--rule));
+  }
+  .en .lab{color:var(--blue)}
+  .en .en-line{
+    font-family:"Bodoni Moda",Hahmlet,serif;font-weight:700;
+    font-size:23px;line-height:1.28;letter-spacing:-.01em;
+    margin:6px 0 3px;color:var(--ink);
+  }
+  .en .en-say{
+    font-size:12px;color:var(--ink-faint);letter-spacing:.01em;margin:0 0 8px;
+  }
+  .en .en-mean{font-size:14px;line-height:1.6;color:var(--ink);font-weight:700;margin:0}
+  .en ul.en-tips{margin:10px 0 0;padding-left:17px;border-top:1px dashed color-mix(in srgb, var(--blue) 30%, var(--rule));padding-top:9px}
+  .en ul.en-tips li{font-size:12.5px;line-height:1.62;color:var(--ink-soft);margin:3px 0}
+  .en ul.en-tips b{color:var(--blue);font-weight:800}
+  .en .en-mission{
+    margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--blue);
+    background:color-mix(in srgb, var(--blue) 10%, transparent);
+    border-radius:8px;padding:7px 10px;
+  }
+
+  .mission{
+    margin-top:6px;border:none;border-radius:12px;padding:14px;
+    background:linear-gradient(150deg,#fde2c2,#f6cdb1);color:#5c2e12;
+    font-size:13.5px;line-height:1.7;
+  }
+  .mission b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:15px;margin-bottom:4px;color:#4a210b}
+  @media (prefers-color-scheme: dark){ .mission{background:linear-gradient(150deg,#3a2a1c,#2b1f16);color:#e9cfb4} .mission b{color:#f6dcc2} }
+
+  .source{
+    margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);
+    font-size:10.5px;line-height:1.6;color:var(--ink-faint);
+  }
+  .source b{color:var(--ink-soft)}
+
+  /* ── 프린트 미리보기 ─────────────────── */
+  .printbar{
+    display:flex;gap:8px;align-items:center;justify-content:space-between;
+    margin-bottom:10px;flex-wrap:wrap;
+  }
+  .printbar .hint{font-size:12px;color:var(--ink-faint)}
+  .printbar button{
+    font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--red);
+    border:none;border-radius:10px;padding:11px 18px;cursor:pointer;
+    box-shadow:0 3px 0 rgba(0,0,0,.18);
+  }
+  .printbar button:active{transform:translateY(2px);box-shadow:none}
+  .printhint{font-size:11.5px;line-height:1.6;color:var(--ink-faint);margin:-2px 0 12px}
+  .a4-wrap{position:relative;width:100%;overflow:hidden;border-radius:10px}
+  .a4{
+    width:210mm;min-height:297mm;background:#fffdf7;color:#1a1712;
+    padding:10mm 11mm;box-shadow:0 6px 24px -14px rgba(0,0,0,.55);
+    transform-origin:top left;
+    font-size:8.1pt;line-height:1.42;
+    border:1px solid #e2d8c4;
+  }
+  .a4 .ph{border-bottom:2px solid #1a1712;padding-bottom:2mm;margin-bottom:3mm}
+  .a4 .ph-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm}
+  .a4 .ph h1{
+    font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24pt;line-height:1;margin:0;letter-spacing:-.5pt;
+  }
+  .a4 .ph .meta{font-size:6.6pt;text-align:right;color:#5a5346;line-height:1.5}
+  .a4 .ph .meta b{color:#b2231b}
+  .a4 .ph .sub{font-size:7pt;color:#5a5346;margin-top:1.4mm;font-family:Hahmlet,serif}
+  .a4 .tag{display:inline-block;background:#1a1712;color:#fffdf7;font-size:5.6pt;padding:.4mm 1.6mm;border-radius:1.5mm;letter-spacing:.3pt}
+  .a4 .cols{display:flex;gap:0 6mm}
+  .a4 .col{flex:1 1 0;min-width:0}
+  .a4 article{margin-bottom:2.6mm}
+  .a4 .k{font-size:5.8pt;font-weight:800;letter-spacing:.3pt;color:#b2231b}
+  .a4 h2{font-family:Hahmlet,serif;font-size:10pt;line-height:1.3;margin:.6mm 0 1mm;font-weight:700}
+  .a4 p{margin:0 0 1mm;font-size:7.4pt;line-height:1.45;text-align:justify}
+  .a4 .fig{margin:1.2mm 0}
+  .a4 .fig img{width:100%;height:28mm;object-fit:cover;display:block;border:.3mm solid #d8cdb8}
+  .a4 .fig.tall img{height:26mm;object-position:50% 4%}
+  .a4 .cap{font-size:5.6pt;color:#6b6355;margin-top:.7mm}
+  .a4 table{width:100%;border-collapse:collapse;font-size:6.4pt;margin:.8mm 0 1.4mm}
+  .a4 table th,.a4 table td{border-bottom:.2mm solid #ddd3bf;padding:.7mm .5mm;text-align:left}
+  .a4 table thead th{border-bottom:.4mm solid #1a1712;font-size:5.8pt;color:#5a5346}
+  .a4 .box{border:.3mm solid #cfc3ab;border-radius:1.5mm;padding:1.6mm 2mm;margin:1.4mm 0;background:#f7f1e4}
+  .a4 .box p{font-size:6.8pt;margin:0 0 .8mm}
+  .a4 .box .t{font-size:6.2pt;font-weight:800;color:#b2231b;margin-bottom:.8mm;letter-spacing:.2pt}
+  .a4 .wide-rule{border-top:.4mm solid #1a1712;margin:2mm 0}
+  .a4 .stript{font-size:5.8pt;font-weight:800;letter-spacing:.5pt;color:#b2231b;margin:2mm 0 .8mm}
+  .a4 .strip{
+    display:flex;gap:0 5mm;
+    border-top:.7mm solid #1a1712;border-bottom:.3mm solid #1a1712;
+    padding:2mm 0 2.2mm;margin:0 0 1.5mm;
+  }
+  .a4 .strip b{
+    display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;
+    font-size:15pt;line-height:1;color:#b2231b;letter-spacing:-.3pt;
+  }
+  .a4 .strip span{display:block;font-size:6.1pt;line-height:1.35;color:#4a443a;margin-top:.9mm}
+  .a4 .strip > div{flex:1 1 0;min-width:0}
+  .a4 .foot{border-top:.3mm solid #cfc3ab;margin-top:2mm;padding-top:1.2mm;font-size:4.9pt;color:#6b6355;line-height:1.4}
+  .a4 .box.en-box{background:#edf3fb;border-color:#c3d5eb}
+  .a4 .box.en-box .t{color:#1f5da8}
+  .a4 .en-box .en-line{
+    font-family:"Bodoni Moda",Hahmlet,serif;font-weight:700;
+    font-size:10pt;line-height:1.22;margin:.4mm 0 1mm;color:#1a1712;
+  }
+
+  /* ── 국어사전 ─────────────────────────── */
+  .dict-head{margin-bottom:12px}
+  .dict-head h2{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:0 0 2px}
+  .dict-head p{margin:0;font-size:12.5px;color:var(--ink-faint)}
+  .search{
+    position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:10;
+    margin:10px 0 14px;
+  }
+  .search input{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:var(--card);border:1.5px solid var(--rule);border-radius:11px;
+    padding:11px 13px;outline:none;
+  }
+  .search input:focus{border-color:var(--ink)}
+  .search .count{font-size:11.5px;color:var(--ink-faint);margin-top:6px;padding-left:2px}
+  .word-card{
+    background:var(--card);border:1px solid var(--rule);border-radius:12px;
+    padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow);
+  }
+  .word-card .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .word-card .w{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .word-card .h{font-family:Hahmlet,serif;font-size:13px;color:var(--ink-faint)}
+  .word-card .p{font-size:11px;color:var(--ink-faint);border:1px solid var(--rule);border-radius:4px;padding:0 5px}
+  .word-card .m{font-size:14px;line-height:1.65;margin:7px 0 0;color:var(--ink-soft)}
+  .word-card .e{font-size:12.5px;line-height:1.6;margin:6px 0 0;color:var(--ink-faint);font-style:italic}
+  .empty{font-size:13.5px;color:var(--ink-faint);text-align:center;padding:26px 0}
+
+  /* ── 단어 팝업 ───────────────────────── */
+  .sheetpop{
+    position:fixed;inset:0;z-index:60;display:none;
+  }
+  .sheetpop.on{display:block}
+  .sheetpop .backdrop{position:absolute;inset:0;background:rgba(20,16,10,.45);opacity:0;transition:opacity .2s}
+  .sheetpop.on .backdrop{opacity:1}
+  .sheetpop .panel{
+    position:absolute;left:0;right:0;bottom:0;
+    background:var(--card);border-top:1px solid var(--rule);
+    border-radius:20px 20px 0 0;
+    padding:16px 18px calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.9,.3,1);
+    max-height:76vh;overflow:auto;
+  }
+  .sheetpop.on .panel{transform:translateY(0)}
+  .sheetpop .grab{width:38px;height:4px;border-radius:2px;background:var(--rule);margin:0 auto 12px}
+  .sheetpop .w{font-size:26px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .sheetpop .h{font-family:Hahmlet,serif;font-size:15px;color:var(--ink-faint)}
+  .sheetpop .p{font-size:11px;color:var(--ink-faint);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+  .sheetpop .m{font-size:15.5px;line-height:1.7;margin:12px 0 0}
+  .sheetpop .e{font-size:13.5px;line-height:1.65;margin:10px 0 0;color:var(--ink-soft);
+    border-left:3px solid var(--rule);padding-left:10px}
+  .sheetpop .close{
+    margin-top:16px;width:100%;font-family:inherit;font-size:15px;font-weight:800;
+    color:var(--paper);background:var(--ink);border:none;border-radius:11px;padding:12px;cursor:pointer;
+  }
+
+  /* ── 넓은 화면 ───────────────────────── */
+  @media (min-width:820px){
+    main{padding:22px 18px 0}
+    .sheet{padding:26px 34px 30px}
+    h3.head{font-size:25px}
+    .article p{font-size:16px}
+    .articles-grid{column-count:2;column-gap:34px;column-rule:1px solid var(--rule)}
+    .articles-grid .article{break-inside:avoid;margin-top:0;padding-top:16px}
+    .articles-grid .article:first-child{border-top:none;padding-top:0}
+    .weatherbox{max-width:520px}
+  }
+
+  /* ── 인쇄 ─────────────────────────────── */
+  @page{size:A4;margin:0}
+  @media print{
+    html,body{background:#fff;color:#000}
+    body{padding-bottom:0}
+    body::before{display:none}
+    .topbar,.printbar,.printhint,#view-paper,#view-dict,.sheetpop{display:none !important}
+    main{padding:0;max-width:none}
+    #view-print{display:block !important}
+    .a4-wrap{overflow:visible;border-radius:0;height:auto !important}
+    .a4{
+      width:auto;min-height:0;border:none;box-shadow:none;margin:0;
+      transform:none !important;
+      font-size:8.1pt;
+    }
+    .a4 .cols{gap:0 7mm}
+    .a4 article{break-inside:avoid}
+  }
+
+  /* ── 신문 보관함 ─────────────────────── */
+  .pastnote{
+    display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;
+    margin:-2px 0 11px;padding:8px 11px;border-radius:10px;
+    font-size:12px;font-weight:700;line-height:1.5;
+    background:color-mix(in srgb, var(--orange) 14%, transparent);color:var(--ink-soft);
+  }
+  .pastnote[hidden]{display:none}
+  .pastnote button{
+    font-family:inherit;font-size:11.5px;font-weight:800;color:var(--paper);
+    background:var(--ink);border:none;border-radius:999px;padding:6px 11px;cursor:pointer;
+  }
+  .edbtn{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink-soft);
+    border:1px solid var(--rule);border-radius:999px;padding:4px 10px;
+    background:var(--paper);cursor:pointer;line-height:1.4;
+  }
+  .edbtn:active{transform:scale(.97)}
+  .edbtn b{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--red)}
+  .sheetpop .panel .ed-head h2{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:0 0 3px}
+  .sheetpop .panel .ed-head p{margin:0 0 14px;font-size:12.5px;color:var(--ink-faint)}
+  .edlist{list-style:none;margin:0;padding:0}
+  .editem{
+    width:100%;font-family:inherit;text-align:left;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--card);border:1px solid var(--rule);border-radius:12px;
+    padding:11px 13px;margin-bottom:8px;cursor:pointer;
+  }
+  .editem[aria-current="true"]{border-color:var(--ink);background:color-mix(in srgb, var(--ink) 6%, var(--card))}
+  .editem .d{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .editem .m{display:block;font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;line-height:1.45}
+  .editem .now{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#7a3a06;
+    background:linear-gradient(#ffe9bd,#ffd88f);border:1px solid #e0a83f;
+    border-radius:999px;padding:3px 9px;
+  }
+  .editem .chk{flex:0 0 auto;font-size:15px;color:var(--red);font-weight:800}
+  .ed-note{font-size:11.5px;line-height:1.6;color:var(--ink-faint);margin:4px 0 0}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="tabs" role="tablist" aria-label="신문 화면 고르기">
+    <button role="tab" data-view="paper" aria-selected="true"><span class="ico">🗞️</span>신문 1면 보기</button>
+    <button role="tab" data-view="print" aria-selected="false"><span class="ico">🖨️</span>1장 프린트 미리보기</button>
+    <button role="tab" data-view="dict" aria-selected="false"><span class="ico">📖</span>국어사전</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ═══════════════ 1면 ═══════════════ -->
+  <section class="view on" id="view-paper" role="tabpanel">
+    <div class="sheet">
+      <div class="pastnote" id="pastNote" hidden>
+        <span id="pastNoteText">지난 호를 보고 있어요.</span>
+        <button type="button" id="backToday">오늘 신문 보기</button>
+      </div>
+      <div class="dateline">
+        <span><b id="dlDate">2026년 12월 13일 일요일</b> · <span id="dlIssue">제2호</span></span>
+        <button class="edbtn" id="edBtn" type="button" aria-haspopup="dialog">📚 지난 호 <b id="edCount">1</b></button>
+      </div>
+
+      <div class="masthead-wrap">
+        <div class="kicker">어린이신문 · 매일 아침 3분</div>
+        <h1 class="masthead">윤서신문</h1>
+        <div class="masthead-rule"><span id="mlRule">일요일 아침판</span></div>
+        <p class="tagline" id="mTagline"></p>
+      </div>
+
+      <div class="streak-row">
+        <button class="streak" id="streakBtn" aria-live="polite">
+          <span aria-hidden="true">🔥</span> <b id="streakText">총 0일 읽었어요!</b>
+        </button>
+        <div class="stamp" id="stamp" aria-hidden="true">읽음<span id="stampDate">12.13</span></div>
+        <p class="streak-hint" id="streakHint">배지를 누르면 읽음 도장이 찍혀요.</p>
+      </div>
+
+      <div id="paperBody"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 프린트 ═══════════════ -->
+  <section class="view" id="view-print" role="tabpanel">
+    <div class="printbar">
+      <span class="hint">A4 한 장, 두 칸 지면이에요. 인쇄하면 그대로 나와요.</span>
+      <button id="printBtn" type="button">🖨️ 인쇄하기</button>
+    </div>
+    <p class="printhint">인쇄 창이 열리지 않으면, 앱 위의 ⋯ → 공유 → <b>보기 전용 링크</b>를 Safari에서 열어 인쇄해 주세요.</p>
+    <div class="a4-wrap" id="a4wrap">
+      <div class="a4" id="a4"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 국어사전 ═══════════════ -->
+  <section class="view" id="view-dict" role="tabpanel">
+    <div class="dict-head">
+      <h2>📖 오늘의 국어사전</h2>
+      <p id="dictNote"></p>
+    </div>
+    <div class="search">
+      <input type="search" id="dictSearch" placeholder="낱말을 찾아보세요 (예: 환율)" autocomplete="off" aria-label="낱말 검색">
+      <div class="count" id="dictCount"></div>
+    </div>
+    <div id="dictList"></div>
+  </section>
+</main>
+
+<!-- 낱말 팝업 -->
+<div class="sheetpop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popWord">
+  <div class="backdrop" id="popBack"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="w"><span id="popWord">낱말</span><span class="h" id="popHanja"></span><span class="p" id="popPos"></span></div>
+    <p class="m" id="popMean"></p>
+    <p class="e" id="popEx"></p>
+    <button class="close" id="popClose" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 신문 보관함 (지난 호) -->
+<div class="sheetpop" id="edpop" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="backdrop" id="edBack"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="ed-head">
+      <h2 id="edTitle">📚 신문 보관함</h2>
+      <p>날짜를 고르면 그날 신문이 그대로 펼쳐져요.</p>
+    </div>
+    <ul class="edlist" id="edList"></ul>
+    <p class="ed-note" id="edNote"></p>
+    <button class="close" id="edClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   윤서신문 · 신문 보관함
+   새 호를 낼 때는 아래 EDITIONS 안에 날짜 키("YYYY-MM-DD")를
+   하나 더 넣으면, 상단 「지난 호」 목록에 자동으로 쌓입니다.
+   ══════════════════════════════════════════════════════════════ */
+var EDITIONS = {
+
+"2026-12-13": {
+  issue: "제2호",
+  weekday: "일요일",
+  headerBar: "일요일 아침판",
+  tagline: "즐거운 일요일이야! 제일 기억에 남는 기사 하나, <em>엄마·동생에게 들려주기</em>",
+  briefTitle: "🕒 3분 컷 브리핑",
+  brief: [
+    "쇼핑몰에서 <b>57만 명</b>의 개인정보가 새어 나가서, 회사가 비밀번호를 바꿔 달라고 했어요.",
+    "미국 돈 1달러는 <b>1,327.7원</b>, 기름의 원료인 원유 값은 한 주 동안 <b>7% 넘게</b> 내려갔어요.",
+    "배드민턴 안세영 선수는 올해 <b>75경기에서 73번</b> 이겼어요. 승률 97.3%!"
+  ],
+  weather: {
+    icon: "🌧️",
+    html: "<b>오늘 우리 동네</b> — 흐리고 낮 10도·밤 5도. 오후 늦게부터 이슬비가 올 수 있어요. 오늘 비가 올 확률은 92%예요. 나갈 땐 작은 우산 챙겨요. 해는 07:31에 뜨고 17:21에 져요.<span class=\"credit\"><a href=\"https://developer.apple.com/weatherkit/data-source-attribution/\">&#xF8FF; Weather</a> · 미세먼지 좋음 (AirKorea)</span>"
+  },
+
+  articles: [
+    {
+      cls: "soc", sect: "🌏 시사·사회",
+      title: "쇼핑몰에서 57만 명 정보가 새어 나갔어요",
+      lede: "풀무원의 온라인 쇼핑몰 '샵풀무원'에서 고객 57만 명의 <span class=\"dict-word\" data-w=\"개인정보\">개인정보</span>가 <span class=\"dict-word\" data-w=\"유출\">유출</span>됐다는 소식이 12일 전해졌어요.",
+      paras: [
+        "회사는 지난 9일 밤 8시 32분쯤, 외부에서 몰래 시스템에 들어와 고객 정보를 들여다본 사실을 알게 됐어요. 새어 나갈 수 있는 정보는 아이디, 이름, 전화번호, 이메일, 생년월일, 성별, 주소, 그리고 아파트 공동현관 비밀번호까지 아홉 가지예요. 오랫동안 쓰지 않은 <span class=\"dict-word\" data-w=\"휴면\">휴면</span> 회원 39만 3천 명의 정보도 함께 들어 있었어요.",
+        "풀무원은 \"비밀번호를 꼭 바꿔 달라\"고 부탁했고, 관계 기관에 신고한 뒤 조사에 협조하고 있어요. 회사를 사칭한 문자나 전화(<span class=\"dict-word\" data-w=\"스미싱\">스미싱</span>)도 조심하라고 당부했어요."
+      ],
+      box: {
+        h: "🔐 내 정보를 지키는 세 가지 약속",
+        items: [
+          "사이트마다 <b>다른 비밀번호</b>를 써요.",
+          "모르는 사람이 보낸 <b>링크는 누르지 않아요</b>.",
+          "<b>공동현관 비밀번호</b>는 가끔 새로 바꿔요."
+        ]
+      }
+    },
+    {
+      cls: "eco", sect: "💰 경제",
+      title: "1달러에 1,327원… 원유 값은 한 주 새 7% 내렸어요",
+      lede: "지난 12일, 우리 돈과 미국 돈의 비율인 <span class=\"dict-word\" data-w=\"환율\">환율</span>은 1달러에 1,327.7원으로 정해졌어요. 하루 전보다 6.5원 오른 값이에요.",
+      paras: [
+        "세계 시장에서 사고파는 기름(<span class=\"dict-word\" data-w=\"원유\">원유</span>)은 배럴당 76.34달러로, 한 주 동안 7.34% 내렸어요. 금은 1.56%, 구리는 2.92% 내렸어요. 우리나라 <span class=\"dict-word\" data-w=\"물가\">물가</span>는 지난달에 1년 전보다 2.7% 올라, 오름폭이 세 달째 줄었어요."
+      ],
+      table: {
+        cap: "📊 오늘의 경제 숫자",
+        head: ["무엇", "최근 값", "어떻게 움직였나"],
+        rows: [
+          ["미국 돈 1달러", "1,327.7원", "하루 만에 <span class=\"up\">6.5원 ↑</span>"],
+          ["원유(기름의 원료)", "76.34달러", "한 주 동안 <span class=\"down\">7.34% ↓</span>"],
+          ["우리나라 물가", "2.7% 올라", "세 달째 오름폭이 줄어듦"]
+        ]
+      },
+      chart: {
+        title: "값이 얼마나 내렸을까?",
+        sub: "내린 폭이 클수록 막대가 길어요. 우리나라는 값이 내릴 때 파란색으로 보여 줘요.",
+        bars: [
+          { lab: "원유", w: "91.7%", val: "7.34%" },
+          { lab: "구리", w: "36.5%", val: "2.92%" },
+          { lab: "금", w: "19.5%", val: "1.56%" }
+        ],
+        axis: ["0", "4%", "8%"]
+      },
+      after: [
+        "달러가 비싸지면 우리가 사 오는 장난감과 과일 값이 오를 수 있어요. 반대로 기름값이 내려가면 버스·택시 요금과 물건을 옮기는 값이 조금 가벼워져요."
+      ]
+    },
+    {
+      cls: "cul", sect: "🎭 문화·예술",
+      title: "222m 건물 외벽이 커다란 영화관으로!",
+      fig: { src: "img/ddp.jpg", cls: "wide", alt: "밤에 빛나는 동대문디자인플라자와 서울 도심", w: 1280, h: 427, cap: "밤이 되면 은은하게 빛나는 서울 동대문디자인플라자(DDP). 사진: Eugene Lim / CC BY 2.0 (위키미디어 공용)" },
+      lede: "서울 동대문디자인플라자(DDP)의 222m 길이 외벽이 커다란 화면이 됐어요. 10일부터 13일까지 열리는 '넥스트 크리에이티브 서울'에서 컴퓨터로 만든 <span class=\"dict-word\" data-w=\"버추얼\">버추얼</span> 아이돌의 영상이 건물 벽에 펼쳐지는 거예요.",
+      paras: [
+        "마지막 날인 13일에는 SM엔터테인먼트의 버추얼 그룹 '나이비스'가 케이팝을 새로 편곡한 음악과 <span class=\"dict-word\" data-w=\"미디어아트\">미디어아트</span>로 밤을 채워요. 12일에는 '플레이브'의 특별 영상이, 개막일에는 AI 영상 공모전에서 뽑힌 5팀의 작품이 상영됐어요."
+      ],
+      box: {
+        h: "🎟️ 관람 정보",
+        items: [
+          "13일 오후 5시 30분 ~ 밤 11시",
+          "동대문역사문화공원역 1번 출구, 어울림광장",
+          "사전 신청 없이 <b>무료</b> (실내 전시는 20일까지)"
+        ]
+      }
+    },
+    {
+      cls: "his", sect: "🏺 역사",
+      title: "중국 땅에서 27년… 임시정부의 시간을 사진으로 봐요",
+      fig: { src: "img/imjeong.jpg", cls: "wide", alt: "1920년 1월 1일 대한민국 임시정부 신년 축하회 기념 사진", w: 1100, h: 809, cap: "1920년 1월 1일, 대한민국 임시정부의 신년 축하회를 마치고 찍은 사진. 사진: 독립기념관(공개 자료) / 위키미디어 공용" },
+      lede: "1919년, 나라를 빼앗긴 우리나라는 중국 상하이에 '대한민국 <span class=\"dict-word\" data-w=\"임시정부\">임시정부</span>'를 세웠어요. 나라를 되찾을 때까지, 그러니까 1945년까지 27년 동안 상하이와 충칭 같은 도시를 옮겨 다니며 <span class=\"dict-word\" data-w=\"독립운동\">독립운동</span>을 했어요.",
+      paras: [
+        "지난 12월 3일 연세대학교에서는 그 시간을 담은 사진전 '산하가 함께 증언하다―대한민국 임시정부, 중국에서의 세월'이 열렸어요. 사진과 옛 문서, 다큐멘터리 영상이 함께 전시됐고, 27년 동안 중국 각지를 옮겨 다닌 임시정부의 길을 한눈에 볼 수 있었어요.",
+        "임시정부는 우리나라가 스스로 세운 '작은 정부'였어요. 오늘 우리가 사는 나라가 있기까지 어떤 사람들이 애썼는지 떠올려 볼 수 있는 전시였어요."
+      ]
+    },
+    {
+      cls: "spo", sect: "🏸 스포츠",
+      title: "75번 싸워 73번 이겼어요… 안세영, 올해 승률 97.3%",
+      fig: { src: "img/badminton.jpg", cls: "tall", alt: "배드민턴 코트에 선 안세영 선수", w: 760, h: 1394, cap: "셔틀콕을 들고 코트에 선 안세영 선수(2019년 모습). 사진: Nardisoero / CC BY-SA 4.0 (위키미디어 공용)" },
+      lede: "배드민턴 세계 1위 안세영 선수가 2026년을 멋지게 마무리했어요. 올해 75경기를 뛰어 73승 2패, <span class=\"dict-word\" data-w=\"승률\">승률</span> 97.3%를 기록했어요. 단식 선수 가운데 역대 가장 높은 승률이에요.",
+      paras: [
+        "한 시즌에 11번 우승하는 기록도 두 해 연속 세웠고, 아시안게임 여자단식 <span class=\"dict-word\" data-w=\"연패\">2연패</span>도 사상 처음이었어요. 세계배드민턴연맹(BWF)은 남녀 선수를 통틀어 처음으로 4년 연속 '올해의 선수'로 뽑았어요.",
+        "다만 마지막 대회인 월드투어 파이널스에서는 결승에 가지 못하고 조별리그에서 탈락했어요. 안세영 선수는 \"기대에 못 미쳤다\"며 SNS에 사과 글을 올렸고, \"더 성장해서 내년에 돌아오겠다\"고 약속했어요. 이기고 지는 것보다, 끝까지 최선을 다하는 마음이 더 멋져 보여요."
+      ],
+      box: {
+        h: "📌 한 줄 소식",
+        items: ["당구 선수 김진아가 1,636일(4년 5개월) 만에 처음으로 우승했어요. 상금 4,000만 원, LPBA 20번째 우승자예요."]
+      }
+    },
+    {
+      cls: "sci", sect: "🔭 과학",
+      title: "은하가 부딪히는 순간, 9시간 만에 한 장에 담았어요",
+      fig: { src: "img/galaxy.jpg", cls: "wide", alt: "로만 우주망원경이 찍은 은하 포낙스 A", w: 1400, h: 925, cap: "로만 우주망원경이 담은 은하 '포낙스 A'. 가운데 밝은 은하 둘레로 합쳐지며 생긴 흐릿한 껍질이 보여요. 사진: NASA / 로만 우주망원경팀" },
+      lede: "미국 항공우주국(NASA)의 새 <span class=\"dict-word\" data-w=\"우주망원경\">우주망원경</span> '낸시 그레이스 로먼'이 첫 사진 7장을 12월 7일 공개했어요. 그중 한 장에는 지구에서 6,500만 <span class=\"dict-word\" data-w=\"광년\">광년</span> 떨어진 <span class=\"dict-word\" data-w=\"은하\">은하</span> '포낙스 A'가 담겼어요.",
+      paras: [
+        "포낙스 A는 두 은하가 약 30억 년 동안 서로 부딪히고 합쳐지는 중인 모습이에요. 별들이 길게 늘어진 꼬리, 동그란 껍질, <span class=\"dict-word\" data-w=\"중력\">중력</span>에 찢긴 작은 은하의 흔적까지 한 장에 보여요.",
+        "같은 사진을 예전 망원경으로 찍으려면 100장이 넘는 사진을 한 달 넘게 모아야 했어요. 로먼은 그것을 9시간 만에 해냈어요."
+      ],
+      box: {
+        h: "📌 한 줄 과학",
+        items: ["칠레의 루빈 천문대 사진을 컴퓨터로 다시 살펴보니, 새 소행성 후보 6,200개가 보였어요. 그중 4,825개는 새로 발견한 것으로 확인됐어요."]
+      }
+    }
+  ],
+
+  wisdom: {
+    hanja: "溫故知新",
+    reading: "온고지신 · 옛것을 익혀 새것을 앎",
+    mean: "옛날 일을 잘 알고 있으면, 오늘 일어나는 새로운 일도 더 잘 이해할 수 있다는 뜻이에요.",
+    use: "임시정부 27년 이야기를 읽고, 오늘 우리나라를 다시 한번 생각해 봐요."
+  },
+  proverb: {
+    text: "낙숫물이 댓돌을 뚫는다",
+    reading: "작은 노력도 꾸준하면 큰일을 이뤄요",
+    mean: "처마에서 떨어지는 작은 물방울도 오래오래 떨어지면 돌을 뚫어요. 아무리 작은 노력이라도 꾸준히 하면 큰일을 이룰 수 있다는 뜻이에요.",
+    use: "김진아 선수의 1,636일, 안세영 선수의 75경기가 바로 이 이야기예요."
+  },
+  english: {
+    line: "Practice makes us stronger!",
+    say: "프랙티스 · 메익스 어스 · 스트롱거",
+    mean: "연습은 우리를 더 강하게 만들어 줘요!",
+    note: "안세영 선수의 75경기, 김진아 선수의 1,636일이 꼭 이 문장 같아요.",
+    tips: [
+      "<b>Prac·tice</b> — ‘프랙’은 세게, ‘티스’는 가볍게, 두 번 끊어 읽어요.",
+      "<b>makes us</b> — ‘메익서스’처럼 두 낱말을 붙여서 이어 읽어요.",
+      "<b>stronger</b> — ‘스트롱거’. 문장 끝은 내려가며 힘있게!"
+    ],
+    mission: "🗣️ 크게 세 번 따라 말하고, 동생에게도 가르쳐 줘!"
+  },
+  mission: {
+    title: "🌞 오늘의 응원과 작은 미션",
+    html: "윤서야, 오늘도 스스로 신문을 펼친 네가 정말 멋져! 오늘은 기사 하나를 골라 엄마와 동생에게 소리 내어 읽어 줘. 어려운 낱말은 점선을 눌러 뜻을 확인하면 돼. 다 읽었으면 위의 배지를 눌러 오늘 도장을 찍자!"
+  },
+
+  source: "<b>기사 출처</b> · 연합뉴스(12/12), 전자신문·조선일보·서울신문(12/12), 뉴스인스페이스(12/10), 신화망(12/11), NASA·사이언스데일리(12/7·12/12), 동아사이언스(12/12), 엑스포츠뉴스(12/13).<br><b>사진</b> · NASA(포낙스 A) / 위키미디어 공용 — Eugene Lim(CC BY 2.0), Nardisoero(CC BY-SA 4.0), 독립기념관(공개).<br><b>날씨</b> · <a href=\"https://developer.apple.com/weatherkit/data-source-attribution/\">&#xF8FF; Weather</a> · AirKorea",
+
+  /* ── A4 1장 지면 ───────────────────── */
+  printTagline: "즐거운 일요일이야! 제일 기억에 남는 기사 하나, 엄마·동생에게 들려주기!",
+  printSub: "윤서신문 · 3분 컷 브리핑",
+  printLeft: [
+    { type: "art", k: "🌏 시사·사회", h: "쇼핑몰에서 57만 명 정보가 새어 나갔어요",
+      html: "<p>풀무원의 온라인 쇼핑몰 '샵풀무원'에서 고객 57만 명의 개인정보가 유출됐어요. 회사는 지난 9일 밤 외부에서 몰래 시스템에 들어온 사실을 확인했어요. 아이디, 이름, 전화번호, 주소, 공동현관 비밀번호까지 아홉 가지가 새어 나갈 수 있어요. 오랫동안 쓰지 않은 휴면 회원 39만 3천 명도 포함됐어요. 회사는 비밀번호를 바꾸고, 회사를 사칭한 문자(스미싱)를 조심하라고 당부했어요.</p>" +
+            "<div class=\"box\"><div class=\"t\">🔐 내 정보를 지키는 세 가지 약속</div><p>① 사이트마다 다른 비밀번호를 써요.</p><p>② 모르는 링크는 누르지 않아요.</p><p>③ 공동현관 비밀번호는 가끔 바꿔요.</p></div>" },
+    { type: "art", k: "💰 경제", h: "1달러에 1,327원… 원유 값은 7% 내렸어요",
+      html: "<p>12일 원·달러 환율은 1,327.7원으로, 하루 전보다 6.5원 올랐어요. 국제 원유는 배럴당 76.34달러로 한 주 동안 7.34% 내렸고, 금은 1.56%, 구리는 2.92% 내렸어요. 지난달 우리나라 물가는 1년 전보다 2.7% 올라 세 달째 오름폭이 줄었어요.</p>" +
+            "<table><thead><tr><th>무엇</th><th>최근 값</th><th>움직임</th></tr></thead><tbody><tr><td>미국 돈 1달러</td><td>1,327.7원</td><td>6.5원 ↑</td></tr><tr><td>원유</td><td>76.34달러</td><td>7.34% ↓</td></tr><tr><td>우리나라 물가</td><td>2.7%</td><td>오름폭 축소</td></tr></tbody></table>" +
+            "<p>달러가 비싸지면 사 오는 물건 값이 오르고, 기름값이 내려가면 버스·택시 요금과 물건을 옮기는 값이 가벼워져요.</p>" },
+    { type: "art", k: "🎭 문화·예술", h: "222m 건물 외벽이 커다란 영화관으로",
+      html: "<p>서울 동대문디자인플라자(DDP)의 222m 외벽이 화면이 됐어요. 10~13일 '넥스트 크리에이티브 서울'에서 버추얼 아이돌 영상이 펼쳐져요. 마지막 날인 13일에는 SM의 버추얼 그룹 '나이비스'가 케이팝 편곡과 미디어아트를 보여 줘요. 오후 5시 30분부터 밤 11시까지, 사전 신청 없이 무료예요.</p>" },
+    { type: "box", t: "🌞 오늘의 응원과 작은 미션",
+      html: "<p>윤서야, 오늘도 스스로 신문을 펼친 네가 정말 멋져! 기사 하나를 골라 엄마와 동생에게 소리 내어 읽어 줘.</p><p style=\"margin-bottom:0\">날씨 · 우리 동네 흐림, 낮 10도·밤 5도, 오후 늦게부터 이슬비(비 올 확률 92%). &#xF8FF; Weather · AirKorea</p>" }
+  ],
+  printRight: [
+    { type: "art", k: "🔭 과학", h: "은하가 부딪히는 순간, 9시간 만에 한 장에",
+      html: "<div class=\"fig\"><img src=\"img/galaxy.jpg\" alt=\"로만 우주망원경이 찍은 은하 포낙스 A\" width=\"1400\" height=\"925\"><div class=\"cap\">로만 우주망원경이 담은 은하 '포낙스 A'. 사진: NASA</div></div>" +
+            "<p>NASA의 새 우주망원경 '낸시 그레이스 로먼'이 12월 7일 첫 사진 7장을 공개했어요. 지구에서 6,500만 광년 떨어진 은하 '포낙스 A'는 두 은하가 약 30억 년째 부딪히고 합쳐지는 모습이에요. 예전 망원경으로는 100장이 넘는 사진을 한 달 넘게 모아야 했는데, 로먼은 9시간 만에 찍었어요.</p>" },
+    { type: "art", k: "🏸 스포츠", h: "75번 싸워 73번 이겼어요… 승률 97.3%",
+      html: "<div class=\"fig tall\"><img src=\"img/badminton.jpg\" alt=\"배드민턴 코트에 선 안세영 선수\" width=\"760\" height=\"1394\"><div class=\"cap\">안세영 선수(2019년 모습). 사진: Nardisoero / CC BY-SA 4.0</div></div>" +
+            "<p>배드민턴 세계 1위 안세영 선수가 올해 75경기에서 73승 2패, 승률 97.3%를 기록했어요. 단식 역대 최고 승률이에요. 한 시즌 11승을 두 해 연속, 아시안게임 2연패도 사상 처음이었고, BWF는 4년 연속 '올해의 선수'로 뽑았어요. 마지막 대회에서는 조별리그에서 탈락했지만 \"더 성장해서 돌아오겠다\"고 했어요. 한편 당구 김진아 선수는 1,636일 만에 첫 우승(상금 4,000만 원)을 했어요.</p>" },
+    { type: "art", k: "🏺 역사", h: "중국 땅에서 27년… 임시정부의 시간",
+      html: "<div class=\"fig\"><img src=\"img/imjeong.jpg\" alt=\"1920년 대한민국 임시정부 신년 축하회 기념 사진\" width=\"1100\" height=\"809\"><div class=\"cap\">1920년 1월 1일 임시정부 신년 축하회. 사진: 독립기념관(공개)</div></div>" +
+            "<p>1919년 우리나라는 중국 상하이에 대한민국 임시정부를 세우고, 1945년까지 27년 동안 상하이·충칭 등지를 옮겨 다니며 독립운동을 했어요. 12월 3일 연세대학교에서는 그 시간을 담은 사진전 '산하가 함께 증언하다―대한민국 임시정부, 중국에서의 세월'이 열렸어요.</p>" },
+    { type: "box", cls: "en-box", t: "🇺🇸 오늘의 영어 한 줄",
+      html: "<p class=\"en-line\">Practice makes us stronger!</p><p>뜻: 연습은 우리를 더 강하게 만들어 줘요! — 안세영의 75경기, 김진아의 1,636일.</p><p style=\"margin-bottom:0\">읽기: 프랙-티스 · 메익-서스(이어서) · 스트롱-거, 끝은 힘있게!</p>" },
+    { type: "box", t: "오늘의 사자성어 · 속담",
+      html: "<p><b>溫故知新(온고지신)</b> — 옛것을 익혀 새것을 앎. 옛일을 알면 오늘의 새 일도 더 잘 이해할 수 있어요.</p><p style=\"margin-bottom:0\"><b>낙숫물이 댓돌을 뚫는다</b> — 작은 노력도 꾸준히 하면 큰일을 이뤄요.</p>" }
+  ],
+  strip: [
+    { num: "57만", label: "쇼핑몰에서 새어 나간 고객 정보(명)" },
+    { num: "97.3%", label: "안세영 선수의 올해 승률" },
+    { num: "9시간", label: "로먼 망원경이 은하를 찍은 시간" }
+  ],
+  foot: "윤서신문 · 제2호 · 2026. 12. 13. · 기사 출처: 연합뉴스, 전자신문, 뉴스인스페이스, 신화망, NASA, 엑스포츠뉴스 · 사진: NASA, 위키미디어 공용(Eugene Lim CC BY 2.0, Nardisoero CC BY-SA 4.0, 독립기념관 공개) · 날씨: &#xF8FF; Weather, AirKorea",
+
+  dictNote: "기사에 나온 어려운 낱말 17개를 모았어요. 1면의 점선 낱말을 눌러도 뜻이 펼쳐져요.",
+  words: [
+    {w:"유출", h:"流出", p:"명사", m:"안에서 밖으로 흘러 나가는 것. 비밀스러운 정보가 밖으로 새어 나갈 때 써요.", e:"고객 정보가 유출됐다는 뉴스를 들었어요."},
+    {w:"개인정보", h:"個人情報", p:"명사", m:"이름, 전화번호, 주소처럼 '나'를 알아볼 수 있는 정보예요.", e:"개인정보는 내 방 열쇠와 같아서 함부로 주면 안 돼요."},
+    {w:"휴면", h:"休眠", p:"명사", m:"잠깐 쉬고 있는 상태. '휴면 회원'은 오랫동안 사이트에 들어오지 않은 회원이에요.", e:"휴면 회원도 개인정보는 그대로 남아 있어요."},
+    {w:"스미싱", h:"-", p:"명사", m:"문자메시지(sms)로 가짜 링크를 보내 개인정보를 빼 가는 사기예요.", e:"모르는 번호의 링크는 스미싱일 수 있어요."},
+    {w:"환율", h:"換率", p:"명사", m:"우리 돈과 다른 나라 돈을 바꿀 때의 비율이에요.", e:"환율이 오르면 달러로 사는 물건이 비싸져요."},
+    {w:"물가", h:"物價", p:"명사", m:"우리가 사는 물건과 서비스의 값이에요.", e:"물가가 오르면 같은 돈으로 살 수 있는 게 줄어요."},
+    {w:"원유", h:"原油", p:"명사", m:"땅속에서 뽑아낸, 아직 가공하지 않은 기름이에요.", e:"원유를 정제해서 휘발유를 만들어요."},
+    {w:"버추얼", h:"virtual", p:"관형사", m:"컴퓨터로 만든, 실제로는 없지만 있는 것처럼 보이는 것이에요.", e:"버추얼 아이돌은 사람이 아니에요."},
+    {w:"미디어아트", h:"media art", p:"명사", m:"영상, 빛, 소리 같은 매체를 이용해 만든 예술이에요.", e:"건물 벽에 비치는 영상도 미디어아트예요."},
+    {w:"임시정부", h:"臨時政府", p:"명사", m:"나라가 어려움을 겪을 때, 나라를 대신해 임시로 세운 정부예요.", e:"대한민국 임시정부는 상하이에서 세워졌어요."},
+    {w:"독립운동", h:"獨立運動", p:"명사", m:"다른 나라의 지배에서 벗어나 스스로 서려는 움직임이에요.", e:"많은 사람이 독립운동에 힘을 보탰어요."},
+    {w:"승률", h:"勝率", p:"명사", m:"경기에서 이긴 비율이에요. 10번 중 7번 이기면 승률은 70%예요.", e:"승률 97.3%는 거의 다 이겼다는 뜻이에요."},
+    {w:"연패", h:"連霸", p:"명사", m:"우승을 거듭하는 것. '2연패'는 두 번 연속 우승이에요.", e:"그 선수는 대회 2연패를 달성했어요."},
+    {w:"광년", h:"光年", p:"명사", m:"빛이 1년 동안 가는 거리예요. 아주아주 먼 거리를 나타내요.", e:"6,500만 광년은 상상하기 어려울 만큼 먼 거리예요."},
+    {w:"은하", h:"銀河", p:"명사", m:"별과 가스, 먼지가 모여 이루어진 거대한 별의 모임이에요.", e:"우리은하에는 태양이 있어요."},
+    {w:"중력", h:"重力", p:"명사", m:"물체끼리 서로 끌어당기는 힘이에요.", e:"중력 때문에 은하들이 서로 부딪히기도 해요."},
+    {w:"우주망원경", h:"宇宙望遠鏡", p:"명사", m:"지구 밖 우주에 띄워 별과 은하를 관찰하는 망원경이에요.", e:"우주망원경은 공기 때문에 흐려지지 않아요."}
+  ]
+}
+
+};
+
+
+(function(){
+  "use strict";
+
+  var ORDER = Object.keys(EDITIONS).sort().reverse();   /* 최신 호가 앞 */
+  var LATEST = ORDER[0];
+  var READ_PREFIX = "ynp_read_";
+  var state = { date: LATEST };
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function dateParts(key){ var p = key.split("-"); return { y:+p[0], m:+p[1], d:+p[2] }; }
+  function dateKor(key){ var p = dateParts(key); return p.y + "년 " + p.m + "월 " + p.d + "일"; }
+  function shortDate(key){ var p = dateParts(key); return pad(p.m) + "." + pad(p.d); }
+  function weekdayOf(key){ return ["일","월","화","수","목","금","토"][new Date(key + "T12:00:00").getDay()]; }
+  function labelOf(key){ var p = dateParts(key); return p.m + "월 " + p.d + "일 (" + weekdayOf(key) + ")"; }
+
+  /* ── 1면 그리기 ─────────────────────── */
+  function figHTML(f){
+    return '<figure><img class="' + (f.cls || "") + '" src="' + f.src + '" alt="' + f.alt + '"' +
+      (f.w ? ' width="' + f.w + '" height="' + f.h + '"' : '') + ' loading="lazy">' +
+      '<figcaption>' + f.cap + '</figcaption></figure>';
+  }
+  function tableHTML(t){
+    var h = '<table class="price">' + (t.cap ? '<caption>' + t.cap + '</caption>' : '') +
+      '<thead><tr>';
+    t.head.forEach(function(c){ h += '<th>' + c + '</th>'; });
+    h += '</tr></thead><tbody>';
+    t.rows.forEach(function(r){
+      h += '<tr>';
+      r.forEach(function(c, i){ h += '<td' + (i === 1 ? ' class="num"' : '') + '>' + c + '</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function chartHTML(c){
+    var h = '<figure class="chart"><div class="ctitle">' + c.title + '</div><div class="csub">' + c.sub + '</div>';
+    c.bars.forEach(function(b){
+      h += '<div class="bar"><span class="lab">' + b.lab + '</span>' +
+           '<div class="track" style="--w:' + b.w + '"><div class="fill"></div></div>' +
+           '<span class="val">' + b.val + '</span></div>';
+    });
+    h += '<div class="axis">' + c.axis.map(function(x){ return '<span>' + x + '</span>'; }).join("") + '</div></figure>';
+    return h;
+  }
+  function articleHTML(a){
+    var h = '<article class="article">';
+    h += '<span class="sect ' + a.cls + '">' + a.sect + '</span>';
+    h += '<h3 class="head">' + a.title + '</h3>';
+    if(a.fig) h += figHTML(a.fig);
+    if(a.lede) h += '<p class="lede">' + a.lede + '</p>';
+    (a.paras || []).forEach(function(p){ h += '<p>' + p + '</p>'; });
+    if(a.table) h += tableHTML(a.table);
+    if(a.chart) h += chartHTML(a.chart);
+    (a.after || []).forEach(function(p){ h += '<p>' + p + '</p>'; });
+    if(a.box){
+      h += '<div class="tip"><h4>' + a.box.h + '</h4><ul>';
+      a.box.items.forEach(function(t){ h += '<li>' + t + '</li>'; });
+      h += '</ul></div>';
+    }
+    return h + '</article>';
+  }
+  function wisdomHTML(ed){
+    var w = ed.wisdom, p = ed.proverb, h = "";
+    h += '<div class="card"><div class="lab">오늘의 사자성어</div>' +
+         '<div class="hanja">' + w.hanja + '</div>' +
+         '<div class="reading">' + w.reading + '</div>' +
+         '<p class="mean">' + w.mean + '</p>' +
+         '<p class="use">' + w.use + '</p></div>';
+    h += '<div class="card"><div class="lab">오늘의 속담</div>' +
+         '<div class="hanja" style="font-size:20px;letter-spacing:0">' + p.text + '</div>' +
+         '<div class="reading">' + p.reading + '</div>' +
+         '<p class="mean">' + p.mean + '</p>' +
+         '<p class="use">' + p.use + '</p></div>';
+    return h;
+  }
+  function englishHTML(e){
+    return '<div class="card en">' +
+      '<div class="lab">🇺🇸 오늘의 영어 한 줄</div>' +
+      '<p class="en-line">' + e.line + '</p>' +
+      '<p class="en-say">' + e.say + '</p>' +
+      '<p class="en-mean">' + e.mean + '</p>' +
+      '<p class="use">' + e.note + '</p>' +
+      '<ul class="en-tips">' + e.tips.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul>' +
+      '<p class="en-mission">' + e.mission + '</p>' +
+      '</div>';
+  }
+  function paperHTML(ed){
+    var h = "";
+    h += '<div class="briefbox"><h2>' + ed.briefTitle + '</h2><ol>' +
+         ed.brief.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ol></div>';
+    h += '<div class="weatherbox"><span class="wico" aria-hidden="true">' + ed.weather.icon + '</span>' +
+         '<span>' + ed.weather.html + '</span></div>';
+    h += '<div class="articles-grid">' + ed.articles.map(articleHTML).join("") + '</div>';
+    h += '<div class="wisdom">' + wisdomHTML(ed) + englishHTML(ed.english) +
+         '<div class="mission"><b>' + ed.mission.title + '</b>' + ed.mission.html + '</div></div>';
+    h += '<div class="source">' + ed.source + '</div>';
+    return h;
+  }
+
+  /* ── A4 지면 그리기 ─────────────────── */
+  function printBlock(b){
+    if(b.type === "box"){
+      return '<div class="box' + (b.cls ? " " + b.cls : "") + '">' +
+        (b.t ? '<div class="t">' + b.t + '</div>' : '') + b.html + '</div>';
+    }
+    return '<article><div class="k">' + b.k + '</div><h2>' + b.h + '</h2>' + b.html + '</article>';
+  }
+  function printHTML(ed){
+    var key = state.date;
+    var h = '<div class="ph"><div class="ph-top"><h1>윤서신문</h1>' +
+      '<div class="meta"><b>' + dateKor(key) + ' ' + ed.weekday + '</b> · ' + ed.issue + '<br>' +
+      '윤서신문 · 3분 컷 브리핑</div></div>' +
+      '<div class="sub">' + ed.printTagline + '</div></div>';
+    h += '<div class="cols"><div class="col">' + ed.printLeft.map(printBlock).join("") + '</div>' +
+         '<div class="col">' + ed.printRight.map(printBlock).join("") + '</div></div>';
+    h += '<div class="stript">이 주의 숫자</div><div class="strip">' +
+         ed.strip.map(function(s){ return '<div><b>' + s.num + '</b><span>' + s.label + '</span></div>'; }).join("") +
+         '</div>';
+    h += '<div class="foot">' + ed.foot + '</div>';
+    return h;
+  }
+
+  /* ── 읽음 기록 ─────────────────────── */
+  function readDates(){
+    var out = [];
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(READ_PREFIX) === 0){ out.push(k.slice(READ_PREFIX.length)); }
+      }
+    }catch(e){}
+    return out.sort();
+  }
+  function addDays(iso, n){
+    var d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function renderStreak(dateKey){
+    var dates = readDates();
+    var total = dates.length;
+    var marked = dates.indexOf(dateKey) !== -1;
+    var streak = 0, cursor = LATEST;
+    while(dates.indexOf(cursor) !== -1){ streak++; cursor = addDays(cursor, -1); }
+
+    var btn = document.getElementById("streakBtn");
+    var txt = document.getElementById("streakText");
+    var hint = document.getElementById("streakHint");
+    var stamp = document.getElementById("stamp");
+    document.getElementById("stampDate").textContent = shortDate(dateKey);
+
+    txt.textContent = "총 " + total + "일 읽었어요!" +
+      (marked ? (dateKey === LATEST ? " · 오늘 읽음 ✓" : " · 읽음 ✓") : "");
+
+    if(marked){
+      btn.classList.add("done");
+      hint.textContent = streak > 1 ? streak + "일 연속으로 읽고 있어요! 대단해!" : "도장을 찍었어요. 내일 또 만나요!";
+      stamp.style.opacity = ".92";
+      stamp.style.transform = "rotate(-14deg) scale(1)";
+    }else{
+      btn.classList.remove("done");
+      hint.textContent = "배지를 누르면 이 신문 읽음 도장이 찍혀요.";
+      stamp.style.opacity = "0";
+    }
+  }
+  function markRead(){
+    var d = state.date;
+    if(readDates().indexOf(d) !== -1){ renderStreak(d); return; }
+    try{ localStorage.setItem(READ_PREFIX + d, "1"); }catch(e){}
+    renderStreak(d);
+    var stamp = document.getElementById("stamp");
+    stamp.classList.remove("pop");
+    void stamp.offsetWidth;
+    stamp.classList.add("pop");
+  }
+  document.getElementById("streakBtn").addEventListener("click", markRead);
+
+  /* ── 탭 ─────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  var views = { paper:document.getElementById("view-paper"), print:document.getElementById("view-print"), dict:document.getElementById("view-dict") };
+  function show(name){
+    tabs.forEach(function(b){ b.setAttribute("aria-selected", b.dataset.view === name ? "true" : "false"); });
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle("on", k === name); });
+    try{ sessionStorage.setItem("ynp_tab", name); }catch(e){}
+    if(name === "print"){ fitA4(); }
+    window.scrollTo({ top:0, behavior:"instant" in document.documentElement.style ? "instant" : "auto" });
+  }
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.view); }); });
+
+  /* ── 국어사전 ───────────────────────── */
+  function curWords(){ return EDITIONS[state.date].words || []; }
+  function byWord(w){
+    var list = curWords();
+    for(var i = 0; i < list.length; i++){ if(list[i].w === w) return list[i]; }
+    return null;
+  }
+  function wordCard(d){
+    var div = document.createElement("div");
+    div.className = "word-card";
+    var top = document.createElement("div");
+    top.className = "top";
+    var w = document.createElement("span"); w.className = "w"; w.textContent = d.w;
+    var h = document.createElement("span"); h.className = "h"; h.textContent = d.h;
+    var p = document.createElement("span"); p.className = "p"; p.textContent = d.p;
+    top.appendChild(w); if(d.h && d.h !== "-"){ top.appendChild(h); } top.appendChild(p);
+    var m = document.createElement("p"); m.className = "m"; m.textContent = d.m;
+    var e = document.createElement("p"); e.className = "e"; e.textContent = "“" + d.e + "”";
+    div.appendChild(top); div.appendChild(m); div.appendChild(e);
+    return div;
+  }
+  var list = document.getElementById("dictList");
+  function renderDict(q){
+    var query = (q || "").trim().toLowerCase();
+    list.innerHTML = "";
+    var words = curWords();
+    var shown = 0;
+    words.forEach(function(d){
+      var hay = (d.w + " " + d.h + " " + d.m + " " + d.e).toLowerCase();
+      if(query && hay.indexOf(query) === -1) return;
+      list.appendChild(wordCard(d));
+      shown++;
+    });
+    document.getElementById("dictCount").textContent = query ? (shown + "개를 찾았어요") : ("모두 " + words.length + "개 낱말");
+    if(shown === 0){
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "그 낱말은 이 신문에 없어요. 다른 낱말로 찾아볼까요?";
+      list.appendChild(empty);
+    }
+  }
+  document.getElementById("dictSearch").addEventListener("input", function(e){ renderDict(e.target.value); });
+
+  /* ── 낱말 팝업 ──────────────────────── */
+  var pop = document.getElementById("pop");
+  function openPop(w){
+    var d = byWord(w);
+    if(!d) return;
+    document.getElementById("popWord").textContent = d.w;
+    document.getElementById("popHanja").textContent = (d.h && d.h !== "-") ? d.h : "";
+    document.getElementById("popPos").textContent = d.p;
+    document.getElementById("popMean").textContent = d.m;
+    document.getElementById("popEx").textContent = "“" + d.e + "”";
+    pop.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closePop(){
+    pop.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest(".dict-word") : null;
+    if(el){ openPop(el.dataset.w); }
+  });
+  document.getElementById("popClose").addEventListener("click", closePop);
+  document.getElementById("popBack").addEventListener("click", closePop);
+
+  /* ── 신문 보관함 ────────────────────── */
+  var edpop = document.getElementById("edpop");
+  function buildEdList(){
+    var ul = document.getElementById("edList");
+    ul.innerHTML = "";
+    ORDER.forEach(function(key){
+      var ed = EDITIONS[key];
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "editem";
+      b.setAttribute("aria-current", key === state.date ? "true" : "false");
+      var right = key === LATEST
+        ? '<span class="now">오늘</span>'
+        : (key === state.date ? '<span class="chk">✓</span>' : "");
+      b.innerHTML = '<span><span class="d">' + labelOf(key) + ' · ' + ed.issue + '</span>' +
+        '<span class="m">' + ed.articles[0].title + '</span></span>' + right;
+      b.addEventListener("click", function(){ selectEdition(key); closeEd(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    document.getElementById("edCount").textContent = ORDER.length;
+    document.getElementById("edNote").textContent = ORDER.length > 1
+      ? "모두 " + ORDER.length + "호가 모여 있어요. 날마다 한 호씩 차곡차곡 쌓여요."
+      : "지난 호는 이렇게 날마다 쌓여요. 다음 신문이 나오면 여기에 함께 모여요.";
+  }
+  function openEd(){
+    buildEdList();
+    edpop.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeEd(){
+    edpop.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("edBtn").addEventListener("click", openEd);
+  document.getElementById("edClose").addEventListener("click", closeEd);
+  document.getElementById("edBack").addEventListener("click", closeEd);
+  document.getElementById("backToday").addEventListener("click", function(){ selectEdition(LATEST); });
+
+  /* ── 호 고르기 ──────────────────────── */
+  function selectEdition(key){
+    if(!EDITIONS[key]) return;
+    state.date = key;
+    var ed = EDITIONS[key];
+
+    document.getElementById("dlDate").textContent = dateKor(key) + " " + ed.weekday;
+    document.getElementById("dlIssue").textContent = ed.issue;
+    document.getElementById("mlRule").textContent = ed.headerBar;
+    document.getElementById("mTagline").innerHTML = ed.tagline;
+    document.getElementById("paperBody").innerHTML = paperHTML(ed);
+    document.getElementById("a4").innerHTML = printHTML(ed);
+    document.getElementById("dictNote").textContent = ed.dictNote || "";
+    document.getElementById("dictSearch").value = "";
+    renderDict("");
+
+    var note = document.getElementById("pastNote");
+    if(key === LATEST){
+      note.hidden = true;
+    }else{
+      note.hidden = false;
+      document.getElementById("pastNoteText").textContent =
+        "지난 호 · " + labelOf(key) + " " + ed.issue + "를 보고 있어요.";
+    }
+
+    renderStreak(key);
+    buildEdList();
+    try{ sessionStorage.setItem("ynp_edition", key); }catch(e){}
+    fitA4();
+  }
+
+  /* ── A4 미리보기 크기 맞추기 ─────────── */
+  function fitA4(){
+    var wrap = document.getElementById("a4wrap");
+    var page = document.getElementById("a4");
+    if(!wrap || !page) return;
+    var mm = 96 / 25.4;
+    var w = 210 * mm, h = 297 * mm;
+    var scale = Math.min(1, wrap.clientWidth / w);
+    page.style.transform = "scale(" + scale + ")";
+    wrap.style.height = (h * scale) + "px";
+  }
+  window.addEventListener("resize", function(){ if(views.print.classList.contains("on")) fitA4(); });
+
+  /* ── 인쇄 ───────────────────────────── */
+  document.getElementById("printBtn").addEventListener("click", function(){
+    var page = document.getElementById("a4");
+    var prev = page.style.transform;
+    page.style.transform = "none";
+    window.print();
+    setTimeout(function(){ page.style.transform = prev; fitA4(); }, 400);
+  });
+  window.addEventListener("beforeprint", function(){
+    var page = document.getElementById("a4");
+    page.dataset.prevTransform = page.style.transform;
+    page.style.transform = "none";
+  });
+  window.addEventListener("afterprint", function(){ fitA4(); });
+
+  /* ── 시작 ───────────────────────────── */
+  var savedEd = null, savedTab = null;
+  try{
+    savedEd = sessionStorage.getItem("ynp_edition");
+    savedTab = sessionStorage.getItem("ynp_tab");
+  }catch(e){}
+  selectEdition(savedEd && EDITIONS[savedEd] ? savedEd : LATEST);
+  show(savedTab && views[savedTab] ? savedTab : "paper");
+  fitA4();
+})();
+</script>
+</body>
+</html>
