@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFC43D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="효신신문">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>효신신문</title>
+<style>
+  :root{
+    --paper:#FFF7E6;
+    --paper2:#FFEFC8;
+    --card:#FFFDF6;
+    --ink:#4A3A27;
+    --ink-soft:#7B664E;
+    --ink-faint:#A8937A;
+    --sun:#FFC43D;
+    --sun-deep:#EFA517;
+    --sun-soft:#FFF0BE;
+    --mint:#4FC3A8;
+    --mint-soft:#DEF6EE;
+    --coral:#FF8E77;
+    --coral-soft:#FFE8E2;
+    --sky:#79B6E8;
+    --sky-soft:#E5F2FC;
+    --grape:#A98BE0;
+    --grape-soft:#F0E9FC;
+    --rule:#F1DFBB;
+    --shadow:0 2px 0 rgba(120,90,40,.05), 0 14px 30px -20px rgba(90,60,20,.55);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1B1610;
+      --paper2:#241C12;
+      --card:#251E15;
+      --ink:#FBEFD8;
+      --ink-soft:#D8C6AC;
+      --ink-faint:#A6957D;
+      --sun:#FFD36B;
+      --sun-deep:#FFC24D;
+      --sun-soft:#3A2D12;
+      --mint:#7FE0C6;
+      --mint-soft:#1E3A32;
+      --coral:#FFA894;
+      --coral-soft:#3A241F;
+      --sky:#A9D2F5;
+      --sky-soft:#1B2E42;
+      --grape:#C6AEEF;
+      --grape-soft:#2B2440;
+      --rule:#3A2E1E;
+      --shadow:0 2px 0 rgba(0,0,0,.4), 0 14px 30px -20px rgba(0,0,0,.95);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--paper2) 0%, transparent 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,h4{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.01em}
+
+  /* ── 위쪽 탭 ─────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    padding:calc(8px + env(safe-area-inset-top)) 10px 9px;
+    background:color-mix(in srgb, var(--paper) 93%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .tabs{display:flex;gap:7px;max-width:960px;margin:0 auto}
+  .tabs button{
+    flex:1 1 0;min-width:0;font-family:Jua,sans-serif;font-size:13.5px;line-height:1.3;
+    color:var(--ink-soft);background:var(--card);
+    border:2px solid var(--rule);border-radius:16px;
+    padding:9px 3px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    transition:transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .tabs button .ico{font-size:17px;line-height:1.1}
+  .tabs button[aria-selected="true"]{
+    background:var(--sun);color:#4A3A27;border-color:var(--sun-deep);
+    box-shadow:0 3px 0 var(--sun-deep);
+  }
+  .tabs button:active{transform:translateY(1px)}
+
+  main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:12px 11px 0}
+  .view{display:none}
+  .view.on{display:block}
+
+  /* ── 지난 호 고르기 ─────────────────── */
+  .editions{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
+  .editions::-webkit-scrollbar{display:none}
+  .editions button{
+    flex:0 0 auto;font-family:inherit;cursor:pointer;
+    border:2px solid var(--rule);background:var(--card);color:var(--ink-soft);
+    border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;
+    display:flex;align-items:center;gap:5px;
+  }
+  .editions button[aria-current="true"]{background:var(--mint-soft);border-color:var(--mint);color:var(--ink)}
+  .editions .dot{font-size:11px;background:var(--sun);color:#4A3A27;border-radius:999px;padding:1px 7px;font-weight:800}
+  .editions-note{font-size:12px;color:var(--ink-faint);padding:0 2px 9px}
+
+  /* ── 신문 지면 ───────────────────────── */
+  .sheet{
+    position:relative;background:var(--card);
+    border:2px solid var(--rule);border-radius:26px;
+    box-shadow:var(--shadow);
+    padding:15px 14px 22px;overflow:hidden;
+  }
+  .sheet::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:8px;
+    background:repeating-linear-gradient(90deg,var(--sun) 0 22px,var(--mint) 22px 44px,var(--coral) 44px 66px,var(--sky) 66px 88px);
+    opacity:.9;
+  }
+  .dateline{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:6px;padding-bottom:7px;border-bottom:1.5px dashed var(--rule);
+    font-size:12.5px;color:var(--ink-faint);font-weight:700;
+  }
+  .dateline b{color:var(--coral);font-weight:800}
+  .chip-mini{
+    white-space:nowrap;font-size:11.5px;font-weight:800;color:var(--ink-soft);
+    border:1.5px solid var(--rule);border-radius:999px;padding:2px 9px;background:var(--paper);
+  }
+  .masthead{text-align:center;padding:12px 0 4px}
+  .masthead .chick{font-size:34px;line-height:1;display:block;margin-bottom:2px}
+  h1.mast{
+    font-size:clamp(34px,10.4vw,52px);line-height:1.05;margin:0;color:var(--ink);
+    text-shadow:0 3px 0 var(--sun-soft);
+  }
+  .mast-sub{
+    display:inline-block;margin-top:8px;font-family:Gaegu,sans-serif;font-size:15px;
+    color:var(--ink-soft);background:var(--sun-soft);border-radius:999px;padding:2px 13px;
+  }
+  .tagline{
+    text-align:center;font-size:14.5px;color:var(--ink-soft);
+    margin:10px auto 0;max-width:32em;line-height:1.75;
+  }
+  .tagline b{color:var(--coral)}
+
+  /* ── 읽음 도장 ───────────────────────── */
+  .streak-row{
+    display:flex;align-items:center;gap:9px;margin:13px 0 4px;flex-wrap:wrap;justify-content:center;
+  }
+  .badge{
+    font-family:Jua,sans-serif;font-size:16px;color:#4A3A27;cursor:pointer;
+    background:var(--sun);border:2px solid var(--sun-deep);border-radius:999px;
+    padding:8px 18px;box-shadow:0 3px 0 var(--sun-deep);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .badge:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sun-deep)}
+  .badge.done{background:var(--mint);border-color:#2E9C84;box-shadow:0 3px 0 #2E9C84}
+  .stamp{
+    border:2.5px dashed var(--coral);color:var(--coral);border-radius:14px;
+    padding:2px 9px;font-family:Jua,sans-serif;font-size:14px;line-height:1.25;
+    display:inline-flex;flex-direction:column;align-items:center;
+    opacity:0;transform:rotate(-16deg) scale(.7);transition:all .45s cubic-bezier(.2,1.6,.4,1);
+  }
+  .stamp.on{opacity:.95;transform:rotate(-9deg) scale(1)}
+  .stamp.pop{animation:stampPop .5s ease}
+  @keyframes stampPop{0%{transform:rotate(-9deg) scale(1.7);opacity:0}60%{transform:rotate(-9deg) scale(.95);opacity:1}100%{transform:rotate(-9deg) scale(1)}}
+  .streak-hint{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--ink-faint);margin:0}
+
+  /* ── 오늘의 세 소식 ─────────────────── */
+  .briefbox{
+    margin-top:15px;background:var(--mint-soft);border:1.5px solid var(--mint);
+    border-radius:20px;padding:12px 14px 6px;
+  }
+  .briefbox h2{font-size:17px;margin:0 0 6px;color:var(--ink)}
+  .briefbox ol{margin:0 0 8px;padding-left:20px}
+  .briefbox li{font-size:14.5px;line-height:1.7;margin-bottom:7px}
+  .briefbox b{color:var(--coral)}
+
+  /* ── 날씨 ────────────────────────────── */
+  .weatherbox{
+    display:flex;gap:10px;align-items:flex-start;margin-top:12px;
+    background:var(--sky-soft);border:1.5px solid var(--sky);border-radius:18px;padding:11px 13px;
+    font-size:13.5px;line-height:1.65;
+  }
+  .weatherbox .wico{font-size:26px;line-height:1}
+  .weatherbox b{font-family:Jua,sans-serif;font-size:15px}
+  .credit{display:block;margin-top:4px;font-size:11px;color:var(--ink-faint)}
+  .credit a{color:inherit}
+
+  /* ── 기사 ────────────────────────────── */
+  .articles{margin-top:6px}
+
+  .article{margin-top:16px;padding-top:15px;border-top:1.5px dashed var(--rule)}
+  .article:first-child{border-top:none;padding-top:6px}
+  .sect{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:Jua,sans-serif;font-size:13.5px;border-radius:999px;padding:3px 12px;
+    border:1.5px solid transparent;
+  }
+  .sect.soc{background:var(--coral-soft);border-color:var(--coral);color:var(--ink)}
+  .sect.eco{background:var(--sun-soft);border-color:var(--sun);color:var(--ink)}
+  .sect.cul{background:var(--grape-soft);border-color:var(--grape);color:var(--ink)}
+  .sect.his{background:#F3E8D6;border-color:#D8BE93;color:var(--ink)}
+  .sect.spo{background:var(--mint-soft);border-color:var(--mint);color:var(--ink)}
+  .sect.sci{background:var(--sky-soft);border-color:var(--sky);color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .sect.his{background:#33291B;border-color:#7A6340} }
+  h3.head{font-size:21.5px;line-height:1.35;margin:9px 0 7px}
+  .article p.lede{
+    font-size:16.5px;line-height:1.8;margin:0 0 9px;font-weight:600;color:var(--ink);
+  }
+  .article p.par{font-size:16px;line-height:1.95;margin:0 0 9px;color:var(--ink-soft)}
+  .article p.par b{color:var(--ink);font-weight:700}
+
+  figure.photo{margin:11px 0 12px}
+  figure.photo img{
+    display:block;width:100%;height:auto;border-radius:16px;
+    border:2px solid var(--rule);background:var(--paper2);
+  }
+  figure.photo figcaption{font-size:11.5px;color:var(--ink-faint);margin-top:5px;line-height:1.5}
+
+  .tip{
+    background:var(--sun-soft);border:1.5px dashed var(--sun-deep);border-radius:16px;
+    padding:10px 13px 8px;margin:10px 0 4px;
+  }
+  .tip h4{margin:0 0 5px;font-size:15px;color:var(--ink)}
+  .tip ul{margin:0;padding-left:19px}
+  .tip li{font-size:14px;line-height:1.7;margin-bottom:3px}
+
+  /* 표 */
+  .tablewrap{margin:11px 0 10px;overflow-x:auto}
+  table.num{
+    width:100%;border-collapse:separate;border-spacing:0;font-size:14px;
+    border:1.5px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--card);
+  }
+  table.num caption{
+    caption-side:top;text-align:left;font-family:Jua,sans-serif;font-size:14.5px;
+    padding:0 0 6px;color:var(--ink);
+  }
+  table.num th{
+    background:var(--sun-soft);font-family:Jua,sans-serif;font-weight:400;
+    font-size:13px;padding:8px 6px;text-align:center;border-bottom:1.5px solid var(--rule);
+  }
+  table.num td{
+    padding:9px 6px;text-align:center;border-bottom:1px solid var(--rule);
+    color:var(--ink-soft);font-size:13.5px;
+  }
+  table.num tr:last-child td{border-bottom:none}
+  table.num td:first-child{font-weight:700;color:var(--ink);text-align:left;padding-left:10px}
+  table.num td.big{font-family:Jua,sans-serif;font-size:15.5px;color:var(--ink);white-space:nowrap}
+  table.num td.down{color:#1F7F69;font-weight:800}
+  .table-note{font-size:13px;color:var(--ink-soft);margin:2px 0 0;font-family:Gaegu,sans-serif}
+  .table-note b{font-family:Jua,sans-serif;color:var(--coral);font-size:14.5px}
+
+  /* 막대그래프 */
+  .chart{
+    margin:12px 0 10px;background:var(--sky-soft);border:1.5px solid var(--sky);
+    border-radius:18px;padding:12px 13px 9px;
+  }
+  .chart .ctitle{font-family:Jua,sans-serif;font-size:15.5px;margin-bottom:2px}
+  .chart .csub{font-size:12px;color:var(--ink-soft);margin-bottom:10px}
+  .bar{display:grid;grid-template-columns:5.6em 1fr 3.1em;align-items:center;gap:7px;margin-bottom:8px}
+  .bar .lab{font-size:13px;color:var(--ink-soft);text-align:right;line-height:1.25}
+  .track{position:relative;height:17px;background:rgba(255,255,255,.65);border-radius:999px;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .track{background:rgba(255,255,255,.12)} }
+  .fill{
+    position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);
+    border-radius:999px;background:linear-gradient(90deg,var(--mint),#8AE3CB);
+  }
+  .bar:first-of-type .fill{background:linear-gradient(90deg,var(--sun),#FFDE8A)}
+  .bar .val{font-family:Jua,sans-serif;font-size:14px;color:var(--ink);text-align:right;white-space:nowrap}
+  .axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-faint);margin:2px 0 2px 6.3em;padding-right:3.4em}
+  .chart .csrc{font-size:10.5px;color:var(--ink-faint);margin:6px 0 0}
+
+  /* ── 사자성어·속담·영어 ──────────────── */
+  .wisdom{margin-top:18px;display:grid;gap:11px}
+  @media (min-width:760px){ .wisdom{grid-template-columns:1fr 1fr} .wisdom .wcard.mission{grid-column:1 / -1} }
+  .wcard{border-radius:20px;padding:13px 15px;border:2px solid var(--rule);background:var(--card)}
+  .wcard .lab{font-family:Jua,sans-serif;font-size:13px;color:var(--ink-soft);margin-bottom:4px}
+  .wcard.hanja{border-color:var(--coral);background:var(--coral-soft)}
+  .wcard.speed{border-color:var(--mint);background:var(--mint-soft)}
+  .wcard.eng{border-color:var(--sky);background:var(--sky-soft)}
+  .hanja-big{font-family:Jua,sans-serif;font-size:30px;letter-spacing:.06em;line-height:1.2;color:var(--ink)}
+  .reading{font-size:14px;font-weight:800;color:var(--coral);margin:1px 0 5px}
+  .hunum{font-size:12.5px;color:var(--ink-soft);margin:0 0 6px}
+  .wcard p{margin:0 0 6px;font-size:14.5px;line-height:1.78;color:var(--ink-soft)}
+  .wcard p b{color:var(--ink)}
+  .wcard .use{font-family:Gaegu,sans-serif;font-size:15px;color:var(--ink);background:rgba(255,255,255,.55);border-radius:12px;padding:6px 10px}
+  @media (prefers-color-scheme: dark){ .wcard .use{background:rgba(255,255,255,.07)} }
+  .speed-word{font-family:Jua,sans-serif;font-size:21px;line-height:1.3;margin:0 0 4px;color:var(--ink)}
+  .en-line{font-family:Jua,sans-serif;font-size:24px;line-height:1.3;color:var(--ink);margin:0 0 4px}
+  .en-say{font-size:13.5px;color:var(--ink-soft);margin:0 0 4px}
+  .en-mean{font-size:14.5px;color:var(--ink);font-weight:700;margin:0 0 6px}
+  .en-tips{margin:0 0 6px;padding-left:18px}
+  .en-tips li{font-size:13px;line-height:1.65;color:var(--ink-soft)}
+  .en-mission{font-family:Gaegu,sans-serif;font-size:15px;color:var(--ink);margin:0}
+
+  .mission{
+    border:2px solid var(--sun);background:linear-gradient(180deg,var(--sun-soft),rgba(255,255,255,0));
+    border-radius:20px;padding:14px 16px;
+  }
+  .mission b{font-family:Jua,sans-serif;font-size:16px;display:block;margin-bottom:5px}
+  .mission p{margin:0;font-size:15px;line-height:1.85;color:var(--ink-soft)}
+  .mission .do{margin-top:8px;font-family:Gaegu,sans-serif;font-size:15.5px;color:var(--ink)}
+
+  .source{
+    margin-top:15px;padding-top:11px;border-top:1.5px dashed var(--rule);
+    font-size:11px;line-height:1.7;color:var(--ink-faint);
+  }
+  .source b{color:var(--ink-soft)}
+  .source a{color:inherit}
+
+  /* ── 낱말 점선 ───────────────────────── */
+  .dict-word{
+    border-bottom:2px dotted var(--coral);color:inherit;cursor:pointer;
+    background:linear-gradient(180deg,transparent 72%,rgba(255,142,119,.18) 72%);
+  }
+  .dict-word:active{background:rgba(255,142,119,.3)}
+
+  /* ── 프린트 미리보기 ─────────────────── */
+  .printbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--card);border:1.5px solid var(--rule);border-radius:16px;
+    padding:9px 12px;margin-bottom:10px;font-size:12.5px;color:var(--ink-soft);
+  }
+  .printbar button{
+    font-family:Jua,sans-serif;font-size:14px;border:2px solid var(--sun-deep);
+    background:var(--sun);color:#4A3A27;border-radius:12px;padding:7px 14px;cursor:pointer;
+    box-shadow:0 2px 0 var(--sun-deep);
+  }
+  .printhint{font-size:12px;color:var(--ink-faint);margin:0 0 10px;line-height:1.6}
+  .a4-wrap{overflow:hidden;border-radius:14px;border:1.5px solid var(--rule);background:#fff}
+  .a4{
+    width:210mm;min-height:297mm;background:#fff;color:#2A2118;
+    padding:9mm 10mm 8mm;margin:0 auto;transform-origin:top left;
+    font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;
+    display:flex;flex-direction:column;
+  }
+  .a4 .ph{border-bottom:2.5px solid #2A2118;padding-bottom:2.4mm;margin-bottom:2.6mm}
+  .a4 .ph-top{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm}
+  .a4 .ph h1{font-family:Jua,sans-serif;font-size:19pt;line-height:1;margin:0;letter-spacing:-.01em}
+  .a4 .ph .meta{font-size:6.9pt;line-height:1.5;text-align:right;color:#4A3A27}
+  .a4 .ph .meta b{font-size:7.6pt}
+  .a4 .sub{font-family:Gaegu,sans-serif;font-size:8.6pt;color:#6B563E;margin-top:1.4mm;line-height:1.4}
+  .a4 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;flex:1 1 auto}
+  .a4 .col{min-width:0}
+  .a4 article{break-inside:avoid;padding-bottom:1.8mm;margin-bottom:1.8mm;border-bottom:.4pt dashed #C9B79C}
+  .a4 article:last-child{border-bottom:none}
+  .a4 .k{
+    display:inline-block;font-family:Jua,sans-serif;font-size:7pt;color:#3A2A18;
+    background:#FFEFC8;border:.5pt solid #E3B85C;border-radius:9pt;padding:.2mm 1.6mm;
+  }
+  .a4 h2{font-family:Jua,sans-serif;font-size:10.6pt;line-height:1.28;margin:.9mm 0 1.1mm}
+  .a4 p{font-size:7.5pt;line-height:1.52;margin:0 0 .9mm;color:#3B2E1F;text-align:justify}
+  .a4 p.lead{font-weight:700;color:#241B10}
+  .a4 .fig{margin:.8mm 0 1.1mm}
+  .a4 .fig img{width:100%;height:auto;max-height:27mm;object-fit:cover;border-radius:1.4mm;display:block}
+  .a4 .cap{font-size:5.6pt;color:#7A6550;margin-top:.4mm;line-height:1.35}
+  .a4 table{width:100%;border-collapse:collapse;font-size:6.7pt;margin:.9mm 0 1mm}
+  .a4 table th{background:#FFEFC8;border:.4pt solid #D9C49E;padding:.7mm .4mm;font-family:Jua,sans-serif;font-weight:400;font-size:6.3pt}
+  .a4 table td{border:.4pt solid #D9C49E;padding:.7mm .4mm;text-align:center;color:#4A3A27}
+  .a4 table td:first-child{text-align:left;font-weight:700;color:#241B10}
+  .a4 table td.big{font-family:Jua,sans-serif;font-size:7.2pt;color:#241B10;white-space:nowrap}
+  .a4 .chart-inset{border:.5pt solid #A9C9E6;background:#F2F8FE;border-radius:1.6mm;padding:1.4mm 2mm;margin:.9mm 0 1mm}
+  .a4 .chart-inset .ct{font-family:Jua,sans-serif;font-size:7.2pt;margin-bottom:.3mm}
+  .a4 .chart-inset .cs{font-size:5.4pt;color:#6B563E;margin-bottom:1mm}
+  .a4 .bar{display:grid;grid-template-columns:16mm 1fr 8mm;gap:1mm;align-items:center;margin-bottom:.6mm}
+  .a4 .bar .lab{font-size:5.9pt;color:#4A3A27;text-align:right}
+  .a4 .bar .track{height:2.5mm;background:#DCE8F4;border-radius:2mm;overflow:hidden}
+  .a4 .bar .fill{height:100%;width:var(--w);background:#4FC3A8;border-radius:2mm}
+  .a4 .bar:first-of-type .fill{background:#FFC43D}
+  .a4 .bar .val{font-family:Jua,sans-serif;font-size:6.2pt;text-align:right;color:#241B10}
+  .a4 .box{
+    border:.5pt dashed #E3B85C;background:#FFF8E4;border-radius:1.6mm;
+    padding:1.4mm 2mm;margin:.9mm 0 1mm;
+  }
+  .a4 .box .t{font-family:Jua,sans-serif;font-size:7pt;margin-bottom:.6mm}
+  .a4 .box p{font-size:6.7pt;line-height:1.45;margin:0 0 .5mm}
+  .a4 .box.blue{border-color:#A9C9E6;background:#F2F8FE}
+  .a4 .box.green{border-color:#7FD3BC;background:#EFFAF6}
+  .a4 .stript{display:flex;align-items:center;gap:1.6mm;margin-top:1.6mm;border-top:1.2pt solid #2A2118;padding-top:1.6mm}
+  .a4 .stript .lbl{font-family:Jua,sans-serif;font-size:6.6pt;color:#6B563E;white-space:nowrap}
+  .a4 .strip{display:flex;gap:2mm;flex:1 1 auto}
+  .a4 .strip>div{flex:1 1 0;min-width:0;background:#FFF8E4;border-radius:1.4mm;padding:.9mm 1.4mm}
+  .a4 .strip b{font-family:Jua,sans-serif;font-size:8.4pt;display:block;line-height:1.15;color:#241B10}
+  .a4 .strip span{font-size:5.3pt;color:#6B563E;line-height:1.3;display:block}
+  .a4 .foot{font-size:5.2pt;color:#8A7660;margin-top:1.4mm;line-height:1.45;text-align:center}
+
+  /* ── 국어사전 ────────────────────────── */
+  .dict-head{margin-bottom:11px}
+  .dict-head h2{font-size:22px;margin:0 0 3px}
+  .dict-head p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+  .search{position:sticky;top:calc(78px + env(safe-area-inset-top));z-index:20;background:var(--paper);padding:4px 0 8px}
+  .search input{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--card);border:2px solid var(--rule);border-radius:15px;
+    padding:11px 14px;outline:none;
+  }
+  .search input:focus{border-color:var(--sun)}
+  .search .count{font-size:12px;color:var(--ink-faint);padding:6px 3px 0}
+  .word-card{
+    background:var(--card);border:1.5px solid var(--rule);border-radius:18px;
+    padding:12px 14px;margin-bottom:9px;
+  }
+  .word-card .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+  .word-card .w{font-family:Jua,sans-serif;font-size:20px;color:var(--ink)}
+  .word-card .h{font-size:13px;color:var(--coral);font-weight:700}
+  .word-card .p{font-size:11px;color:var(--ink-faint);border:1px solid var(--rule);border-radius:999px;padding:0 7px}
+  .word-card .m{margin:0 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+  .word-card .e{margin:0;font-family:Gaegu,sans-serif;font-size:15px;color:var(--ink)}
+  .empty{font-size:13.5px;color:var(--ink-faint);text-align:center;padding:22px 0}
+
+  /* ── 낱말 팝업 ───────────────────────── */
+  .sheetpop{position:fixed;inset:0;z-index:60;display:none}
+  .sheetpop.on{display:block}
+  .sheetpop .backdrop{position:absolute;inset:0;background:rgba(40,28,14,.42)}
+  .sheetpop .panel{
+    position:absolute;left:0;right:0;bottom:0;
+    background:var(--card);border-radius:24px 24px 0 0;
+    padding:10px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(60,40,10,.28);
+    animation:up .28s ease;
+    max-height:80vh;overflow:auto;
+  }
+  @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+  .sheetpop .grab{width:44px;height:4px;border-radius:99px;background:var(--rule);margin:2px auto 10px}
+  .sheetpop .w{font-family:Jua,sans-serif;font-size:25px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .sheetpop .h{font-size:14px;color:var(--coral);font-weight:700}
+  .sheetpop .p{font-size:11px;color:var(--ink-faint);border:1px solid var(--rule);border-radius:999px;padding:1px 8px}
+  .sheetpop .m{font-size:16px;line-height:1.8;color:var(--ink-soft);margin:8px 0 6px}
+  .sheetpop .e{font-family:Gaegu,sans-serif;font-size:16px;color:var(--ink);margin:0 0 12px}
+  .sheetpop .close{
+    width:100%;font-family:Jua,sans-serif;font-size:16px;color:#4A3A27;
+    background:var(--sun);border:2px solid var(--sun-deep);border-radius:15px;padding:11px;cursor:pointer;
+  }
+
+  @media (min-width:760px){
+    h3.head{font-size:25px}
+    .article p.par{font-size:16.5px}
+    .sheet{padding:22px 26px 28px}
+    .articles{column-count:2;column-gap:30px;column-rule:1.5px dashed var(--rule)}
+    .articles .article{break-inside:avoid;margin-top:0;padding-top:16px}
+    .articles .article:first-child{padding-top:6px;border-top:none}
+    .articles .article:nth-child(2){border-top:none;padding-top:6px}
+  }
+
+  /* ── 인쇄 ────────────────────────────── */
+  @page{size:A4;margin:0}
+  @media print{
+    html,body{background:#fff;color:#000}
+    body{padding-bottom:0;background-image:none}
+    .topbar,.printbar,.printhint,#view-paper,#view-dict,.sheetpop{display:none !important}
+    main{padding:0;max-width:none}
+    #view-print{display:block !important}
+    .a4-wrap{overflow:visible;border:none;border-radius:0;height:auto !important;background:none}
+    .a4{transform:none !important;box-shadow:none;width:210mm;min-height:297mm;margin:0;page-break-after:avoid}
+    .a4 article{break-inside:avoid}
+    .a4 img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .a4 .box,.a4 .chart-inset,.a4 table th,.a4 .strip>div,.a4 .k{
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+  }
+
+  /* ── 첫 화면 인사 ────────────────────── */
+  .firstnote{
+    display:none;margin:0 0 10px;background:var(--sun-soft);border:1.5px dashed var(--sun-deep);
+    border-radius:16px;padding:9px 13px;font-size:13.5px;color:var(--ink-soft);line-height:1.65;
+  }
+  .firstnote.on{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="tabs" role="tablist" aria-label="신문 화면 고르기">
+    <button role="tab" data-view="paper" aria-selected="true"><span class="ico">🐣</span>신문 1면 보기</button>
+    <button role="tab" data-view="print" aria-selected="false"><span class="ico">🖨️</span>1장 프린트 미리보기</button>
+    <button role="tab" data-view="dict" aria-selected="false"><span class="ico">📖</span>국어사전</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ═══════════ 1면 ═══════════ -->
+  <section class="view on" id="view-paper" role="tabpanel">
+    <div class="editions" id="editions" aria-label="지난 호 고르기"></div>
+    <p class="editions-note" id="editionsNote"></p>
+    <div class="sheet" id="sheet">
+      <div id="paperBody"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 프린트 ═══════════ -->
+  <section class="view" id="view-print" role="tabpanel">
+    <div class="printbar">
+      <span id="printHintText">A4 한 장에 딱 맞춘 지면이에요.</span>
+      <button id="printBtn" type="button">🖨️ 인쇄하기</button>
+    </div>
+    <p class="printhint">인쇄 창이 열리지 않으면, 앱 위의 ⋯ → 공유 → <b>보기 전용 링크</b>를 Safari나 크롬에서 열어 인쇄해 주세요.</p>
+    <div class="a4-wrap" id="a4wrap">
+      <div class="a4" id="a4"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 국어사전 ═══════════ -->
+  <section class="view" id="view-dict" role="tabpanel">
+    <div class="dict-head">
+      <h2>📖 오늘의 국어사전</h2>
+      <p id="dictIntro">신문에 나온 어려운 낱말을 모았어요. 점선 낱말을 눌러도 뜻이 펼쳐져요.</p>
+    </div>
+    <div class="search">
+      <input type="search" id="dictSearch" placeholder="낱말을 찾아보세요 (예: 유성우)" autocomplete="off" aria-label="낱말 검색">
+      <div class="count" id="dictCount"></div>
+    </div>
+    <div id="dictList"></div>
+  </section>
+</main>
+
+<!-- 낱말 팝업 -->
+<div class="sheetpop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popWord">
+  <div class="backdrop" id="popBack"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="w"><span id="popWord">낱말</span><span class="h" id="popHanja"></span><span class="p" id="popPos"></span></div>
+    <p class="m" id="popMean"></p>
+    <p class="e" id="popEx"></p>
+    <button class="close" id="popClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ════════════════════════════════════════════
+     신문 데이터 — 새 호는 여기에 날짜를 하나 더하면
+     위쪽 '지난 호' 목록과 인쇄 지면·국어사전이 함께 늘어나요.
+     ════════════════════════════════════════════ */
+  var EDITIONS = {
+
+    "2026-12-13": {
+      no: 1,
+      dateLabel: "2026년 12월 13일 일요일",
+      dateShort: "12월 13일 (일)",
+      stampDate: "12.13",
+      place: "우리 동네",
+      shicho: "일요일 아침판",
+      minutes: "3분이면 다 읽어요",
+      tagline: "일요일 아침이에요! 오늘은 <b>별똥별</b>과 <b>축구</b> 이야기를 골랐어요. 마음에 드는 기사 하나를 엄마에게 들려주세요.",
+      brief: [
+        "회사 쇼핑몰에서 손님 <b>57만 명</b>의 정보가 새어 나갔대요. 비밀번호는 꼭 지켜요.",
+        "자동차 기름값이 <b>30주</b> 동안 내려가서, 이제 휘발유 1리터에 <b>1,852원</b>이에요.",
+        "오늘 밤부터 내일 새벽까지 <b>별똥별</b>이 쏟아져요. 한 시간에 <b>150개</b>까지 봐요!"
+      ],
+      weather: {
+        cond: "구름 많고 이슬비",
+        text: "오늘 우리 동네는 구름이 많고, 오후 늦게부터 이슬비가 조금 와요. 낮 10도, 밤 5도라서 따뜻하게 입어요. 비가 올 확률은 92%예요. 해는 07:31에 뜨고 17:21에 져요. 미세먼지는 좋음~보통이에요."
+      },
+      articles: [
+        {
+          sect: "🌏 시사·사회", tone: "soc",
+          title: "쇼핑몰에서 손님 57만 명 정보가 새어 나갔어요",
+          lede: "12월 12일, 두부와 김치로 유명한 회사 ‘풀무원’의 인터넷 쇼핑몰에서 손님 57만 명의 정보가 새어 나갔다는 소식이 들려왔어요.",
+          paras: [
+            "새어 나간 것은 이름, 전화번호, 집 주소, 그리고 아파트 공동현관 비밀번호까지예요. 오랫동안 쇼핑몰에 들어오지 않은 손님 39만 3천 명의 정보도 함께 들어 있었어요.",
+            "회사는 손님들에게 “비밀번호를 꼭 바꿔 주세요”라고 문자를 보냈어요. 그리고 회사를 흉내 낸 가짜 문자나 전화도 조심하라고 했어요."
+          ],
+          box: {
+            title: "🔐 내 정보를 지키는 세 가지 약속",
+            items: [
+              "비밀번호는 친구에게도 말하지 않아요.",
+              "모르는 사람이 보낸 링크는 손으로 누르지 않아요.",
+              "이름·주소·전화번호는 함부로 적지 않아요."
+            ]
+          },
+          printText: "12월 12일, 풀무원 쇼핑몰에서 손님 57만 명의 정보가 새어 나갔어요. 이름·전화번호·주소와 공동현관 비밀번호까지 새어 나갈 수 있었대요. 회사는 비밀번호를 바꾸고 가짜 문자를 조심하라고 했어요. 우리도 비밀번호는 아무에게도 말하지 않기로 해요."
+        },
+        {
+          sect: "💰 경제", tone: "eco",
+          title: "자동차 기름값이 30주 동안 내려갔어요",
+          lede: "주유소에서 파는 기름값이 30주 내내 조금씩 내려갔어요. 이번 주 휘발유는 1리터에 1,852원이었어요.",
+          paras: [
+            "지난주보다 1.2원 내렸어요. 트럭과 버스에 넣는 경유는 1리터에 1,840원으로 0.6원 내렸어요.",
+            "기름은 자동차만 움직이는 게 아니에요. 마트까지 물건을 나르는 트럭도 기름으로 달려요. 그래서 기름값이 내려가면 물건 값도 조금 가벼워질 수 있대요."
+          ],
+          table: {
+            caption: "⛽ 이번 주 기름값 (12월 둘째 주)",
+            head: ["무엇", "이번 주", "지난주", "얼마나"],
+            rows: [
+              ["휘발유 1리터", "1,852.2원", "1,853.4원", "1.2원 ↓"],
+              ["경유 1리터", "1,840.1원", "1,840.7원", "0.6원 ↓"]
+            ],
+            note: "100리터를 넣으면 <b>18만 5,220원</b>이에요!"
+          },
+          printText: "기름값이 30주 내내 내려갔어요. 이번 주 휘발유는 1리터에 1,852.2원, 경유는 1,840.1원이에요. 기름값이 내려가면 물건을 나르는 값도 가벼워져서 물건 값이 조금 내릴 수 있어요."
+        },
+        {
+          sect: "🎭 문화·예술", tone: "cul",
+          title: "222미터 건물 벽이 커다란 영화관이 됐어요",
+          lede: "서울 동대문에 있는 큰 건물 ‘DDP’의 바깥벽이 커다란 영화 화면이 됐어요.",
+          paras: [
+            "12월 10일부터 13일까지 ‘넥스트 크리에이티브 서울’이라는 축제가 열려요. 저녁 5시 30분부터 밤 11시까지, 노래에 맞춰 그림이 건물 벽 위로 흘러가요.",
+            "마지막 날인 오늘은 노래하는 로봇 친구 ‘나이비스’가 무대를 꾸며요. 돈은 안 내도 되고, 동대문역사문화공원역 1번 출구로 가면 볼 수 있어요."
+          ],
+          img: {
+            src: "img/ddp.jpg", w: 1280, h: 427,
+            alt: "밤에 빛나는 서울 동대문디자인플라자",
+            cap: "밤이 되면 은은하게 빛나는 서울 DDP. 사진: Eugene Lim / CC BY 2.0 (위키미디어 공용)"
+          },
+          printText: "서울 동대문 DDP의 222m 바깥벽이 커다란 영화 화면이 됐어요. 12월 10일~13일 저녁 5시 30분부터 밤 11시까지 노래와 그림이 벽 위로 흘러가요. 오늘 마지막 날은 로봇 친구 ‘나이비스’가 나와요. 무료이고, 동대문역사문화공원역 1번 출구로 가면 돼요."
+        },
+        {
+          sect: "🏺 역사", tone: "his",
+          title: "‘싸우지 말고 사이좋게 지내자’고 약속한 날",
+          lede: "오늘은 1991년 12월 13일, 남한과 북한이 서울에 모여 사이좋게 지내기로 약속한 날이에요. 꼭 35년 전이에요.",
+          paras: [
+            "그날 두 나라는 ‘남북기본합의서’라는 종이에 이름을 썼어요. 서로 미워하지 않기, 힘으로 다치게 하지 않기, 물건과 사람이 서로 오가게 하기가 약속이었어요.",
+            "안타깝게도 그 뒤로 사이가 멀어져서 약속을 다 지키지는 못했어요. 그래도 ‘먼저 손을 내밀자’고 마음을 모았던 날이라서 지금도 기억해요."
+          ],
+          printText: "1991년 12월 13일, 남한과 북한은 서울에서 ‘남북기본합의서’에 이름을 쓰고 사이좋게 지내기로 약속했어요. 서로 미워하지 않고, 힘으로 다치게 하지 않고, 사람과 물건이 오가게 하자는 약속이었어요. 그 뒤로 사이가 멀어졌지만, 먼저 손을 내밀었던 날로 기억해요."
+        },
+        {
+          sect: "⚽ 스포츠", tone: "spo",
+          title: "마지막 1분에 따라잡고, 연장에서 이겼어요!",
+          lede: "12월 12일, 우리 동네 축구팀 광주FC가 마지막 경기를 했어요. 0-1로 지고 있다가 후반이 끝나기 직전에 1-1을 만들었어요.",
+          paras: [
+            "이 경기에서 지면 2부 리그로 내려가야 했어요. 반 흐룬스벤 선수가 머리로 동점 골을 넣었고, 연장전에서 아이데일 선수가 결승 골을 넣었어요.",
+            "2차전 2-1, 두 경기를 합치면 3-2로 이겨서 내년에도 1부 리그에서 뛰게 됐어요. 끝까지 포기하지 않은 선수들이 정말 멋졌어요."
+          ],
+          img: {
+            src: "img/stadium.jpg", w: 1280, h: 960,
+            alt: "불이 켜진 광주월드컵경기장",
+            cap: "선수들이 뛰던 광주월드컵경기장. 사진: Michael Howe-Ely / CC BY 2.0 (위키미디어 공용)"
+          },
+          printText: "12월 12일, 광주FC가 광주월드컵경기장에서 0-1로 지다가 후반 마지막에 1-1을 만들고, 연장에서 2-1로 이겼어요. 두 경기 합계 3-2로 이겨서 내년에도 1부 리그에서 뛰어요. 끝까지 포기하지 않은 선수들이 멋졌어요."
+        },
+        {
+          sect: "🔭 과학", tone: "sci",
+          title: "오늘 밤, 별똥별이 쏟아져요!",
+          lede: "12월 13일 밤부터 14일 새벽까지 ‘쌍둥이자리 유성우’가 한창이에요. 하늘을 보면 별똥별이 후두두 떨어져요.",
+          paras: [
+            "별똥별은 우주를 떠돌던 작은 돌이 지구 공기와 부딪혀 타면서 빛나는 거예요. 이번 별똥별은 ‘파에톤’이라는 돌덩이가 남긴 부스러기예요.",
+            "아주 깜깜한 곳에서는 1시간에 150개까지 볼 수 있대요. 오늘 우리 동네는 구름이 많으니, 하늘이 트인 곳을 찾거나 내일(14일) 밤 11시, 가장 많이 떨어지는 때를 노려 봐요."
+          ],
+          img: {
+            src: "img/stars.jpg", w: 1280, h: 853,
+            alt: "천문대 위로 쏟아지는 쌍둥이자리 별똥별",
+            cap: "미국 키트피크 천문대 위로 쏟아지는 쌍둥이자리 별똥별. 사진: KPNO·NOIRLab·NSF·AURA / R. Sparks, CC BY 4.0"
+          },
+          chart: {
+            title: "1시간에 별똥별이 몇 개나 떨어질까?",
+            sub: "아주 깜깜하고 맑은 하늘에서 볼 수 있는 개수예요.",
+            max: 150,
+            bars: [
+              {lab: "쌍둥이자리", v: 150},
+              {lab: "사분의자리", v: 120},
+              {lab: "페르세우스자리", v: 100},
+              {lab: "오리온자리", v: 20}
+            ],
+            src: "자료: NASA · 미국유성학회(AMS)"
+          },
+          tip: {
+            title: "🌠 별똥별을 잘 보는 방법",
+            items: [
+              "불을 다 끄고, 20분쯤 하늘에 눈을 익혀요.",
+              "담요를 두르고 따뜻하게 입어요.",
+              "한 곳만 보지 말고 넓게 하늘을 봐요."
+            ]
+          },
+          printText: "12월 13일 밤부터 14일 새벽까지 쌍둥이자리 유성우가 한창이에요. 별똥별은 우주의 작은 돌이 공기와 부딪혀 타며 빛나는 거예요. 깜깜한 곳에서는 1시간에 150개까지 볼 수 있어요. 오늘은 구름이 많으니 내일(14일) 밤 11시, 가장 많이 떨어지는 때를 노려 봐요."
+        }
+      ],
+      wisdom: {
+        hanja: "一石二鳥",
+        reading: "일석이조",
+        hunum: "한 일 · 돌 석 · 두 이 · 새 조",
+        mean: "돌 하나를 던져서 새 두 마리를 잡아요. 한 번에 두 가지 좋은 일이 생긴다는 뜻이에요.",
+        use: "신문을 읽으면 새 낱말도 배우고 세상 이야기도 알게 돼요. 완전 일석이조!"
+      },
+      saying: {
+        word: "티끌 모아 태산",
+        mean: "작은 먼지도 하나씩 모으면 큰 산이 돼요. 작은 일도 꾸준히 하면 큰일을 이뤄요.",
+        use: "별똥별도 하나, 둘… 매일 읽는 신문 한 장도 쌓이면 큰 보물이 돼요."
+      },
+      english: {
+        line: "Twinkle, twinkle, little star!",
+        say: "트윈클, 트윈클, 리틀 스타!",
+        mean: "반짝반짝 작은 별!",
+        tips: [
+          "Twinkle — ‘트윙클’. 끝의 ‘클’은 아주 작게 말해요.",
+          "little — ‘리를’. 혀를 살짝 굴려 부드럽게!",
+          "star — ‘스타’. 마지막에 힘을 빼고 살짝 웃어요."
+        ],
+        mission: "오늘 밤 창밖을 보면서 세 번 따라 말해 봐요!"
+      },
+      missionTitle: "🌞 오늘의 응원과 작은 미션",
+      mission: "효신아, 오늘도 스스로 신문을 펼친 네가 정말 대단해! 엄마와 언니에게 ‘일석이조’가 무슨 뜻인지 들려주고, 밤에는 담요를 두르고 별을 세어 봐. 다 했으면 위의 🔥 배지를 눌러 오늘 도장을 찍자!",
+      strip: [
+        {big: "57만 명", small: "정보가 새어 나간 손님 수"},
+        {big: "1,852원", small: "휘발유 1리터 값"},
+        {big: "150개", small: "1시간에 볼 수 있는 별똥별"}
+      ],
+      sources: "기사 출처 · SBS뉴스·연합뉴스·KTV 국민방송(12/12), 한국석유공사 오피넷(12월 둘째 주), 서울시·서울디자인재단(12/8~10), 국가기록원(남북기본합의서), NASA·미국유성학회(AMS)·강화군(12/7). 사진 · KPNO/NOIRLab/NSF/AURA(R. Sparks, CC BY 4.0), Michael Howe-Ely(CC BY 2.0), Eugene Lim(CC BY 2.0) / 위키미디어 공용. 날씨 · Apple Weather, AirKorea.",
+      words: [
+        {w:"개인정보", h:"個人情報", p:"명사", m:"이름, 전화번호, 집 주소처럼 ‘나’를 알아볼 수 있는 정보예요.", e:"개인정보는 내 방 열쇠와 같아서 함부로 주면 안 돼요."},
+        {w:"쇼핑몰", h:"-", p:"명사", m:"물건을 사고파는 인터넷 가게예요.", e:"쇼핑몰에서 손님 정보가 새어 나갔대요."},
+        {w:"비밀번호", h:"-", p:"명사", m:"나만 아는 열쇠가 되는 글자예요.", e:"비밀번호는 친구에게도 말하지 않아요."},
+        {w:"휘발유", h:"-", p:"명사", m:"자동차에 넣는 기름이에요.", e:"휘발유 1리터가 1,852원이에요."},
+        {w:"경유", h:"-", p:"명사", m:"트럭과 버스에 넣는, 조금 걸쭉한 기름이에요.", e:"경유 1리터는 1,840원이에요."},
+        {w:"리터", h:"liter", p:"의존명사", m:"물건의 양을 재는 단위예요. 우유 한 갑이 1리터예요.", e:"물 2리터는 우유 두 갑과 같아요."},
+        {w:"외벽", h:"外壁", p:"명사", m:"건물의 바깥쪽 벽이에요.", e:"222미터짜리 외벽이 화면이 됐어요."},
+        {w:"미디어아트", h:"media art", p:"명사", m:"빛과 영상으로 만든 예술이에요.", e:"건물 벽에 흐르는 그림도 미디어아트예요."},
+        {w:"약속", h:"-", p:"명사", m:"서로 꼭 지키기로 정한 것이에요.", e:"남한과 북한이 사이좋게 지내기로 약속했어요."},
+        {w:"유성우", h:"流星雨", p:"명사", m:"별똥별이 비처럼 많이 쏟아지는 밤이에요.", e:"오늘 밤은 쌍둥이자리 유성우가 있어요."},
+        {w:"별똥별", h:"-", p:"명사", m:"우주의 작은 돌이 공기와 부딪혀 타면서 빛나는 거예요.", e:"별똥별에게 소원을 빌면 이루어진대요."},
+        {w:"소행성", h:"小行星", p:"명사", m:"우주를 떠도는 큰 돌덩이예요.", e:"파에톤이라는 소행성이 별똥별을 만들었어요."},
+        {w:"연장", h:"延長", p:"명사", m:"비긴 경기에서 시간을 조금 더 하는 거예요.", e:"광주FC가 연장에서 이겼어요."},
+        {w:"결승골", h:"決勝-", p:"명사", m:"이기고 지는 것을 마지막으로 정하는 골이에요.", e:"아이데일 선수가 결승골을 넣었어요."},
+        {w:"잔류", h:"殘留", p:"명사", m:"그 자리에 그대로 남는 거예요.", e:"광주FC가 1부 리그에 잔류했어요."},
+        {w:"응원", h:"應援", p:"명사", m:"힘내라고 소리치며 마음을 보태는 거예요.", e:"우리도 광주FC를 크게 응원해요."}
+      ]
+    }
+  };
+
+  var TODAY = "2026-12-13";
+  var READ_PREFIX = "hnp_read_";
+  var current = TODAY;
+
+  /* ── 작은 도우미 ─────────────────────── */
+  function el(tag, cls, html){
+    var d = document.createElement(tag);
+    if(cls) d.className = cls;
+    if(html != null) d.innerHTML = html;
+    return d;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function wordOf(ed, w){
+    for(var i=0;i<ed.words.length;i++){ if(ed.words[i].w === w) return ed.words[i]; }
+    return null;
+  }
+  /* 본문에서 어려운 낱말을 점선으로 바꿔요 (긴 낱말이 먼저 걸리도록) */
+  function markWords(html, ed){
+    var ws = ed.words.map(function(d){ return d.w; }).sort(function(a,b){ return b.length - a.length; });
+    var out = html;
+    ws.forEach(function(w){
+      var re = new RegExp(w, "g");
+      out = out.replace(re, '<span class="dict-word" data-w="' + w + '">' + w + '</span>');
+    });
+    return out;
+  }
+
+  /* ── 1면 그리기 ──────────────────────── */
+  function buildPaper(ed){
+    var box = document.getElementById("paperBody");
+    box.innerHTML = "";
+
+    var dateline = el("div","dateline",
+      '<span><b>' + esc(ed.dateLabel) + '</b> · 제' + ed.no + '호</span>' +
+      '<span class="chip-mini">🕒 ' + esc(ed.minutes) + '</span>');
+    box.appendChild(dateline);
+
+    var mast = el("div","masthead",
+      '<span class="chick">🐣</span>' +
+      '<h1 class="mast">효신신문</h1>' +
+      '<span class="mast-sub">매일 아침, 효신이의 세상 읽기</span>' +
+      '<p class="tagline">' + ed.tagline + '</p>');
+    box.appendChild(mast);
+
+    /* 읽음 도장 */
+    var row = el("div","streak-row");
+    var badge = el("button","badge","");
+    badge.id = "streakBtn";
+    badge.type = "button";
+    badge.setAttribute("aria-live","polite");
+    var stamp = el("div","stamp",'읽음<span id="stampDate">' + esc(ed.stampDate) + '</span>');
+    stamp.id = "stamp";
+    stamp.setAttribute("aria-hidden","true");
+    var hint = el("p","streak-hint","");
+    hint.id = "streakHint";
+    row.appendChild(badge); row.appendChild(stamp); row.appendChild(hint);
+    box.appendChild(row);
+
+    /* 오늘의 세 소식 */
+    var brief = el("div","briefbox","<h2>🐣 오늘의 세 가지 소식</h2>");
+    var ol = document.createElement("ol");
+    ed.brief.forEach(function(t){ ol.appendChild(el("li",null,t)); });
+    brief.appendChild(ol);
+    box.appendChild(brief);
+
+    /* 날씨 */
+    var wb = el("div","weatherbox",
+      '<span class="wico">🌥️</span><span><b>오늘 우리 동네 날씨</b> — ' + esc(ed.weather.cond) + '. ' +
+      esc(ed.weather.text) +
+      '<span class="credit"><a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · ' +
+      '<a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></span></span>');
+    box.appendChild(wb);
+
+    /* 기사들 */
+    var arts = el("div","articles");
+    ed.articles.forEach(function(a){
+      var art = el("article","article");
+      art.appendChild(el("span","sect " + a.tone, esc(a.sect)));
+      art.appendChild(el("h3","head", esc(a.title)));
+      art.appendChild(el("p","lede", markWords(a.lede, ed)));
+      a.paras.forEach(function(p){ art.appendChild(el("p","par", markWords(p, ed))); });
+
+      if(a.img){
+        var fig = el("figure","photo");
+        var im = document.createElement("img");
+        im.src = a.img.src; im.alt = a.img.alt;
+        im.width = a.img.w; im.height = a.img.h;
+        im.loading = "lazy";
+        fig.appendChild(im);
+        fig.appendChild(el("figcaption",null, esc(a.img.cap)));
+        art.appendChild(fig);
+      }
+
+      if(a.table){
+        var tw = el("div","tablewrap");
+        var t = document.createElement("table");
+        t.className = "num";
+        var cap = document.createElement("caption");
+        cap.textContent = a.table.caption;
+        t.appendChild(cap);
+        var thead = document.createElement("thead");
+        var trh = document.createElement("tr");
+        a.table.head.forEach(function(h){ trh.appendChild(el("th",null,esc(h))); });
+        thead.appendChild(trh); t.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        a.table.rows.forEach(function(r){
+          var tr = document.createElement("tr");
+          r.forEach(function(c,i){
+            var cls = (i===1) ? "big" : (i===3 ? "down" : "");
+            tr.appendChild(el("td",cls,esc(c)));
+          });
+          tbody.appendChild(tr);
+        });
+        t.appendChild(tbody);
+        tw.appendChild(t);
+        art.appendChild(tw);
+        if(a.table.note){ art.appendChild(el("p","table-note", a.table.note)); }
+      }
+
+      if(a.chart){
+        var ch = el("div","chart","<div class=\"ctitle\">" + esc(a.chart.title) + "</div><div class=\"csub\">" + esc(a.chart.sub) + "</div>");
+        a.chart.bars.forEach(function(b){
+          var w = Math.round(b.v / a.chart.max * 1000) / 10;
+          ch.appendChild(el("div","bar",
+            '<span class="lab">' + esc(b.lab) + '</span>' +
+            '<div class="track"><div class="fill" style="--w:' + w + '%"></div></div>' +
+            '<span class="val">' + b.v + '개</span>'));
+        });
+        ch.appendChild(el("div","axis","<span>0</span><span>" + (a.chart.max/2) + "개</span><span>" + a.chart.max + "개</span>"));
+        if(a.chart.src) ch.appendChild(el("p","csrc", esc(a.chart.src)));
+        art.appendChild(ch);
+      }
+
+      if(a.tip){
+        var tip = el("div","tip","<h4>" + esc(a.tip.title) + "</h4>");
+        var ul = document.createElement("ul");
+        a.tip.items.forEach(function(it){ ul.appendChild(el("li",null,esc(it))); });
+        tip.appendChild(ul);
+        art.appendChild(tip);
+      }
+      if(a.box){
+        var bx = el("div","tip","<h4>" + esc(a.box.title) + "</h4>");
+        var ul2 = document.createElement("ul");
+        a.box.items.forEach(function(it){ ul2.appendChild(el("li",null,esc(it))); });
+        bx.appendChild(ul2);
+        art.appendChild(bx);
+      }
+
+      arts.appendChild(art);
+    });
+    box.appendChild(arts);
+
+    /* 사자성어 · 속담 · 영어 · 미션 */
+    var w = el("div","wisdom");
+
+    var wz = ed.wisdom;
+    var c1 = el("div","wcard hanja",
+      '<div class="lab">오늘의 사자성어</div>' +
+      '<div class="hanja-big">' + esc(wz.hanja) + '</div>' +
+      '<div class="reading">' + esc(wz.reading) + '</div>' +
+      '<p class="hunum">' + esc(wz.hunum) + '</p>' +
+      '<p>' + esc(wz.mean) + '</p>' +
+      '<p class="use">' + esc(wz.use) + '</p>');
+    w.appendChild(c1);
+
+    var sp = ed.saying;
+    var c2 = el("div","wcard speed",
+      '<div class="lab">오늘의 속담</div>' +
+      '<p class="speed-word">' + esc(sp.word) + '</p>' +
+      '<p>' + esc(sp.mean) + '</p>' +
+      '<p class="use">' + esc(sp.use) + '</p>');
+    w.appendChild(c2);
+
+    var en = ed.english;
+    var c3 = el("div","wcard eng",
+      '<div class="lab">🇺🇸 오늘의 영어 한 줄</div>' +
+      '<p class="en-line">' + esc(en.line) + '</p>' +
+      '<p class="en-say">' + esc(en.say) + '</p>' +
+      '<p class="en-mean">' + esc(en.mean) + '</p>' +
+      '<ul class="en-tips">' + en.tips.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+      '<p class="en-mission">🗣️ ' + esc(en.mission) + '</p>');
+    w.appendChild(c3);
+
+    var ms = el("div","wcard mission",
+      '<div class="lab">' + esc(ed.missionTitle) + '</div>' +
+      '<p>' + esc(ed.mission) + '</p>' +
+      '<p class="do">✏️ 오늘 해 볼 일 · 엄마에게 오늘 기사 하나 들려주기 → 🔥 배지 눌러 도장 찍기</p>');
+    w.appendChild(ms);
+    box.appendChild(w);
+
+    box.appendChild(el("div","source",
+      '<b>기사·사진 출처</b> · ' + esc(ed.sources) +
+      '<br><b>지면</b> · 효신신문 제' + ed.no + '호 · ' + esc(ed.dateLabel) + ' · ' + esc(ed.shicho)));
+
+    /* 점선 낱말 클릭 */
+    Array.prototype.slice.call(box.querySelectorAll(".dict-word")).forEach(function(node){
+      node.addEventListener("click", function(){ openPop(node.dataset.w); });
+    });
+    document.getElementById("streakBtn").addEventListener("click", markRead);
+    renderStreak();
+  }
+
+  /* ── 지난 호 고르기 ──────────────────── */
+  function renderEditions(){
+    var wrap = document.getElementById("editions");
+    wrap.innerHTML = "";
+    var keys = Object.keys(EDITIONS).sort().reverse();
+    keys.forEach(function(k){
+      var ed = EDITIONS[k];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-current", k === current ? "true" : "false");
+      b.innerHTML = "제" + ed.no + "호 · " + esc(ed.dateShort) + (k === TODAY ? ' <span class="dot">오늘</span>' : "");
+      b.addEventListener("click", function(){ current = k; buildPaper(EDITIONS[k]); renderEditions(); renderPrint(EDITIONS[k]); renderDict(""); window.scrollTo({top:0,behavior:"smooth"}); });
+      wrap.appendChild(b);
+    });
+    var note = document.getElementById("editionsNote");
+    note.textContent = keys.length > 1
+      ? "지난 호는 여기서 골라 다시 볼 수 있어요."
+      : "오늘은 창간호(제1호)예요. 내일부터 지난 호가 여기에 차곡차곡 쌓여요!";
+  }
+
+  /* ── 인쇄 지면 ───────────────────────── */
+  function buildPrint(ed){
+    var a4 = document.getElementById("a4");
+    var h = "";
+    h += '<div class="ph"><div class="ph-top">' +
+         '<h1>🐣 효신신문</h1>' +
+         '<div class="meta"><b>' + esc(ed.dateLabel) + '</b> · 제' + ed.no + '호<br>' + esc(ed.shicho) + ' · ' + esc(ed.minutes) + '</div>' +
+         '</div><div class="sub">' + ed.tagline.replace(/<[^>]+>/g,"") + '</div></div>';
+
+    var cols = [[0,1,2,4],[5,3]];
+    h += '<div class="cols">';
+    cols.forEach(function(idx, ci){
+      h += '<div class="col">';
+      idx.forEach(function(i){
+        var a = ed.articles[i];
+        if(!a) return;
+        h += '<article><div class="k">' + esc(a.sect) + '</div>' +
+             '<h2>' + esc(a.title) + '</h2>';
+        if(a.img && i !== 3 && i !== 1){
+          /* 사진이 있는 기사만 지면에 넣어요 */
+          h += '<div class="fig"><img src="' + a.img.src + '" alt="' + esc(a.img.alt) + '">' +
+               '<div class="cap">' + esc(a.img.cap) + '</div></div>';
+        }
+        h += '<p class="lead">' + esc(a.printText) + '</p>';
+        if(a.table){
+          h += '<table><thead><tr>' + a.table.head.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+               a.table.rows.map(function(r){ return '<tr>' + r.map(function(c,ix){ return '<td class="' + (ix===1?'big':'') + '">' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") +
+               '</tbody></table>' +
+               '<p style="font-size:6.2pt;color:#6B563E">100리터를 넣으면 18만 5,220원이에요.</p>';
+        }
+        if(a.chart){
+          h += '<div class="chart-inset"><div class="ct">' + esc(a.chart.title) + '</div><div class="cs">' + esc(a.chart.sub) + '</div>';
+          a.chart.bars.forEach(function(b){
+            h += '<div class="bar"><span class="lab">' + esc(b.lab) + '</span>' +
+                 '<div class="track"><div class="fill" style="--w:' + Math.round(b.v/a.chart.max*1000)/10 + '%"></div></div>' +
+                 '<span class="val">' + b.v + '</span></div>';
+          });
+          h += '<div style="font-size:5.2pt;color:#7A6550">' + esc(a.chart.src) + '</div></div>';
+        }
+        h += '</article>';
+      });
+      if(ci === 0){
+        h += '<div class="box green"><div class="t">🌞 오늘의 응원과 작은 미션</div>' +
+             '<p>효신아, 오늘도 스스로 신문을 펼친 네가 정말 대단해! 엄마와 언니에게 ‘일석이조’가 무슨 뜻인지 들려주고, 밤에는 담요를 두르고 별을 세어 봐. 다 했으면 🔥 배지를 눌러 오늘 도장을 찍자!</p>' +
+             '<p>날씨 · ' + esc(ed.place) + ' 구름 많고 이슬비, 낮 10도·밤 5도, 비 올 확률 92%.</p></div>';
+      }else{
+        h += '<div class="box"><div class="t">오늘의 사자성어 · 속담</div>' +
+             '<p><b>一石二鳥 (일석이조)</b> — 한 일·돌 석·두 이·새 조. 돌 하나로 새 두 마리를 잡아요. 한 번에 두 가지 좋은 일이 생겨요.</p>' +
+             '<p><b>티끌 모아 태산</b> — 작은 먼지도 모으면 큰 산이 돼요. 작은 일도 꾸준히 하면 큰일을 이뤄요.</p></div>' +
+             '<div class="box blue"><div class="t">🇺🇸 오늘의 영어 한 줄</div>' +
+             '<p><b>Twinkle, twinkle, little star!</b> — 반짝반짝 작은 별!</p>' +
+             '<p>읽기: 트윈클, 트윈클, 리틀 스타! · 밤에 창밖을 보며 세 번 따라 말해요.</p></div>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+
+    h += '<div class="stript"><span class="lbl">이 주의 숫자</span><div class="strip">' +
+         ed.strip.map(function(s){ return '<div><b>' + esc(s.big) + '</b><span>' + esc(s.small) + '</span></div>'; }).join("") +
+         '</div></div>';
+    h += '<div class="foot">효신신문 제' + ed.no + '호 · ' + esc(ed.dateLabel) + ' · ' + esc(ed.sources) + ' · 날씨 &#xF8FF; Weather · AirKorea</div>';
+
+    a4.innerHTML = h;
+  }
+
+  /* ── 국어사전 ────────────────────────── */
+  function renderDict(q){
+    var ed = EDITIONS[current];
+    var list = document.getElementById("dictList");
+    var query = (q || "").trim().toLowerCase();
+    list.innerHTML = "";
+    var shown = 0;
+    ed.words.forEach(function(d){
+      var hay = (d.w + " " + d.h + " " + d.m + " " + d.e).toLowerCase();
+      if(query && hay.indexOf(query) === -1) return;
+      var card = el("div","word-card",
+        '<div class="top"><span class="w">' + esc(d.w) + '</span>' +
+        (d.h && d.h !== "-" ? '<span class="h">' + esc(d.h) + '</span>' : '') +
+        '<span class="p">' + esc(d.p) + '</span></div>' +
+        '<p class="m">' + esc(d.m) + '</p>' +
+        '<p class="e">“' + esc(d.e) + '”</p>');
+      list.appendChild(card);
+      shown++;
+    });
+    document.getElementById("dictCount").textContent =
+      query ? (shown + "개를 찾았어요") : ("모두 " + ed.words.length + "개 낱말이에요");
+    if(shown === 0){
+      list.appendChild(el("div","empty","그 낱말은 오늘 신문에 없어요. 다른 낱말로 찾아볼까요?"));
+    }
+    document.getElementById("dictIntro").textContent =
+      "제" + ed.no + "호(" + ed.dateShort + ")에 나온 어려운 낱말 " + ed.words.length + "개를 모았어요. 점선 낱말을 눌러도 뜻이 펼쳐져요.";
+  }
+
+  /* ── 읽음 기록 ───────────────────────── */
+  function readDates(){
+    var out = [];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(READ_PREFIX) === 0){ out.push(k.slice(READ_PREFIX.length)); }
+      }
+    }catch(e){}
+    return out;
+  }
+  function addDays(iso, n){
+    var d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function renderStreak(){
+    var btn = document.getElementById("streakBtn");
+    var txt;
+    if(!btn) return;
+    var dates = readDates();
+    var total = dates.length;
+    var readThis = dates.indexOf(current) !== -1;
+    var streak = 0, cursor = current;
+    while(dates.indexOf(cursor) !== -1){ streak++; cursor = addDays(cursor, -1); }
+
+    btn.innerHTML = "🔥 총 " + total + "일 읽었어요!" + (readThis ? " ✓" : "");
+    btn.classList.toggle("done", readThis);
+
+    var stamp = document.getElementById("stamp");
+    var hint = document.getElementById("streakHint");
+    if(readThis){
+      if(stamp) stamp.classList.add("on");
+      if(hint) hint.textContent = streak > 1
+        ? streak + "일 연속으로 읽고 있어요! 정말 대단해요."
+        : "오늘 도장을 찍었어요. 내일 또 만나요!";
+    }else{
+      if(stamp) stamp.classList.remove("on");
+      if(hint) hint.textContent = "배지를 누르면 오늘 읽음 도장이 찍혀요.";
+    }
+  }
+  function markRead(){
+    var dates = readDates();
+    if(dates.indexOf(current) !== -1){ renderStreak(); return; }
+    try{ localStorage.setItem(READ_PREFIX + current, "1"); }catch(e){}
+    renderStreak();
+    var stamp = document.getElementById("stamp");
+    if(stamp){
+      stamp.classList.remove("pop");
+      void stamp.offsetWidth;
+      stamp.classList.add("pop");
+    }
+  }
+
+  /* ── 낱말 팝업 ───────────────────────── */
+  var pop = document.getElementById("pop");
+  function openPop(w){
+    var d = wordOf(EDITIONS[current], w);
+    if(!d) return;
+    document.getElementById("popWord").textContent = d.w;
+    document.getElementById("popHanja").textContent = (d.h && d.h !== "-") ? d.h : "";
+    document.getElementById("popPos").textContent = d.p;
+    document.getElementById("popMean").textContent = d.m;
+    document.getElementById("popEx").textContent = "“" + d.e + "”";
+    pop.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closePop(){
+    pop.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("popClose").addEventListener("click", closePop);
+  document.getElementById("popBack").addEventListener("click", closePop);
+
+  /* ── 탭 ──────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  var views = {
+    paper: document.getElementById("view-paper"),
+    print: document.getElementById("view-print"),
+    dict: document.getElementById("view-dict")
+  };
+  function show(name){
+    tabs.forEach(function(b){ b.setAttribute("aria-selected", b.dataset.view === name ? "true" : "false"); });
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle("on", k === name); });
+    try{ sessionStorage.setItem("hnp_tab", name); }catch(e){}
+    if(name === "print"){ fitA4(); }
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.view); }); });
+
+  document.getElementById("dictSearch").addEventListener("input", function(e){ renderDict(e.target.value); });
+
+  /* ── A4 크기 맞추기 ─────────────────── */
+  function fitA4(){
+    var wrap = document.getElementById("a4wrap");
+    var page = document.getElementById("a4");
+    if(!wrap || !page) return;
+    var mm = 96/25.4;
+    var w = 210*mm, h = 297*mm;
+    var scale = Math.min(1, (wrap.clientWidth - 2) / w);
+    page.style.transform = "scale(" + scale + ")";
+    wrap.style.height = (h*scale) + "px";
+  }
+  window.addEventListener("resize", function(){ if(views.print.classList.contains("on")) fitA4(); });
+
+  document.getElementById("printBtn").addEventListener("click", function(){
+    var page = document.getElementById("a4");
+    var prev = page.style.transform;
+    page.style.transform = "none";
+    window.print();
+    setTimeout(function(){ page.style.transform = prev; fitA4(); }, 400);
+  });
+  window.addEventListener("beforeprint", function(){
+    document.getElementById("a4").style.transform = "none";
+  });
+  window.addEventListener("afterprint", function(){ fitA4(); });
+
+  /* ── 시작 ────────────────────────────── */
+  if(!EDITIONS[TODAY]){ TODAY = Object.keys(EDITIONS).sort().pop(); current = TODAY; }
+  renderEditions();
+  buildPaper(EDITIONS[current]);
+  buildPrint(EDITIONS[current]);
+  renderDict("");
+  var saved = null;
+  try{ saved = sessionStorage.getItem("hnp_tab"); }catch(e){}
+  show(saved && views[saved] ? saved : "paper");
+  fitA4();
+})();
+</script>
+</body>
+</html>
