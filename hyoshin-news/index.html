@@ -278,12 +278,23 @@
 
   /* ── 사자성어·속담·영어 ──────────────── */
   .wisdom{margin-top:18px;display:grid;gap:11px}
-  @media (min-width:760px){ .wisdom{grid-template-columns:1fr 1fr} .wisdom .wcard.mission{grid-column:1 / -1} }
+  @media (min-width:760px){ .wisdom{grid-template-columns:1fr 1fr} .wisdom .wcard.mission{grid-column:1 / -1} .wisdom .wcard.hist{grid-column:1 / -1} }
   .wcard{border-radius:20px;padding:13px 15px;border:2px solid var(--rule);background:var(--card)}
   .wcard .lab{font-family:Jua,sans-serif;font-size:13px;color:var(--ink-soft);margin-bottom:4px}
   .wcard.hanja{border-color:var(--coral);background:var(--coral-soft)}
   .wcard.speed{border-color:var(--mint);background:var(--mint-soft)}
   .wcard.eng{border-color:var(--sky);background:var(--sky-soft)}
+  .wcard.hist{border-color:var(--grape);background:var(--grape-soft)}
+  .wcard.hist .lab{color:var(--ink-soft);font-size:13.5px}
+  .hist .hev{margin-top:9px;padding-top:9px;border-top:1.5px dashed color-mix(in srgb, var(--grape) 45%, var(--rule))}
+  .hist .hev:first-of-type{margin-top:4px;padding-top:0;border-top:none}
+  .hist .yr{
+    display:inline-block;font-family:Jua,sans-serif;font-size:12.5px;color:#fff;
+    background:var(--grape);border-radius:9px;padding:1px 9px;line-height:1.5;
+  }
+  .hist .ht{font-family:Jua,sans-serif;font-size:16.5px;line-height:1.4;color:var(--ink);margin:5px 0 3px}
+  .hist .hx{font-size:14.5px;line-height:1.8;color:var(--ink-soft);margin:0}
+  .hist .hsrc{font-size:11px;line-height:1.6;color:var(--ink-faint);margin:9px 0 0}
   .hanja-big{font-family:Jua,sans-serif;font-size:30px;letter-spacing:.06em;line-height:1.2;color:var(--ink)}
   .reading{font-size:14px;font-weight:800;color:var(--coral);margin:1px 0 5px}
   .hunum{font-size:12.5px;color:var(--ink-soft);margin:0 0 6px}
@@ -660,6 +671,23 @@
         cond: "구름 많고 이슬비",
         text: "오늘 우리 동네는 구름이 많고, 오후 늦게부터 이슬비가 조금 와요. 낮 10도, 밤 5도라서 따뜻하게 입어요. 비가 올 확률은 92%예요. 해는 07:31에 뜨고 17:21에 져요. 미세먼지는 좋음~보통이에요."
       },
+      /* 12월 13일의 실제 역사 — 국가기록원·통일부·NASA 자료로 확인했어요. */
+      historyToday: {
+        date: "12월 13일",
+        events: [
+          {
+            year: "1991년",
+            title: "남한과 북한이 사이좋게 지내기로 약속했어요",
+            text: "두 나라의 큰 어른들이 만나서 '싸우지 말고 사이좋게 지내자'고 종이에 적어 약속했어요. 그 약속의 이름은 '남북기본합의서'예요."
+          },
+          {
+            year: "1972년",
+            title: "우주인이 달나라에서 마지막으로 걸었어요",
+            text: "우주인 두 명이 달에 내려가 마지막으로 발자국을 남겼어요. 달에는 바람이 없어서 그 발자국이 아직도 남아 있을 거라고 해요."
+          }
+        ],
+        src: "출처 · 국가기록원 남북회담 기록, 통일부 남북회담본부, NASA"
+      },
       articles: [
         {
           sect: "🌏 시사·사회", tone: "soc",
@@ -987,6 +1015,19 @@
 
     /* 사자성어 · 속담 · 영어 · 미션 */
     var w = el("div","wisdom");
+
+    var ht = ed.historyToday;
+    if(ht){
+      var hc = el("div","wcard hist",
+        '<div class="lab">🕰️ 과거의 오늘 · ' + esc(ht.date) + '</div>' +
+        ht.events.map(function(e){
+          return '<div class="hev"><span class="yr">' + esc(e.year) + '</span>' +
+                 '<p class="ht">' + esc(e.title) + '</p>' +
+                 '<p class="hx">' + esc(e.text) + '</p></div>';
+        }).join("") +
+        '<p class="hsrc">' + esc(ht.src) + '</p>');
+      w.appendChild(hc);
+    }
 
     var wz = ed.wisdom;
     var c1 = el("div","wcard hanja",

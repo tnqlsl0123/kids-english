@@ -288,6 +288,32 @@
   .wisdom .mean{font-size:13.5px;line-height:1.7;color:var(--ink-soft);margin:0}
   .wisdom .use{font-size:12.5px;color:var(--ink-faint);margin:8px 0 0}
 
+  /* ── 과거의 오늘 ─────────────────────── */
+  .wisdom .card.hist{
+    background:linear-gradient(165deg, color-mix(in srgb, var(--purple) 9%, var(--paper)), var(--paper) 72%);
+    border-color:color-mix(in srgb, var(--purple) 34%, var(--rule));
+  }
+  .hist .lab{color:var(--purple)}
+  .hist .hlist{list-style:none;margin:8px 0 0;padding:0}
+  .hist .hlist li{
+    border-top:1px dashed color-mix(in srgb, var(--purple) 26%, var(--rule));
+    padding:10px 0 2px;
+  }
+  .hist .hlist li:first-child{border-top:none;padding-top:1px}
+  .hist .ttl{display:block;font-size:14px;font-weight:800;line-height:1.5;color:var(--ink)}
+  .hist .yr{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    color:#fff;background:var(--purple);border-radius:5px;padding:1px 6px;margin-right:6px;
+    vertical-align:2px;letter-spacing:-.02em;
+  }
+  .hist .tx{font-size:13px;line-height:1.7;color:var(--ink-soft);margin:4px 0 0}
+  .hist .tx.now{
+    font-size:12.5px;color:var(--ink-soft);margin-top:5px;
+    border-left:2.5px solid color-mix(in srgb, var(--purple) 45%, transparent);padding-left:9px;
+  }
+  .hist .tx.now b{color:var(--purple);font-weight:800;margin-right:3px}
+  .hist .src{font-size:10.5px;line-height:1.6;color:var(--ink-faint);margin:9px 0 0}
+
   /* ── 오늘의 영어 한 줄 ───────────────── */
   .wisdom .card.en{
     background:linear-gradient(165deg, color-mix(in srgb, var(--blue) 9%, var(--paper)), var(--paper) 70%);
@@ -635,7 +661,7 @@
         <button type="button" id="backToday">오늘 신문 보기</button>
       </div>
       <div class="dateline">
-        <span><b id="dlDate">2026년 12월 13일 일요일</b> · <span id="dlIssue">제2호</span></span>
+        <span><b id="dlDate">2026년 12월 13일 일요일</b> · <span id="dlIssue">제1호</span></span>
         <button class="edbtn" id="edBtn" type="button" aria-haspopup="dialog">📚 지난 호 <b id="edCount">1</b></button>
       </div>
 
@@ -741,7 +767,7 @@
 var EDITIONS = {
 
 "2026-12-13": {
-  issue: "제2호",
+  issue: "제1호",
   weekday: "일요일",
   headerBar: "일요일 아침판",
   tagline: "즐거운 일요일이야! 제일 기억에 남는 기사 하나, <em>엄마·동생에게 들려주기</em>",
@@ -754,6 +780,26 @@ var EDITIONS = {
   weather: {
     icon: "🌧️",
     html: "<b>오늘 우리 동네</b> — 흐리고 낮 10도·밤 5도. 오후 늦게부터 이슬비가 올 수 있어요. 오늘 비가 올 확률은 92%예요. 나갈 땐 작은 우산 챙겨요. 해는 07:31에 뜨고 17:21에 져요.<span class=\"credit\"><a href=\"https://developer.apple.com/weatherkit/data-source-attribution/\">&#xF8FF; Weather</a> · 미세먼지 좋음 (AirKorea)</span>"
+  },
+
+  /* 12월 13일의 실제 역사 — 국가기록원·통일부·NASA 자료로 확인한 내용만 담았어요. */
+  historyToday: {
+    date: "12월 13일",
+    events: [
+      {
+        year: "1991년",
+        title: "남과 북이 '싸우지 말자'고 종이에 약속했어요",
+        text: "서울 워커힐호텔에서 열린 제5차 남북고위급회담 마지막 날, 남과 북의 총리가 '남북기본합의서'에 서명했어요. 서로의 나라를 인정하고, 힘으로 공격하지 않으며, 어려운 일은 대화로 풀자는 약속이었어요. 6·25 전쟁으로 갈라진 뒤 두 나라가 처음으로 평화를 문서로 남긴 날이에요.",
+        now: "그 약속은 그 뒤 여러 번 흔들렸어요. 그래도 남북 문제를 이야기할 때 지금도 가장 먼저 꺼내는 기본 문서로 남아 있어요."
+      },
+      {
+        year: "1972년",
+        title: "인류가 달을 마지막으로 걸은 날",
+        text: "아폴로 17호의 유진 서넌과 해리슨 슈미트가 달 표면에서 세 번째 산책을 시작했어요. 이 산책은 우리나라 시간으로 14일 새벽에 끝났는데, 미국 시간으로는 13일 밤이라 미국에서는 13일을 '달에서의 마지막 날'로 기억해요. 서넌이 마지막으로 사다리를 오른 뒤로 50년 넘게 아무도 달을 걷지 않았어요.",
+        now: "달에는 바람도 비도 없어서 그때 남긴 발자국이 아직 남아 있을 거라고 해요. 지금은 사람을 다시 달에 보내려는 준비가 이어지고 있어요."
+      }
+    ],
+    src: "출처 · 국가기록원 남북회담 기록, 통일부 남북회담본부, NASA 아폴로 17 임무 자료"
   },
 
   articles: [
@@ -928,7 +974,7 @@ var EDITIONS = {
     { num: "97.3%", label: "안세영 선수의 올해 승률" },
     { num: "9시간", label: "로먼 망원경이 은하를 찍은 시간" }
   ],
-  foot: "윤서신문 · 제2호 · 2026. 12. 13. · 기사 출처: 연합뉴스, 전자신문, 뉴스인스페이스, 신화망, NASA, 엑스포츠뉴스 · 사진: NASA, 위키미디어 공용(Eugene Lim CC BY 2.0, Nardisoero CC BY-SA 4.0, 독립기념관 공개) · 날씨: &#xF8FF; Weather, AirKorea",
+  foot: "윤서신문 · 제1호 · 2026. 12. 13. · 기사 출처: 연합뉴스, 전자신문, 뉴스인스페이스, 신화망, NASA, 엑스포츠뉴스 · 사진: NASA, 위키미디어 공용(Eugene Lim CC BY 2.0, Nardisoero CC BY-SA 4.0, 독립기념관 공개) · 날씨: &#xF8FF; Weather, AirKorea",
 
   dictNote: "기사에 나온 어려운 낱말 17개를 모았어요. 1면의 점선 낱말을 눌러도 뜻이 펼쳐져요.",
   words: [
@@ -1047,10 +1093,21 @@ var EDITIONS = {
     h += '<div class="weatherbox"><span class="wico" aria-hidden="true">' + ed.weather.icon + '</span>' +
          '<span>' + ed.weather.html + '</span></div>';
     h += '<div class="articles-grid">' + ed.articles.map(articleHTML).join("") + '</div>';
-    h += '<div class="wisdom">' + wisdomHTML(ed) + englishHTML(ed.english) +
+    h += '<div class="wisdom">' + (ed.historyToday ? historyHTML(ed.historyToday) : "") +
+         wisdomHTML(ed) + englishHTML(ed.english) +
          '<div class="mission"><b>' + ed.mission.title + '</b>' + ed.mission.html + '</div></div>';
     h += '<div class="source">' + ed.source + '</div>';
     return h;
+  }
+  function historyHTML(ht){
+    var items = ht.events.map(function(e){
+      return '<li><span class="ttl"><span class="yr">' + e.year + '</span>' + e.title + '</span>' +
+        '<p class="tx">' + e.text + '</p>' +
+        '<p class="tx now"><b>지금은?</b>' + e.now + '</p></li>';
+    }).join("");
+    return '<div class="card hist"><div class="lab">🕰️ 과거의 오늘 · ' + ht.date + '</div>' +
+      '<ul class="hlist">' + items + '</ul>' +
+      '<p class="src">' + ht.src + '</p></div>';
   }
 
   /* ── A4 지면 그리기 ─────────────────── */
