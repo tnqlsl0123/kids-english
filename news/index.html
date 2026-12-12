@@ -143,7 +143,7 @@
   }
   .tagline em{font-style:normal;color:var(--red);font-weight:700}
 
-  .streak-row{text-align:center;margin:14px 0 4px;position:relative}
+  .streak-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;margin:14px 0 4px;position:relative}
   .streak{
     font-family:inherit;font-size:14px;font-weight:800;
     color:#7a3a06;background:linear-gradient(#ffe9bd,#ffd88f);
@@ -153,11 +153,11 @@
   }
   .streak:active{transform:translateY(2px);box-shadow:0 1px 0 #d99a2c}
   .streak.done{background:linear-gradient(#dff0d8,#c4e3b6);border-color:#7ba765;color:#2f5122;box-shadow:0 3px 0 #719a5c}
-  .streak-hint{font-size:11.5px;color:var(--ink-faint);margin:7px 0 0}
+  .streak-hint{flex-basis:100%;font-size:11.5px;color:var(--ink-faint);margin:7px 0 0}
   .stamp{
-    position:absolute;right:2px;top:-6px;
-    width:64px;height:64px;border:2.5px solid var(--red);border-radius:50%;
-    color:var(--red);font-family:"Black Han Sans",sans-serif;font-size:15px;
+    position:relative;flex:0 0 auto;
+    width:56px;height:56px;border:2.5px solid var(--red);border-radius:50%;
+    color:var(--red);font-family:"Black Han Sans",sans-serif;font-size:14px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
     transform:rotate(-14deg) scale(.4);opacity:0;pointer-events:none;
   }
