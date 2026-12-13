@@ -345,6 +345,24 @@
     border-radius:8px;padding:7px 10px;
   }
 
+  /* ── 오늘의 중국어 한 줄 ─────────────── */
+  .wisdom .card.zh{
+    background:linear-gradient(165deg, color-mix(in srgb, var(--red) 8%, var(--paper)), var(--paper) 70%);
+    border-color:color-mix(in srgb, var(--red) 30%, var(--rule));
+  }
+  .zh .lab{color:var(--red)}
+  .zh .zh-line{
+    font-size:27px;line-height:1.4;font-weight:800;letter-spacing:.01em;
+    margin:7px 0 4px;color:var(--ink);
+  }
+  .zh .zh-py{font-size:13px;color:var(--ink-soft);margin:0 0 2px;letter-spacing:.01em}
+  .zh .zh-say{font-size:13.5px;color:var(--ink-soft);margin:0 0 8px;font-weight:700}
+  .zh .zh-mean{font-size:14px;line-height:1.6;color:var(--ink);font-weight:700;margin:0}
+  .zh .use{color:var(--ink-faint)}
+  .zh ul.en-tips{border-top-color:color-mix(in srgb, var(--red) 30%, var(--rule))}
+  .zh ul.en-tips b{color:var(--red)}
+  .zh .en-mission{color:var(--red);background:color-mix(in srgb, var(--red) 9%, transparent)}
+
   .mission{
     margin-top:6px;border:none;border-radius:12px;padding:14px;
     background:linear-gradient(150deg,#fde2c2,#f6cdb1);color:#5c2e12;
@@ -424,6 +442,8 @@
   .a4 .pb p{font-size:6.9pt;line-height:1.4;margin:0}
   .a4 .box.en-box{background:#edf3fb;border-color:#c3d5eb}
   .a4 .box.en-box .t{color:#1f5da8}
+  .a4 .box .zh-print{margin-top:.9mm;border-top:.2mm dashed #c9b9a6;padding-top:.9mm}
+  .a4 .box .zh-print b{color:#b2231b;font-size:8.4pt;letter-spacing:.02em}
   .a4 .en-box .en-line{
     font-family:"Bodoni Moda",Hahmlet,serif;font-weight:700;
     font-size:10pt;line-height:1.22;margin:.4mm 0 1mm;color:#1a1712;
@@ -991,7 +1011,21 @@ var EDITIONS = {
       "<b>safe than</b> — ‘세이프 덴’처럼 두 낱말을 이어서 읽어요.",
       "<b>sor·ry</b> — ‘쏘리’. 문장 끝은 살짝 내려서 다정하게!"
     ],
-    mission: "🗣️ 크게 세 번 따라 말하고, 부모님께 무슨 뜻인지 알려 드려요!"
+    mission: "🗣️ 크게 세 번 따라 말하고, 부모님께 무슨 뜻인지 알려 드려요!",
+    zh: {
+      hanzi: "安全第一，小心为好！",
+      pinyin: "Ānquán dì yī, xiǎoxīn wéi hǎo!",
+      say: "안취안 디 이 · 샤오신 웨이 하오",
+      mean: "안전이 첫째! 조심하는 게 좋아요 — 영어 문장과 똑같은 뜻이에요.",
+      printMean: "안전이 첫째, 조심하는 게 좋아요",
+      note: "오늘 스미싱 기사와 이어져요. 링크를 누르기 전에 한 번 더 확인!",
+      tips: [
+        "<b>安全</b> — ‘안취안’. 뒤의 <b>quán(취안)</b>은 목소리를 살짝 올려요.",
+        "<b>第一</b> — ‘디 이’. 第一은 ‘첫째·제일’이라는 뜻이에요.",
+        "<b>小心为好</b> — ‘샤오신 웨이 하오’. 끝의 <b>hǎo(하오)</b>는 살짝 내려요."
+      ],
+      mission: "🗣️ ‘안취안 디 이, 샤오신 웨이 하오!’를 세 번 따라 말하고, 가족에게 ‘안전이 첫째’라는 뜻을 알려 드려요!"
+    }
   },
   mission: {
     title: "🌞 오늘의 응원과 작은 미션",
@@ -1030,7 +1064,7 @@ var EDITIONS = {
     { type: "art", k: "🏺 역사", h: "38년 하늘길, '색동 날개' 아시아나가 마침표",
       html: "<div class=\"fig\"><img src=\"img/asiana.jpg\" alt=\"인천공항의 아시아나항공 A350\" width=\"1280\" height=\"720\"><div class=\"cap\">아시아나항공 A350(2026년 6월 인천공항). 사진: S5A-0043 / CC BY 4.0</div></div>" +
             "<p>1988년 12월 23일 서울~부산·광주 노선으로 취항한 아시아나항공이 38년 만에 이름을 내려놓아요. 17일 대한항공과 합병해 통합 대한항공이 출범하기 때문이에요. 마지막 비행은 16일 밤 도쿄 하네다발 OZ1035편(김포 도착 밤 10시)이에요. 합쳐진 항공사는 항공기 230대, 직원 2만 8,000명, 매출 23조 원이 넘어요.</p>" },
-    { type: "box", cls: "en-box", t: "🇺🇸 오늘의 영어 한 줄",
+    { type: "box", cls: "en-box", t: "🇺🇸 오늘의 영어 · 🇨🇳 중국어 한 줄", lang: true,
       html: "<p class=\"en-line\">Better safe than sorry.</p><p>뜻: 조심하는 게 나중에 후회하는 것보다 좋아요.</p><p style=\"margin-bottom:0\">읽기: 베러 · 세이프 · 덴 · 쏘리 — 오늘 스미싱 기사와 이어지는 문장이에요.</p>" },
     { type: "box", t: "오늘의 사자성어 · 속담",
       html: "<p><b>有備無患(유비무환)</b> — 미리 준비해 두면 걱정할 일이 없어요.</p><p style=\"margin-bottom:0\"><b>소 잃고 외양간 고친다</b> — 일이 터진 뒤에야 뒤늦게 손써요.</p>" }
@@ -1372,7 +1406,7 @@ var EDITIONS = {
     return h;
   }
   function englishHTML(e){
-    return '<div class="card en">' +
+    var h = '<div class="card en">' +
       '<div class="lab">🇺🇸 오늘의 영어 한 줄</div>' +
       '<p class="en-line">' + e.line + '</p>' +
       '<p class="en-say">' + e.say + '</p>' +
@@ -1380,6 +1414,20 @@ var EDITIONS = {
       '<p class="use">' + e.note + '</p>' +
       '<ul class="en-tips">' + e.tips.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul>' +
       '<p class="en-mission">' + e.mission + '</p>' +
+      '</div>';
+    if(e.zh) h += zhHTML(e.zh);   /* zh 자료가 없는 지난 호(제1호)는 그대로 영어 카드 하나만 */
+    return h;
+  }
+  function zhHTML(z){
+    return '<div class="card en zh">' +
+      '<div class="lab">🇨🇳 오늘의 중국어 한 줄</div>' +
+      '<p class="zh-line">' + z.hanzi + '</p>' +
+      '<p class="zh-py">' + z.pinyin + '</p>' +
+      '<p class="zh-say">' + z.say + '</p>' +
+      '<p class="zh-mean">' + z.mean + '</p>' +
+      (z.note ? '<p class="use">' + z.note + '</p>' : '') +
+      (z.tips ? '<ul class="en-tips">' + z.tips.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul>' : '') +
+      (z.mission ? '<p class="en-mission">' + z.mission + '</p>' : '') +
       '</div>';
   }
   function paperHTML(ed){
@@ -1408,10 +1456,17 @@ var EDITIONS = {
   }
 
   /* ── A4 지면 그리기 ─────────────────── */
-  function printBlock(b){
+  /* 지면의 중국어 한 줄 — 지면 도형에 lang:true 를 준 상자에만, zh 자료가 있을 때만 붙어요(제1호 호환) */
+  function zhPrintHTML(z){
+    return '<p class="zh-print"><b>' + z.hanzi + '</b> — ' + z.pinyin + '</p>' +
+      '<p style="margin-bottom:0">🇨🇳 발음: ' + z.say + ' · 뜻: ' + (z.printMean || z.mean) + '</p>';
+  }
+  function printBlock(b, ed){
     if(b.type === "box"){
-      return '<div class="box' + (b.cls ? " " + b.cls : "") + '">' +
-        (b.t ? '<div class="t">' + b.t + '</div>' : '') + b.html + '</div>';
+      var h = '<div class="box' + (b.cls ? " " + b.cls : "") + '">' +
+        (b.t ? '<div class="t">' + b.t + '</div>' : '') + b.html;
+      if(b.lang && ed && ed.english && ed.english.zh) h += zhPrintHTML(ed.english.zh);
+      return h + '</div>';
     }
     return '<article><div class="k">' + b.k + '</div><h2>' + b.h + '</h2>' + b.html + '</article>';
   }
@@ -1421,8 +1476,8 @@ var EDITIONS = {
       '<div class="meta"><b>' + dateKor(key) + ' ' + ed.weekday + '</b> · ' + ed.issue + '<br>' +
       '윤서신문 · 3분 컷 브리핑</div></div>' +
       '<div class="sub">' + ed.printTagline + '</div></div>';
-    h += '<div class="cols"><div class="col">' + ed.printLeft.map(printBlock).join("") + '</div>' +
-         '<div class="col">' + ed.printRight.map(printBlock).join("") + '</div></div>';
+    h += '<div class="cols"><div class="col">' + ed.printLeft.map(function(b){ return printBlock(b, ed); }).join("") + '</div>' +
+         '<div class="col">' + ed.printRight.map(function(b){ return printBlock(b, ed); }).join("") + '</div></div>';
     if(ed.printHist){ h += ed.printHist; }
     h += '<div class="stript">이 주의 숫자</div><div class="strip">' +
          ed.strip.map(function(s){ return '<div><b>' + s.num + '</b><span>' + s.label + '</span></div>'; }).join("") +

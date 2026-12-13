@@ -312,6 +312,17 @@
   .en-tips li{font-size:15.5px;line-height:1.7;color:var(--ink-soft)}
   .en-mission{font-family:Gaegu,sans-serif;font-size:17.5px;color:var(--ink);margin:0}
 
+  /* ── 오늘의 중국어 한 줄 ─────────────── */
+  .wcard.zh{border-color:var(--coral);background:var(--coral-soft)}
+  .wcard.zh .zh-line{
+    font-family:Pretendard,"Apple SD Gothic Neo","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:32px;line-height:1.35;font-weight:800;letter-spacing:.02em;color:var(--ink);margin:0 0 6px;
+  }
+  .wcard.zh .zh-py{font-size:16.5px;color:var(--ink-soft);margin:0 0 4px}
+  .wcard.zh .zh-say{font-size:17px;color:var(--ink-soft);font-weight:700;margin:0 0 7px}
+  .wcard.zh .zh-mean{font-size:17px;color:var(--ink);font-weight:700;margin:0 0 7px}
+  .wcard.zh .en-tips li{font-size:16.5px}
+
   .mission{
     border:2px solid var(--sun);background:linear-gradient(180deg,var(--sun-soft),rgba(255,255,255,0));
     border-radius:20px;padding:14px 16px;
@@ -395,6 +406,8 @@
   .a4 .box .t{font-family:Jua,sans-serif;font-size:7pt;margin-bottom:.6mm}
   .a4 .box p{font-size:6.7pt;line-height:1.45;margin:0 0 .5mm}
   .a4 .box.blue{border-color:#A9C9E6;background:#F2F8FE}
+  .a4 .box .zhp{margin-top:.5mm}
+  .a4 .box .zhp b{color:#b2231b}
   .a4 .stript{display:flex;align-items:center;gap:1.6mm;margin-top:1.6mm;border-top:1.2pt solid #2A2118;padding-top:1.6mm}
   .a4 .stript .lbl{font-family:Jua,sans-serif;font-size:6.6pt;color:#6B563E;white-space:nowrap}
   .a4 .strip{display:flex;gap:2mm;flex:1 1 auto}
@@ -860,7 +873,19 @@
           "give — ‘기브’. g는 ‘그’ 소리로 시작해요.",
           "up — ‘업’. p는 아주 작게, 숨만 내쉬어요."
         ],
-        mission: "거울을 보고 ‘네버 기브 업!’을 세 번 말해 봐요."
+        mission: "거울을 보고 ‘네버 기브 업!’을 세 번 말해 봐요.",
+        zh: {
+          hanzi: "不要放弃！",
+          pinyin: "Bú yào fàng qì!",
+          say: "부 야오 팡 치!",
+          mean: "절대 포기하지 마! — 영어와 똑같은 뜻이에요.",
+          tips: [
+            "不要 — ‘부 야오’. 不은 ‘야오’ 앞에서 ‘부’로 살짝 올려요.",
+            "放弃 — ‘팡 치’. 放은 입을 동그랗게 ‘팡’, 弃는 ‘치’.",
+            "마지막 느낌표는 힘있고 짧게, 우렁차게!"
+          ],
+          mission: "거울을 보고 ‘부 야오 팡 치!’를 세 번 말해 봐요."
+        }
       },
       missionTitle: "🌞 오늘의 응원과 작은 미션",
       mission: "효신아, 월요일 아침에 스스로 신문을 펼친 네가 정말 대단해! 엄마에게 ‘칠전팔기’ 뜻을 들려주고, 비가 오면 우산 챙기는 일을 도와줘. 다 했으면 🔥 배지를 눌러 오늘 도장을 찍자!",
@@ -1300,6 +1325,18 @@
       '<p class="en-mission">🗣️ ' + esc(en.mission) + '</p>');
     w.appendChild(c3);
 
+    if(en.zh){
+      var c4 = el("div","wcard zh",
+        '<div class="lab">🇨🇳 오늘의 중국어 한 줄</div>' +
+        '<p class="zh-line">' + esc(en.zh.hanzi) + '</p>' +
+        '<p class="zh-py">' + esc(en.zh.pinyin) + '</p>' +
+        '<p class="zh-say">' + esc(en.zh.say) + '</p>' +
+        '<p class="zh-mean">' + esc(en.zh.mean) + '</p>' +
+        '<ul class="en-tips">' + en.zh.tips.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+        '<p class="en-mission">🗣️ ' + esc(en.zh.mission) + '</p>');
+      w.appendChild(c4);
+    }
+
     var ms = el("div","wcard mission",
       '<div class="lab">' + esc(ed.missionTitle) + '</div>' +
       '<p>' + esc(ed.mission) + '</p>' +
@@ -1390,8 +1427,9 @@
         h += '<div class="box"><div class="t">오늘의 사자성어 · 속담</div>' +
              '<p><b>' + esc(ed.wisdom.hanja) + ' (' + esc(ed.wisdom.reading) + ')</b> — ' + esc(ed.wisdom.hunum) + '. ' + esc(ed.wisdom.mean) + '</p>' +
              '<p><b>' + esc(ed.saying.word) + '</b> — ' + esc(ed.saying.mean) + '</p></div>' +
-             '<div class="box blue"><div class="t">🇺🇸 오늘의 영어 한 줄</div>' +
+             '<div class="box blue"><div class="t">' + (ed.english.zh ? '🇺🇸 영어 · 🇨🇳 중국어 한 줄' : '🇺🇸 오늘의 영어 한 줄') + '</div>' +
              '<p><b>' + esc(ed.english.line) + '</b> — ' + esc(ed.english.mean) + '</p>' +
+             (ed.english.zh ? '<p class="zhp"><b>' + esc(ed.english.zh.hanzi) + '</b> (' + esc(ed.english.zh.pinyin) + ') — ' + esc(ed.english.zh.say) + '</p>' : '') +
              '<p>읽기: ' + esc(ed.english.say) + ' · ' + esc(ed.english.mission) + '</p></div>';
         if(ed.printWords){
           h += '<div class="box"><div class="t">📖 오늘의 낱말 ' + ed.words.length + '개</div><div class="wlist">' +
