@@ -396,6 +396,17 @@
   .say-hint{font-size:11.5px;color:var(--ink-faint)}
   .word-card .top .say-btn{margin-left:auto}
   .sheetpop .w .say-btn{margin-left:auto}
+  /* ── 단어별 듣기 칩 ─────────────────── */
+  .wordrow{margin:-2px 0 11px;display:block}
+  .wordrow .wlab{
+    display:block;font-size:10.5px;font-weight:800;color:var(--ink-faint);
+    letter-spacing:.03em;margin:0 0 6px;
+  }
+  .say-btn.word{padding:5px 9px 5px 7px;font-size:12px;gap:3px;border-radius:9px;border-width:1.2px;
+    margin:0 6px 6px 0;vertical-align:middle}
+  .say-btn.word .spk{font-size:11px}
+  .say-btn.word .txt{white-space:nowrap}
+  .say-btn.word.on{border-color:transparent}
 
   /* ── 🔊 안내 토스트 ─────────────────── */
   #sayToast{
@@ -606,7 +617,7 @@
     body{padding-bottom:0}
     body::before{display:none}
     .topbar,.printbar,.printhint,#view-paper,#view-dict,#view-board,.sheetpop{display:none !important}
-    .say-btn,.sayrow,#sayToast{display:none !important}
+    .say-btn,.sayrow,.wordrow,#sayToast{display:none !important}
     main{padding:0;max-width:none}
     #view-print{display:block !important}
     .a4-wrap{overflow:visible;border-radius:0;height:auto !important}
@@ -1068,6 +1079,12 @@ var EDITIONS = {
       hanzi: "安全第一，小心为好！",
       pinyin: "Ānquán dì yī, xiǎoxīn wéi hǎo!",
       say: "안취안 디 이 · 샤오신 웨이 하오",
+      words: [
+        { hanzi: "安全", say: "안취안" },
+        { hanzi: "第一", say: "디 이" },
+        { hanzi: "小心", say: "샤오신" },
+        { hanzi: "为好", say: "웨이 하오" }
+      ],
       mean: "안전이 첫째! 조심하는 게 좋아요 — 영어 문장과 똑같은 뜻이에요.",
       printMean: "안전이 첫째, 조심하는 게 좋아요",
       note: "오늘 스미싱 기사와 이어져요. 링크를 누르기 전에 한 번 더 확인!",
@@ -1457,12 +1474,57 @@ var EDITIONS = {
          '<p class="use">' + p.use + '</p></div>';
     return h;
   }
+  /* ── 단어별 듣기 칩: 모든 호의 영어·중국어 카드에 함께 붙어요 ─────────
+     영어는 문장을 띄어쓰기로 나눠 구두점만 떼고, 중국어는 zh.words(뜻 단위)를
+     쓰고 없으면 구두점 → 두 글자 단위로 자동으로 나눠요. */
+  function splitEnWords(s){
+    return plainText(s).split(/\s+/).map(function(w){
+      return w.replace(/^[^0-9A-Za-z\u00C0-\u024F']+/, "")
+              .replace(/[^0-9A-Za-z\u00C0-\u024F']+$/, "");
+    }).filter(Boolean);
+  }
+  function splitZhWords(s){
+    var t = plainText(s)
+      .replace(/[\s\u3000，。！？、；：,.!?;:"'「」『』（）()\[\]…·—~～]+/g, " ").trim();
+    if(!t) return [];
+    var chunks = t.split(" ").filter(Boolean);
+    if(chunks.length > 1) return chunks;
+    var run = chunks[0];
+    if(!/^[\u3400-\u9FFF]+$/.test(run)) return [run];
+    /* 구두점이 없는 한 덩어리는 중국어 낱말 길이에 맞춰 두 글자씩 나눠요. */
+    var out = [];
+    for(var i = 0; i < run.length; i += 2){ out.push(run.slice(i, i + 2)); }
+    return out;
+  }
+  function wordBtnHTML(text, lang, rate, sayAs){
+    var t = plainText(text);
+    if(!t) return "";
+    var ar = (t + (sayAs ? " " + sayAs : "")).replace(/["<>]/g, " ");
+    return '<button class="say-btn word" type="button" data-say="' + encodeURIComponent(t) +
+      '" data-lang="' + lang + '" data-rate="' + (rate || 0.9) +
+      '" data-label="' + t.replace(/"/g, "&quot;") + '" data-hold="1" aria-label="' + ar + ' 발음 듣기">' +
+      '<span class="spk" aria-hidden="true">🔊</span><span class="txt">' + t + '</span></button>';
+  }
+  function wordRowHTML(list, lang, rate, label){
+    var items = [];
+    (list || []).forEach(function(it){
+      var t = (it && typeof it === "object") ? (it.hanzi || it.w || it.t || it.text || "") : it;
+      var s = (it && typeof it === "object") ? (it.say || "") : "";
+      t = plainText(t);
+      if(t) items.push({ t: t, s: plainText(s) });
+    });
+    if(items.length < 2) return "";   /* 낱말이 하나뿐이면 문장 버튼과 같아서 만들지 않아요. */
+    var chips = items.map(function(x){ return wordBtnHTML(x.t, lang, rate, x.s); }).join("");
+    if(!chips) return "";
+    return '<div class="wordrow"><span class="wlab">' + plainText(label || "단어별 듣기") + '</span>' + chips + '</div>';
+  }
   function englishHTML(e){
     var h = '<div class="card en">' +
       '<div class="lab">🇺🇸 오늘의 영어 한 줄</div>' +
       '<p class="en-line">' + e.line + '</p>' +
       '<div class="sayrow">' + sayHTML(e.line, "en-US", 0.85, "듣기") +
-        '<span class="say-hint">단어 하나씩 천천히 들어 봐요</span></div>' +
+        '<span class="say-hint">문장 전체</span></div>' +
+      wordRowHTML(splitEnWords(e.line), "en-US", 0.8, "단어 하나씩") +
       '<p class="en-say">' + e.say + '</p>' +
       '<p class="en-mean">' + e.mean + '</p>' +
       '<p class="use">' + e.note + '</p>' +
@@ -1477,7 +1539,8 @@ var EDITIONS = {
       '<div class="lab">🇨🇳 오늘의 중국어 한 줄</div>' +
       '<p class="zh-line">' + z.hanzi + '</p>' +
       '<div class="sayrow">' + sayHTML(z.hanzi, "zh-CN", 0.82, "듣기") +
-        '<span class="say-hint">한자 소리를 한 번 들어 봐요</span></div>' +
+        '<span class="say-hint">문장 전체</span></div>' +
+      wordRowHTML((z.words && z.words.length) ? z.words : splitZhWords(z.hanzi), "zh-CN", 0.78, "낱말 하나씩") +
       '<p class="zh-py">' + z.pinyin + '</p>' +
       '<p class="zh-say">' + z.say + '</p>' +
       '<p class="zh-mean">' + z.mean + '</p>' +
@@ -1923,6 +1986,8 @@ var EDITIONS = {
   function sayPaint(btn, on){
     if(!btn) return;
     btn.classList.toggle("on", !!on);
+    /* 단어 칩은 읽는 동안에도 낱말 글자를 그대로 두고 색과 스피커만 움직여요. */
+    if(btn.dataset && btn.dataset.hold) return;
     var t = btn.querySelector(".txt");
     if(t) t.textContent = on ? "듣는 중…" : (btn.dataset.label || "듣기");
   }
