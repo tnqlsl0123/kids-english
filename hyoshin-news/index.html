@@ -1807,7 +1807,10 @@
   }
   function sayStop(){
     if(sayBtnNow){ sayPaint(sayBtnNow, false); sayBtnNow = null; }
-    if(canSpeak){ try{ synth.cancel(); }catch(e){} }
+    /* 아무것도 재생 중이 아닐 때 cancel()을 부르면 iOS에서 첫 소리가 묵음이 되는 일이 있어요. */
+    if(canSpeak && (synth.speaking || synth.pending || synth.paused)){
+      try{ synth.cancel(); }catch(e){}
+    }
   }
   function voicesFor(lang){
     var out = [];
@@ -1828,6 +1831,7 @@
       return;
     }
     if(btn && sayBtnNow === btn){ sayStop(); return; }   /* 같은 버튼을 다시 누르면 멈춤 */
+    var wasPlaying = !!(synth.speaking || synth.pending || synth.paused);
     sayStop();
     var pool = voicesFor(lang), exact = null, all = [];
     try{ all = synth.getVoices() || []; }catch(e){}
@@ -1854,11 +1858,15 @@
     };
     /* iOS는 onstart가 늦게 와서, 누르자마자 '듣는 중'으로 보여 줘요. */
     sayBtnNow = btn; sayPaint(btn, true);
-    try{ if(synth.paused){ synth.resume(); } synth.speak(u); }
-    catch(e){
-      sayBtnNow = null; sayPaint(btn, false);
-      sayToast("소리를 들려주지 못했어요. 잠시 뒤 다시 눌러 봐요.");
-    }
+    var go = function(){
+      try{ if(synth.paused){ synth.resume(); } synth.speak(u); }
+      catch(e){
+        sayBtnNow = null; sayPaint(btn, false);
+        sayToast("소리를 들려주지 못했어요. 잠시 뒤 다시 눌러 봐요.");
+      }
+    };
+    /* 듣던 소리를 끊고 새로 읽을 때는 cancel 직후 speak가 잘리지 않게 아주 잠깐 쉬어요. */
+    if(wasPlaying){ setTimeout(go, 80); } else { go(); }
     setTimeout(function(){
       if(sayBtnNow === btn && !synth.speaking && !synth.pending){ sayPaint(btn, false); sayBtnNow = null; }
     }, 3000);
