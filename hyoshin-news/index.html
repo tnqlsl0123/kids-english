@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="효신신문">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>효신신문</title>
 <style>
   :root{
@@ -562,6 +564,16 @@
     .tabs button{font-size:12px;padding:8px 2px}
     .tabs button .ico{font-size:15px}
   }
+  /* ── 오프라인 안내 배지 ─────────────── */
+  .offline-badge{
+    display:none;align-items:center;gap:6px;
+    margin:7px 2px 1px;padding:6px 11px;border-radius:999px;
+    background:color-mix(in srgb, var(--sun) 26%, var(--card));
+    border:1px solid color-mix(in srgb, var(--sun-deep) 42%, var(--rule));
+    color:var(--ink-soft);font-size:12.5px;font-weight:700;line-height:1.35;
+    letter-spacing:-0.01em;
+  }
+  .offline-badge.show{display:flex}
 </style>
 </head>
 <body>
@@ -573,6 +585,7 @@
     <button role="tab" data-view="print" aria-selected="false"><span class="ico">🖨️</span>1장 프린트 미리보기</button>
     <button role="tab" data-view="dict" aria-selected="false"><span class="ico">📖</span>국어사전</button>
   </nav>
+  <div class="offline-badge" id="offlineBadge" role="status" aria-live="polite">📡 인터넷이 없어도 저장된 신문을 볼 수 있어요!</div>
 </header>
 
 <main>
@@ -1430,6 +1443,32 @@
   try{ saved = sessionStorage.getItem("hnp_tab"); }catch(e){}
   show(saved && views[saved] ? saved : "paper");
   fitA4();
+})();
+</script>
+<script>
+/* ── 오프라인 저장: 서비스 워커 등록 + 안내 배지 ─────────── */
+(function(){
+  var IS_WEB = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var badge = document.getElementById("offlineBadge");
+
+  function updateOfflineBadge(){
+    if(!badge || !IS_WEB) return;
+    var off = navigator.onLine === false;
+    badge.classList.toggle("show", off);
+  }
+
+  updateOfflineBadge();
+  window.addEventListener("offline", updateOfflineBadge);
+  window.addEventListener("online", updateOfflineBadge);
+  window.addEventListener("pageshow", updateOfflineBadge);
+
+  if("serviceWorker" in navigator && IS_WEB){
+    var register = function(){
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function(){});
+    };
+    if(document.readyState === "complete") register();
+    else window.addEventListener("load", register);
+  }
 })();
 </script>
 </body>
