@@ -60,6 +60,8 @@
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     font-size:16px;
     line-height:1.65;
+    word-break:keep-all;      /* 낱말 중간에서 줄이 끊기지 않게 */
+    overflow-wrap:break-word;
     -webkit-text-size-adjust:100%;
     padding-bottom:calc(34px + env(safe-area-inset-bottom));
   }
@@ -213,11 +215,14 @@
   .sect.sci{background:color-mix(in srgb, var(--red) 12%, transparent);color:var(--red)}
   h3.head{
     font-family:Hahmlet,serif;font-weight:700;
-    font-size:21px;line-height:1.42;letter-spacing:-.01em;
-    margin:9px 0 10px;
+    font-size:22px;line-height:1.45;letter-spacing:-.01em;
+    margin:8px 0 11px;
   }
-  .article p{font-size:15px;line-height:1.78;margin:0 0 10px;color:var(--ink-soft)}
-  .article p.lede{color:var(--ink);font-weight:600;border-left:3px solid var(--red);padding-left:10px}
+  .article p{
+    font-size:16px;line-height:1.85;letter-spacing:-.005em;
+    margin:0 0 12px;color:var(--ink-soft);
+  }
+  .article p.lede{color:var(--ink);font-weight:600;border-left:3px solid var(--red);padding-left:11px}
   figure{margin:12px 0 14px}
   figure img{
     width:100%;height:auto;display:block;border-radius:8px;
@@ -476,16 +481,51 @@
     color:var(--paper);background:var(--ink);border:none;border-radius:11px;padding:12px;cursor:pointer;
   }
 
-  /* ── 넓은 화면 ───────────────────────── */
-  @media (min-width:820px){
-    main{padding:22px 18px 0}
-    .sheet{padding:26px 34px 30px}
-    h3.head{font-size:25px}
-    .article p{font-size:16px}
-    .articles-grid{column-count:2;column-gap:34px;column-rule:1px solid var(--rule)}
-    .articles-grid .article{break-inside:avoid;margin-top:0;padding-top:16px}
-    .articles-grid .article:first-child{border-top:none;padding-top:0}
-    .weatherbox{max-width:520px}
+  /* ── 넓은 화면: 2열로 갈라지지 않고 1열로 쭉 ─────────── */
+  @media (min-width:700px){
+    .tabs{max-width:840px}
+    main{max-width:840px;padding:22px 18px 0}
+    .sheet{padding:28px 36px 34px}
+    .dateline{font-size:12.5px}
+    .tagline{font-size:16px;line-height:1.65}
+    .briefbox{padding:14px 16px 12px}
+    .briefbox h2{font-size:16px}
+    .briefbox li{font-size:14.5px;line-height:1.75;margin:4px 0}
+    .weatherbox{max-width:560px;font-size:13.5px}
+    /* 기사는 예전처럼 2열(2줄 보기)로 나뉘지 않고 위에서 아래로 1열 */
+    .articles-grid{display:block;column-count:auto;column-rule:none}
+    .articles-grid .article{margin-top:28px;padding-top:26px}
+    .articles-grid .article:first-child{margin-top:0}
+    .sect{font-size:12.5px;padding:4px 12px}
+    h3.head{font-size:26px;line-height:1.4;letter-spacing:-.012em;margin:11px 0 13px}
+    .article p{font-size:17.5px;line-height:1.92;margin:0 0 13px}
+    .article p.lede{padding-left:13px}
+    figure{margin:16px 0 18px}
+    figure img{border-radius:10px}
+    figcaption{font-size:12.5px;line-height:1.55}
+    .tip{font-size:15px;line-height:1.78;padding:13px 15px}
+    .tip h4{font-size:14px}
+    table.price{font-size:14px}
+    table.price td.num{font-size:13.5px}
+    .chart .ctitle{font-size:13.5px}
+    .chart .csub{font-size:12px}
+    .bar{grid-template-columns:52px 1fr 76px;gap:10px}
+    .bar .lab{font-size:13px}
+    .val{font-size:12.5px}
+    .axis{margin:0 86px 0 62px}
+    .wisdom .card{padding:16px 17px;margin-bottom:14px}
+    .wisdom .hanja{font-size:30px}
+    .wisdom .reading{font-size:14px}
+    .wisdom .mean{font-size:15px;line-height:1.8}
+    .hist .ttl{font-size:15.5px}
+    .hist .tx{font-size:14.5px;line-height:1.8}
+    .hist .tx.now{font-size:14px}
+    .en .en-line{font-size:26px}
+    .en .en-say{font-size:12.5px}
+    .en .en-mean{font-size:15.5px}
+    .en ul.en-tips li{font-size:13.5px;line-height:1.7}
+    .mission{font-size:15px;line-height:1.8;padding:16px}
+    .mission b{font-size:16px}
   }
 
   /* ── 인쇄 ─────────────────────────────── */
