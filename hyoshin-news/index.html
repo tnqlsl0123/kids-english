@@ -395,13 +395,16 @@
   .a4 .box .t{font-family:Jua,sans-serif;font-size:7pt;margin-bottom:.6mm}
   .a4 .box p{font-size:6.7pt;line-height:1.45;margin:0 0 .5mm}
   .a4 .box.blue{border-color:#A9C9E6;background:#F2F8FE}
-  .a4 .box.green{border-color:#7FD3BC;background:#EFFAF6}
   .a4 .stript{display:flex;align-items:center;gap:1.6mm;margin-top:1.6mm;border-top:1.2pt solid #2A2118;padding-top:1.6mm}
   .a4 .stript .lbl{font-family:Jua,sans-serif;font-size:6.6pt;color:#6B563E;white-space:nowrap}
   .a4 .strip{display:flex;gap:2mm;flex:1 1 auto}
   .a4 .strip>div{flex:1 1 0;min-width:0;background:#FFF8E4;border-radius:1.4mm;padding:.9mm 1.4mm}
   .a4 .strip b{font-family:Jua,sans-serif;font-size:8.4pt;display:block;line-height:1.15;color:#241B10}
   .a4 .strip span{font-size:5.3pt;color:#6B563E;line-height:1.3;display:block}
+  .a4 .box.green{border-color:#7FD3BC;background:#EFFAF6}
+  .a4 .wlist{column-count:2;column-gap:3mm;margin:0}
+  .a4 .wlist div{break-inside:avoid;margin-bottom:.35mm;font-size:6pt;line-height:1.42;color:#3B2E1F}
+  .a4 .wlist b{font-family:Jua,sans-serif;font-weight:400}
   .a4 .foot{font-size:5.2pt;color:#8A7660;margin-top:1.4mm;line-height:1.45;text-align:center}
 
   /* ── 국어사전 ────────────────────────── */
@@ -665,6 +668,229 @@
      ════════════════════════════════════════════ */
   var EDITIONS = {
 
+    "2026-12-14": {
+      no: 2,
+      dateLabel: "2026년 12월 14일 월요일",
+      printCols: [[0,1,4],[2,3,5]],
+      printWords: true,
+      dateShort: "12월 14일 (월)",
+      stampDate: "12.14",
+      place: "광주 서구 화정2동",
+      shicho: "월요일 아침판",
+      minutes: "3분이면 다 읽어요",
+      tagline: "월요일 아침이에요! 오늘은 <b>눈</b>과 <b>금</b>, 그리고 <b>혼자 달리는 택시</b> 이야기를 골랐어요. 마음에 드는 기사 하나를 엄마에게 들려주세요.",
+      brief: [
+        "강원도 높은 산에는 눈이 <b>40cm</b> 넘게 쌓여요. 남부 지방과 제주에는 비가 와요.",
+        "금 1g 값이 <b>15만 6,960원</b>까지 내려서, 올해 <b>24%</b>나 내렸어요.",
+        "내일부터 서울 상암에서 <b>운전기사 없는 택시</b>가 달려요. 누구나 무료예요!"
+      ],
+      weather: {
+        cond: "구름 많고 이슬비",
+        print: "구름 많고 이슬비, 낮 9도·밤 6도, 비 올 확률 95%",
+        text: "오늘 우리 동네는 구름이 많고, 낮에는 이슬비가 조금 와요. 낮 9도, 밤 6도라서 목도리를 챙기면 좋아요. 비가 올 확률은 95%예요. 해는 07:32에 뜨고 17:21에 져요. 미세먼지는 좋음이에요."
+      },
+      /* 12월 14일의 실제 역사 — 프람 박물관·막스 플랑크 학회 자료로 확인했어요. */
+      historyToday: {
+        date: "12월 14일",
+        events: [
+          {
+            year: "1911년",
+            title: "사람이 처음으로 남극점에 섰어요",
+            text: "노르웨이 탐험가 로알 아문센과 네 명의 친구가 썰매개 18마리와 함께 남극점에 도착했어요. 세계에서 가장 추운 곳까지 1년 넘게 걸어간 거예요."
+          },
+          {
+            year: "1900년",
+            title: "빛과 열이 '아주 작은 덩어리'라는 걸 알아냈어요",
+            text: "독일 과학자 막스 플랑크가 '에너지는 아주 작은 덩어리로 나뉘어 있다'고 처음 말했어요. 이 생각이 오늘날 컴퓨터와 휴대폰을 만드는 바탕이 됐어요."
+          }
+        ],
+        src: "출처 · 노르웨이 프람 박물관(Fram Museum), 막스 플랑크 학회, 브리태니커 백과사전"
+      },
+      articles: [
+        {
+          sect: "🌏 시사·사회", tone: "soc",
+          title: "강원 산지에 눈이 40cm 넘게 와요",
+          lede: "12월 14일 월요일, 강원도 높은 산에는 눈이 아주 많이 내려요. 하루 동안 40cm 넘게 쌓이는 곳도 있어요.",
+          paras: [
+            "눈은 한 시간에 1~3cm씩 내려요. 물기를 많이 머금은 무겁고 축축한 눈이라서, 나무나 비닐하우스가 무게를 못 이기고 쓰러질 수 있어요. 그래서 인제·고성·홍천 같은 산에는 ‘대설경보’가 내려졌어요.",
+            "대설경보는 24시간 동안 눈이 20cm 넘게 쌓일 것 같을 때 알려 주는 큰 경고예요. 우리 동네(광주)는 눈 대신 비가 와요. 제주와 경북 북동부는 60mm, 그 밖의 남부 지방은 5~20mm쯤 비가 내려요.",
+            "아침은 2~9도, 낮은 4~11도예요. 동해 바다에는 5m 높이의 큰 파도가 일어요. 눈이 오는 곳에 사는 사람들은 밖에 나갈 때 미끄러지지 않게 꼭 조심해야 해요."
+          ],
+          box: {
+            title: "❄️ 눈이 많이 올 때 지켜요",
+            items: [
+              "지붕이나 비닐하우스 위의 눈은 어른과 함께 치워요.",
+              "길이 미끄러우니 뛰지 말고 천천히 걸어요.",
+              "차를 타면 평소보다 훨씬 천천히 가요."
+            ]
+          },
+          img: {
+            src: "img/snow.jpg", w: 1280, h: 777, print: false,
+            alt: "눈으로 만든 커다란 조각 앞에서 구경하는 사람들",
+            cap: "눈이 많이 오는 강원 대관령에서는 겨울마다 커다란 눈 조각을 만들어요. 사진: 대한민국 문화체육관광부·Korea.net / CC BY-SA 2.0 (위키미디어 공용)"
+          },
+          chart: {
+            title: "어디에 눈이 얼마나 쌓일까?",
+            sub: "12월 14일 하루 동안 쌓이는 눈 (많은 곳 기준)",
+            unit: "cm",
+            max: 40,
+            bars: [
+              {lab: "강원 산지", v: 40},
+              {lab: "북부 동해안", v: 10},
+              {lab: "경북 북동 산지", v: 8},
+              {lab: "중부 동해안", v: 5}
+            ],
+            src: "자료: 기상청(12월 14일 예상 적설)"
+          },
+          printText: "12월 14일, 강원도 높은 산에는 한 시간에 1~3cm씩 무거운 눈이 내려 40cm 넘게 쌓이는 곳도 있어요. 인제·고성·홍천 산지에는 대설경보가 내려졌어요. 광주와 남부 지방에는 눈 대신 비가 와요. 길이 미끄러우니 천천히 걸어요."
+        },
+        {
+          sect: "💰 경제", tone: "eco",
+          title: "금 1g 값이 15만 원대로 내려갔어요",
+          lede: "금을 사고파는 ‘KRX 금시장’에서 12월 11일 금 1g 값이 15만 6,960원이 됐어요. 올해 들어 24% 내렸어요.",
+          paras: [
+            "금값은 2024년에 48%, 지난해에 61%나 올랐어요. 올해 1월 29일에는 1g에 26만 9,810원까지 올라 가장 비쌌어요. 그런데 2월부터 계속 내려서 지금은 가장 비쌀 때보다 41.8% 내렸어요. 값이 거의 절반 가까이 된 거예요.",
+            "왜 내렸을까요? 금은 은행 예금처럼 이자를 주지 않아요. 그래서 이자가 높아지면 사람들이 ‘금보다 예금이 낫겠다’ 하고 금을 팔아요. 달러와 원화 값이 오르면 금값은 더 내려가요.",
+            "금 1g은 손톱만 한 크기인데도 15만 원이 넘어요. 세계 금값도 1온스(약 31g)에 3,743달러로 올해 13% 내렸어요."
+          ],
+          table: {
+            caption: "💰 금 1g 값은 얼마일까?",
+            head: ["때", "1g 값", "언제", "가장 비쌀 때보다"],
+            rows: [
+              ["지금", "156,960원", "12월 11일", "41.8% ↓"],
+              ["가장 쌀 때", "150,000원", "11월 20일", "44% ↓"],
+              ["가장 비쌀 때", "269,810원", "1월 29일", "―"]
+            ],
+            note: "금 1g은 <b>손톱만 한 크기</b>예요. 그런데 15만 원이 넘어요!",
+            printNote: "금 1g은 손톱만 한 크기인데 15만 원이 넘어요."
+          },
+          printText: "금을 사고파는 KRX 금시장에서 12월 11일 금 1g 값이 15만 6,960원이 됐어요. 올해 들어 24% 내렸고, 1월 29일 가장 비쌀 때(26만 9,810원)보다 41.8% 내렸어요. 금은 이자를 주지 않아서 이자가 높아지면 값이 내려가요. 금 1g은 손톱만 한데도 15만 원이 넘어요."
+        },
+        {
+          sect: "🎭 문화·예술", tone: "cul",
+          title: "청계천이 1.2km 등불 길로 반짝여요",
+          lede: "12월 11일부터 서울 청계천에서 ‘서울빛초롱축제’가 열렸어요. 1월 31일까지 매일 저녁 6시부터 밤 11시까지 빛이 켜져요.",
+          paras: [
+            "올해로 18번째인 이 축제는 ‘서울의 낭만: 빛의 교향곡’이라는 주제로 열려요. 청계광장에서 삼일교까지 약 1.2km를 걸으면 30~40분쯤 걸리고, 구경하는 값은 없어요. 무료예요.",
+            "길은 네 구역으로 나뉘어요. 첫 구역에는 경복궁 근정전을 큰 화면으로 만든 조형물이 있고, 100m 길이의 빛 터널 ‘마이 소울 로드’에서는 서울의 상징 해치도 만나요. 마지막 구역에는 색색의 빛으로 만든 큰 성 ‘판타지아 캐슬’이 있어요.",
+            "한지로 만든 등불과 영상이 함께 반짝여요. 크리스마스와 새해에도 열고, 12월 31일에는 새벽 1시까지 더 늦게까지 켜 둬요. 눈이 많이 오거나 비가 세차게 오면 그날은 쉬어요."
+          ],
+          img: {
+            src: "img/lantern.jpg", w: 1280, h: 960,
+            alt: "청계천 물 위에 둥둥 떠 있는 파란 등불",
+            cap: "청계천 물 위에 뜬 등불. 사진: Ethan Doyle White / CC BY-SA 4.0 (위키미디어 공용)"
+          },
+          printText: "12월 11일부터 1월 31일까지 서울 청계천에서 서울빛초롱축제가 열려요. 청계광장에서 삼일교까지 1.2km를 매일 저녁 6시부터 밤 11시까지 무료로 걸으며 볼 수 있어요. 한지 등불과 영상으로 만든 빛 터널, 큰 성 모양 조형물이 있어요."
+        },
+        {
+          sect: "🏅 스포츠", tone: "spo",
+          title: "‘배추 보이’ 이상호, 9개월 만에 다시 우승!",
+          lede: "12월 12일, 이탈리아 코르티나담페초에서 열린 스노보드 월드컵에서 이상호 선수가 1등을 했어요.",
+          paras: [
+            "이상호 선수는 눈 위에서 널판을 타고 두 사람이 나란히 내려가며 빠르기를 겨루는 ‘평행대회전’에 나섰어요. 결승에서 슬로베니아의 팀 마스트나크 선수를 1.07초 차로 이겼어요.",
+            "올해 2월 겨울올림픽에서는 16강에서 지고 말았어요. 그 아픔을 이기고 9개월 동안 연습해서 다시 1등을 했어요. 이 우승으로 한국 선수 가운데 월드컵에서 가장 많이 이긴 기록도 6번으로 더 늘렸어요.",
+            "이상호 선수는 ‘오늘의 우승은 나 혼자 만든 게 아니라 함께 만든 모두의 우승’이라고 했어요. 힘들 때 포기하지 않고 다시 일어난 모습이 정말 멋져요."
+          ],
+          img: {
+            src: "img/snowboard.jpg", w: 1280, h: 766,
+            alt: "스노보드 월드컵 시상대에 선 선수들",
+            cap: "스노보드 월드컵 시상대. 사진: Naturpuur / CC BY-SA 4.0 (위키미디어 공용)"
+          },
+          printText: "12월 12일 이탈리아 코르티나담페초에서 열린 스노보드 월드컵 평행대회전에서 이상호 선수가 결승 상대를 1.07초 차로 이기고 우승했어요. 올해 2월 올림픽에서 16강 탈락한 아픔을 이기고 9개월 만에 다시 1등을 한 거예요. 한국 선수 월드컵 최다 기록을 6승으로 늘렸어요."
+        },
+        {
+          sect: "🔭 과학·기술", tone: "sci",
+          title: "운전기사 없이 달리는 택시가 서울에 나타나요",
+          lede: "12월 15일 화요일 오후 2시부터 서울 상암에서 사람이 운전하지 않는 택시가 손님을 태우고 달려요. 우리나라에서 처음이에요.",
+          paras: [
+            "이 택시는 ‘레벨4’ 자율주행차예요. 정해진 길 안에서는 사람이 운전대를 잡지 않아도 차가 스스로 달리고, 갑자기 사람이 나타나도 멈출 수 있어요. 이런 택시를 운영하는 나라는 미국과 중국에 이어 우리나라가 세계 세 번째예요.",
+            "평일 오전 10시부터 오후 5시까지 누구나 무료로 탈 수 있어요. ‘셔클’이라는 앱으로 차를 부르면 되고, 뒷자리에 3명까지 타요. 처음에는 만일을 대비해 조수석에 시험운전자가 타고, 멀리서 차를 지켜보는 사람도 있어요.",
+            "차는 제네시스 GV80을 고쳐서 만들었고, 정부에서 ‘사람 없이 다녀도 된다’는 허가를 처음으로 받았어요. 지금은 1대지만 이달에 1대를 더 넣고, 내년 봄에는 3대로 늘려요."
+          ],
+          tip: {
+            title: "🚗 자율주행은 몇 단계일까?",
+            items: [
+              "레벨1 — 속도만 스스로 맞춰요.",
+              "레벨2 — 차선을 바꾸기도 해요. 아직 사람이 지켜봐요.",
+              "레벨3 — 차가 돕다가 힘들면 사람에게 부탁해요.",
+              "레벨4 — 정해진 곳에서는 사람 없이 달려요.",
+              "레벨5 — 어디서나 사람 없이 달라요. 아직은 없어요."
+            ]
+          },
+          printText: "12월 15일 오후 2시부터 서울 상암에서 운전석에 사람이 없는 레벨4 자율주행택시가 달려요. 미국과 중국에 이어 세계 세 번째예요. 평일 오전 10시부터 오후 5시까지 무료로 탈 수 있고, 셔클 앱으로 부르면 뒷자리에 3명까지 타요. 처음에는 조수석에 시험운전자가 함께 타요."
+        },
+        {
+          sect: "🛡️ 생활·안전", tone: "soc",
+          title: "가짜 택배 문자를 조심해요",
+          lede: "12월 13일 금융감독원이 ‘택배비’와 ‘교통범칙금’을 핑계로 돈을 빼앗는 가짜 문자를 조심하라고 알렸어요.",
+          paras: [
+            "사기꾼은 ‘배송이 안 됩니다’, ‘교통민원24’ 같은 글자와 인터넷 주소(링크)를 보내요. 링크를 누르면 진짜처럼 생긴 결제 화면이 나와서 카드 번호를 적게 만들어요.",
+            "택배비 4,000원을 내려던 사람이 홍콩 가게에서 2,000달러(약 270만 원)를 내게 된 일도 있고, 범칙금 1만 5,000원을 내려다 650만 원을 잃은 사람도 있어요.",
+            "택배 회사와 경찰은 문자로 돈을 달라고 하지 않아요. 이상한 문자가 오면 링크를 누르지 말고, 어른에게 보여 드린 뒤 경찰(112)이나 금융감독원(1332)에 물어봐요."
+          ],
+          box: {
+            title: "🛡️ 내 휴대폰을 지키는 약속",
+            items: [
+              "모르는 사람이 보낸 링크는 누르지 않아요.",
+              "카드 번호와 비밀번호는 절대 적지 않아요.",
+              "이상하면 바로 어른에게 보여 드려요."
+            ]
+          },
+          printText: "12월 13일 금융감독원이 택배비와 교통범칙금을 핑계로 돈을 빼앗는 가짜 문자를 조심하라고 했어요. 링크를 누르면 진짜처럼 생긴 결제 화면이 나와 카드 번호를 적게 만들어요. 택배비 4,000원을 내려다 270만 원을 잃은 사람도 있어요. 모르는 링크는 누르지 말고 어른에게 보여 드려요."
+        }
+      ],
+      wisdom: {
+        hanja: "七顚八起",
+        reading: "칠전팔기",
+        hunum: "일곱 칠 · 넘어질 전 · 여덟 팔 · 일어날 기",
+        mean: "일곱 번 넘어져도 여덟 번 다시 일어나요. 몇 번을 실패해도 포기하지 않는다는 뜻이에요.",
+        use: "이상호 선수는 올림픽에서 진 뒤에도 칠전팔기로 다시 우승했어요!"
+      },
+      saying: {
+        word: "고생 끝에 낙이 온다",
+        mean: "힘들고 괴로운 일이 지나가면 즐겁고 좋은 일이 찾아와요.",
+        use: "9개월 동안 힘들게 연습한 끝에 우승했으니, 딱 이 말이에요."
+      },
+      english: {
+        line: "Never give up!",
+        say: "네버 기브 업!",
+        mean: "절대 포기하지 마!",
+        tips: [
+          "Never — ‘네버’. 끝의 r은 살짝 굴려요.",
+          "give — ‘기브’. g는 ‘그’ 소리로 시작해요.",
+          "up — ‘업’. p는 아주 작게, 숨만 내쉬어요."
+        ],
+        mission: "거울을 보고 ‘네버 기브 업!’을 세 번 말해 봐요."
+      },
+      missionTitle: "🌞 오늘의 응원과 작은 미션",
+      mission: "효신아, 월요일 아침에 스스로 신문을 펼친 네가 정말 대단해! 엄마에게 ‘칠전팔기’ 뜻을 들려주고, 비가 오면 우산 챙기는 일을 도와줘. 다 했으면 🔥 배지를 눌러 오늘 도장을 찍자!",
+      strip: [
+        {big: "40cm", small: "강원 산지에 쌓이는 눈"},
+        {big: "156,960원", small: "금 1g 값"},
+        {big: "1.07초", small: "우승을 가른 차이"}
+      ],
+      sources: "기사 출처 · 기상청·연합뉴스(12/14 날씨), 한국거래소 KRX 금시장·연합뉴스(12/11~13), 서울관광재단·서울시(12/11 개막), 연합뉴스·FIS(12/13 이상호), 서울시·연합뉴스(12/13 자율주행택시), 금융감독원(12/13 스미싱 경보). 사진 · 대한민국 문화체육관광부·Korea.net(CC BY-SA 2.0), Ethan Doyle White(CC BY-SA 4.0), Naturpuur(CC BY-SA 4.0) / 위키미디어 공용. 날씨 · Apple Weather, AirKorea.",
+      words: [
+        {w:"폭설", h:"暴雪", p:"명사", m:"눈이 아주 많이 와서 하얗게 쌓이는 거예요.", e:"강원 산지에 폭설이 내려 길이 막혔어요."},
+        {w:"대설경보", h:"大雪警報", p:"명사", m:"눈이 아주 많이 올 것 같다고 미리 알려 주는 큰 경고예요.", e:"대설경보가 내리면 밖에 나가지 않는 게 좋아요."},
+        {w:"산지", h:"山地", p:"명사", m:"높은 산이 있는 곳이에요.", e:"강원도 산지에는 눈이 자주 와요."},
+        {w:"비닐하우스", h:"-", p:"명사", m:"비닐을 씌워 채소를 키우는 집이에요.", e:"눈이 무거우면 비닐하우스가 찌그러질 수 있어요."},
+        {w:"금값", h:"金-값", p:"명사", m:"금을 사고팔 때의 값이에요.", e:"올해 금값이 많이 내렸어요."},
+        {w:"금시장", h:"金市場", p:"명사", m:"금을 사고파는 곳이에요.", e:"KRX 금시장에서 금 1g을 사고팔아요."},
+        {w:"온스", h:"ounce", p:"의존명사", m:"금처럼 무거운 것을 재는 단위예요. 1온스는 약 31g이에요.", e:"세계 금값은 1온스에 3,743달러예요."},
+        {w:"등불", h:"燈-", p:"명사", m:"불을 켜서 밤길을 밝히는 등이에요.", e:"청계천에 등불이 둥둥 떠 있어요."},
+        {w:"한지", h:"韓紙", p:"명사", m:"한국에서 예전부터 만들어 온 질긴 종이예요.", e:"한지로 만든 등불은 빛이 부드러워요."},
+        {w:"터널", h:"tunnel", p:"명사", m:"긴 굴처럼 뚫린 길이에요.", e:"100m 빛 터널을 걸어 보세요."},
+        {w:"스노보드", h:"snowboard", p:"명사", m:"눈 위에서 타고 내려오는 널판이에요.", e:"스노보드는 두 발을 한 판에 묶고 타요."},
+        {w:"평행대회전", h:"平行大回轉", p:"명사", m:"두 사람이 나란히 내려가며 빠르기를 겨루는 경기예요.", e:"이상호 선수가 평행대회전에서 우승했어요."},
+        {w:"자율주행", h:"自律走行", p:"명사", m:"사람이 운전하지 않아도 차가 스스로 달리는 거예요.", e:"자율주행 택시는 운전석이 비어 있어요."},
+        {w:"무인", h:"無人", p:"명사", m:"사람이 없이 움직이는 거예요.", e:"무인 택시는 조수석에만 사람이 타요."},
+        {w:"호출", h:"呼出", p:"명사", m:"불러서 오게 하는 거예요.", e:"앱으로 택시를 호출해요."},
+        {w:"스미싱", h:"smishing", p:"명사", m:"가짜 문자로 돈이나 정보를 빼앗는 사기예요.", e:"택배 스미싱 문자를 조심해요."},
+        {w:"링크", h:"link", p:"명사", m:"누르면 다른 화면으로 넘어가는 글자예요.", e:"모르는 링크는 누르지 않아요."}
+      ]
+    },
+
     "2026-12-13": {
       no: 1,
       dateLabel: "2026년 12월 13일 일요일",
@@ -734,7 +960,8 @@
               ["휘발유 1리터", "1,852.2원", "1,853.4원", "1.2원 ↓"],
               ["경유 1리터", "1,840.1원", "1,840.7원", "0.6원 ↓"]
             ],
-            note: "100리터를 넣으면 <b>18만 5,220원</b>이에요!"
+            note: "100리터를 넣으면 <b>18만 5,220원</b>이에요!",
+            printNote: "100리터를 넣으면 18만 5,220원이에요!"
           },
           printText: "기름값이 30주 내내 내려갔어요. 이번 주 휘발유는 1리터에 1,852.2원, 경유는 1,840.1원이에요. 기름값이 내려가면 물건을 나르는 값도 가벼워져서 물건 값이 조금 내릴 수 있어요."
         },
@@ -866,7 +1093,7 @@
     }
   };
 
-  var TODAY = "2026-12-13";
+  var TODAY = "2026-12-14";
   var READ_PREFIX = "hnp_read_";
   var current = TODAY;
 
@@ -879,6 +1106,9 @@
   }
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function numFmt(v){
+    return (typeof v === "number") ? v.toLocaleString("ko-KR") : String(v);
   }
   function wordOf(ed, w){
     for(var i=0;i<ed.words.length;i++){ if(ed.words[i].w === w) return ed.words[i]; }
@@ -993,15 +1223,16 @@
       }
 
       if(a.chart){
+        var chUnit = a.chart.unit || "개";
         var ch = el("div","chart","<div class=\"ctitle\">" + esc(a.chart.title) + "</div><div class=\"csub\">" + esc(a.chart.sub) + "</div>");
         a.chart.bars.forEach(function(b){
           var w = Math.round(b.v / a.chart.max * 1000) / 10;
           ch.appendChild(el("div","bar",
             '<span class="lab">' + esc(b.lab) + '</span>' +
             '<div class="track"><div class="fill" style="--w:' + w + '%"></div></div>' +
-            '<span class="val">' + b.v + '개</span>'));
+            '<span class="val">' + numFmt(b.v) + chUnit + '</span>'));
         });
-        ch.appendChild(el("div","axis","<span>0</span><span>" + (a.chart.max/2) + "개</span><span>" + a.chart.max + "개</span>"));
+        ch.appendChild(el("div","axis","<span>0</span><span>" + numFmt(Math.round(a.chart.max/2)) + chUnit + "</span><span>" + numFmt(a.chart.max) + chUnit + "</span>"));
         if(a.chart.src) ch.appendChild(el("p","csrc", esc(a.chart.src)));
         art.appendChild(ch);
       }
@@ -1117,7 +1348,7 @@
          '<div class="meta"><b>' + esc(ed.dateLabel) + '</b> · 제' + ed.no + '호<br>' + esc(ed.shicho) + ' · ' + esc(ed.minutes) + '</div>' +
          '</div><div class="sub">' + ed.tagline.replace(/<[^>]+>/g,"") + '</div></div>';
 
-    var cols = [[0,1,2,4],[5,3]];
+    var cols = ed.printCols || [[0,1,2,4],[5,3]];
     h += '<div class="cols">';
     cols.forEach(function(idx, ci){
       h += '<div class="col">';
@@ -1126,7 +1357,8 @@
         if(!a) return;
         h += '<article><div class="k">' + esc(a.sect) + '</div>' +
              '<h2>' + esc(a.title) + '</h2>';
-        if(a.img && i !== 3 && i !== 1){
+        var showImg = a.img && a.img.print !== false && (a.img.print === true || (i !== 3 && i !== 1));
+        if(showImg){
           /* 사진이 있는 기사만 지면에 넣어요 */
           h += '<div class="fig"><img src="' + a.img.src + '" alt="' + esc(a.img.alt) + '">' +
                '<div class="cap">' + esc(a.img.cap) + '</div></div>';
@@ -1136,30 +1368,36 @@
           h += '<table><thead><tr>' + a.table.head.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead><tbody>' +
                a.table.rows.map(function(r){ return '<tr>' + r.map(function(c,ix){ return '<td class="' + (ix===1?'big':'') + '">' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") +
                '</tbody></table>' +
-               '<p style="font-size:6.2pt;color:#6B563E">100리터를 넣으면 18만 5,220원이에요.</p>';
+               (a.table.printNote ? '<p style="font-size:6.2pt;color:#6B563E">' + esc(a.table.printNote) + '</p>' : '');
         }
         if(a.chart){
+          var pUnit = a.chart.unit || "개";
           h += '<div class="chart-inset"><div class="ct">' + esc(a.chart.title) + '</div><div class="cs">' + esc(a.chart.sub) + '</div>';
           a.chart.bars.forEach(function(b){
             h += '<div class="bar"><span class="lab">' + esc(b.lab) + '</span>' +
                  '<div class="track"><div class="fill" style="--w:' + Math.round(b.v/a.chart.max*1000)/10 + '%"></div></div>' +
-                 '<span class="val">' + b.v + '</span></div>';
+                 '<span class="val">' + numFmt(b.v) + pUnit + '</span></div>';
           });
           h += '<div style="font-size:5.2pt;color:#7A6550">' + esc(a.chart.src) + '</div></div>';
         }
         h += '</article>';
       });
       if(ci === 0){
-        h += '<div class="box green"><div class="t">🌞 오늘의 응원과 작은 미션</div>' +
-             '<p>효신아, 오늘도 스스로 신문을 펼친 네가 정말 대단해! 엄마와 언니에게 ‘일석이조’가 무슨 뜻인지 들려주고, 밤에는 담요를 두르고 별을 세어 봐. 다 했으면 🔥 배지를 눌러 오늘 도장을 찍자!</p>' +
-             '<p>날씨 · ' + esc(ed.place) + ' 구름 많고 이슬비, 낮 10도·밤 5도, 비 올 확률 92%.</p></div>';
+        h += '<div class="box green"><div class="t">' + esc(ed.missionTitle) + '</div>' +
+             '<p>' + esc(ed.mission) + '</p>' +
+             '<p>날씨 · ' + esc(ed.place) + ' ' + esc(ed.weather.print || ed.weather.cond) + '.</p></div>';
       }else{
         h += '<div class="box"><div class="t">오늘의 사자성어 · 속담</div>' +
-             '<p><b>一石二鳥 (일석이조)</b> — 한 일·돌 석·두 이·새 조. 돌 하나로 새 두 마리를 잡아요. 한 번에 두 가지 좋은 일이 생겨요.</p>' +
-             '<p><b>티끌 모아 태산</b> — 작은 먼지도 모으면 큰 산이 돼요. 작은 일도 꾸준히 하면 큰일을 이뤄요.</p></div>' +
+             '<p><b>' + esc(ed.wisdom.hanja) + ' (' + esc(ed.wisdom.reading) + ')</b> — ' + esc(ed.wisdom.hunum) + '. ' + esc(ed.wisdom.mean) + '</p>' +
+             '<p><b>' + esc(ed.saying.word) + '</b> — ' + esc(ed.saying.mean) + '</p></div>' +
              '<div class="box blue"><div class="t">🇺🇸 오늘의 영어 한 줄</div>' +
-             '<p><b>Twinkle, twinkle, little star!</b> — 반짝반짝 작은 별!</p>' +
-             '<p>읽기: 트윈클, 트윈클, 리틀 스타! · 밤에 창밖을 보며 세 번 따라 말해요.</p></div>';
+             '<p><b>' + esc(ed.english.line) + '</b> — ' + esc(ed.english.mean) + '</p>' +
+             '<p>읽기: ' + esc(ed.english.say) + ' · ' + esc(ed.english.mission) + '</p></div>';
+        if(ed.printWords){
+          h += '<div class="box"><div class="t">📖 오늘의 낱말 ' + ed.words.length + '개</div><div class="wlist">' +
+               ed.words.map(function(w){ return '<div><b>' + esc(w.w) + '</b> — ' + esc(w.m) + '</div>'; }).join("") +
+               '</div></div>';
+        }
       }
       h += '</div>';
     });
