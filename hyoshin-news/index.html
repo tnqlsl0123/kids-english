@@ -323,6 +323,51 @@
   .wcard.zh .zh-mean{font-size:17px;color:var(--ink);font-weight:700;margin:0 0 7px}
   .wcard.zh .en-tips li{font-size:16.5px}
 
+  /* ── 🔊 발음 듣기 버튼 ───────────────── */
+  .sayrow{margin:2px 0 9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .say-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:Jua,sans-serif;font-size:15px;line-height:1.1;
+    color:#2C6FA3;background:rgba(121,182,232,.22);
+    border:2px solid rgba(121,182,232,.65);
+    border-radius:999px;padding:6px 14px 6px 11px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .say-btn .spk{font-size:16px;line-height:1;display:inline-block;font-style:normal}
+  .say-btn:active{transform:translateY(1px)}
+  .say-btn.on{color:#fff;background:#4E9AD8;border-color:#4E9AD8}
+  .say-btn[data-lang="zh-CN"]{
+    color:#C2532F;background:rgba(255,142,119,.24);border-color:rgba(255,142,119,.72);
+  }
+  .say-btn[data-lang="zh-CN"].on{color:#fff;background:var(--coral);border-color:var(--coral)}
+  .say-btn.ink{
+    color:var(--ink-soft);background:rgba(123,102,78,.12);border-color:var(--rule);
+  }
+  .say-btn.ink.on{color:var(--card);background:var(--ink-soft);border-color:var(--ink-soft)}
+  .say-btn.on .spk{animation:sayPulse .85s ease-in-out infinite}
+  @keyframes sayPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.62}}
+  .say-btn.mini{padding:3px 9px;font-size:14px;gap:3px}
+  .say-btn.mini .spk{font-size:15px}
+  .say-btn.mini .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .say-btn.mini.on .txt{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .say-hint{font-size:14px;color:var(--ink-faint)}
+  .word-card .top .say-btn{margin-left:auto}
+  .sheetpop .w .say-btn{margin-left:auto;align-self:center}
+
+  /* ── 🔊 안내 토스트 ──────────────── */
+  #sayToast{
+    position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));
+    transform:translate(-50%,12px);z-index:60;
+    max-width:min(330px,84vw);text-align:center;
+    font-family:Jua,sans-serif;font-size:15px;line-height:1.55;
+    color:#fff;background:rgba(74,58,39,.95);
+    border-radius:14px;padding:10px 15px;
+    box-shadow:0 6px 22px -10px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+  }
+  @media (prefers-color-scheme: dark){ #sayToast{background:rgba(251,239,216,.96);color:#1B1610} }
+  #sayToast.on{opacity:1;transform:translate(-50%,0)}
+
   .mission{
     border:2px solid var(--sun);background:linear-gradient(180deg,var(--sun-soft),rgba(255,255,255,0));
     border-radius:20px;padding:14px 16px;
@@ -482,6 +527,7 @@
     html,body{background:#fff;color:#000}
     body{padding-bottom:0;background-image:none}
     .topbar,.printbar,.printhint,#view-paper,#view-dict,#view-board,.sheetpop{display:none !important}
+    .say-btn,.sayrow,#sayToast{display:none !important}
     main{padding:0;max-width:none}
     #view-print{display:block !important}
     .a4-wrap{overflow:visible;border:none;border-radius:0;height:auto !important;background:none}
@@ -664,12 +710,15 @@
   <div class="backdrop" id="popBack"></div>
   <div class="panel">
     <div class="grab"></div>
-    <div class="w"><span id="popWord">낱말</span><span class="h" id="popHanja"></span><span class="p" id="popPos"></span></div>
+    <div class="w"><span id="popWord">낱말</span><span class="h" id="popHanja"></span><span class="p" id="popPos"></span><button class="say-btn mini ink" id="popSay" type="button" aria-label="낱말 발음 듣기"><span class="spk" aria-hidden="true">🔊</span><span class="txt">듣기</span></button></div>
     <p class="m" id="popMean"></p>
     <p class="e" id="popEx"></p>
     <button class="close" id="popClose" type="button">닫기</button>
   </div>
 </div>
+
+<!-- 🔊 발음 듣기 안내 -->
+<div id="sayToast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -1319,6 +1368,8 @@
     var c3 = el("div","wcard eng",
       '<div class="lab">🇺🇸 오늘의 영어 한 줄</div>' +
       '<p class="en-line">' + esc(en.line) + '</p>' +
+      '<div class="sayrow">' + sayHTML(en.line, "en-US", 0.85, "듣기") +
+        '<span class="say-hint">단어 하나씩 천천히 들어 봐요</span></div>' +
       '<p class="en-say">' + esc(en.say) + '</p>' +
       '<p class="en-mean">' + esc(en.mean) + '</p>' +
       '<ul class="en-tips">' + en.tips.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
@@ -1329,6 +1380,8 @@
       var c4 = el("div","wcard zh",
         '<div class="lab">🇨🇳 오늘의 중국어 한 줄</div>' +
         '<p class="zh-line">' + esc(en.zh.hanzi) + '</p>' +
+        '<div class="sayrow">' + sayHTML(en.zh.hanzi, "zh-CN", 0.82, "듣기") +
+          '<span class="say-hint">한자 소리를 한 번 들어 봐요</span></div>' +
         '<p class="zh-py">' + esc(en.zh.pinyin) + '</p>' +
         '<p class="zh-say">' + esc(en.zh.say) + '</p>' +
         '<p class="zh-mean">' + esc(en.zh.mean) + '</p>' +
@@ -1367,7 +1420,7 @@
       b.type = "button";
       b.setAttribute("aria-current", k === current ? "true" : "false");
       b.innerHTML = "제" + ed.no + "호 · " + esc(ed.dateShort) + (k === TODAY ? ' <span class="dot">오늘</span>' : "");
-      b.addEventListener("click", function(){ current = k; buildPaper(EDITIONS[k]); renderEditions(); buildPrint(EDITIONS[k]); renderDict(""); window.scrollTo({top:0,behavior:"smooth"}); });
+      b.addEventListener("click", function(){ sayStop(); current = k; buildPaper(EDITIONS[k]); renderEditions(); buildPrint(EDITIONS[k]); renderDict(""); window.scrollTo({top:0,behavior:"smooth"}); });
       wrap.appendChild(b);
     });
     var note = document.getElementById("editionsNote");
@@ -1462,7 +1515,8 @@
       var card = el("div","word-card",
         '<div class="top"><span class="w">' + esc(d.w) + '</span>' +
         (d.h && d.h !== "-" ? '<span class="h">' + esc(d.h) + '</span>' : '') +
-        '<span class="p">' + esc(d.p) + '</span></div>' +
+        '<span class="p">' + esc(d.p) + '</span>' + sayHTML(d.w, "ko-KR", 0.9, "듣기", "mini ink") +
+        '</div>' +
         '<p class="m">' + esc(d.m) + '</p>' +
         '<p class="e">“' + esc(d.e) + '”</p>');
       list.appendChild(card);
@@ -1652,10 +1706,20 @@
     document.getElementById("popPos").textContent = d.p;
     document.getElementById("popMean").textContent = d.m;
     document.getElementById("popEx").textContent = "“" + d.e + "”";
+    var ps = document.getElementById("popSay");
+    if(ps){
+      ps.dataset.say = encodeURIComponent(d.w);
+      ps.dataset.lang = "ko-KR";
+      ps.dataset.rate = "0.9";
+      ps.dataset.label = "듣기";
+      ps.setAttribute("aria-label", d.w + " 발음 듣기");
+      sayPaint(ps, false);
+    }
     pop.classList.add("on");
     document.body.style.overflow = "hidden";
   }
   function closePop(){
+    if(sayBtnNow){ sayStop(); }
     pop.classList.remove("on");
     document.body.style.overflow = "";
   }
@@ -1706,6 +1770,124 @@
     document.getElementById("a4").style.transform = "none";
   });
   window.addEventListener("afterprint", function(){ fitA4(); });
+
+  /* ════════════════════════════════════════
+     🔊 발음 듣기 — 기기 안의 음성 합성만 씁니다.
+     · 모든 호의 영어·중국어 카드나 낱말 팝업·국어사전에 함께 적용돼요.
+     · 버튼을 누른 그 순간(사용자 탭) 안에서 바로 speak()를 부릅니다.
+     ════════════════════════════════════════ */
+  var synth = (typeof window !== "undefined" && window.speechSynthesis) ? window.speechSynthesis : null;
+  var canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === "function";
+  var LANG_NAMES = { en:"영어", zh:"중국어", ko:"우리말" };
+  var sayBtnNow = null, sayToastTimer = 0;
+
+  function plainText(s){
+    return String(s == null ? "" : s)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&rsquo;|&lsquo;/g, "'")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function sayToast(msg){
+    var el = document.getElementById("sayToast");
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(sayToastTimer);
+    sayToastTimer = setTimeout(function(){ el.classList.remove("on"); }, 3200);
+  }
+  function sayPaint(btn, on){
+    if(!btn) return;
+    btn.classList.toggle("on", !!on);
+    var t = btn.querySelector(".txt");
+    if(t) t.textContent = on ? "듣는 중…" : (btn.dataset.label || "듣기");
+  }
+  function sayStop(){
+    if(sayBtnNow){ sayPaint(sayBtnNow, false); sayBtnNow = null; }
+    if(canSpeak){ try{ synth.cancel(); }catch(e){} }
+  }
+  function voicesFor(lang){
+    var out = [];
+    try{
+      var list = synth.getVoices() || [];
+      var pre = String(lang).toLowerCase().split("-")[0];
+      for(var i = 0; i < list.length; i++){
+        if(String(list[i].lang || "").toLowerCase().indexOf(pre) === 0) out.push(list[i]);
+      }
+    }catch(e){}
+    return out;
+  }
+  function say(text, lang, rate, btn){
+    var word = plainText(text);
+    if(!word) return;
+    if(!canSpeak){
+      sayToast("이 기기에서는 소리를 들려줄 수 없어요. 소리 내어 읽어 봐요!");
+      return;
+    }
+    if(btn && sayBtnNow === btn){ sayStop(); return; }   /* 같은 버튼을 다시 누르면 멈춤 */
+    sayStop();
+    var pool = voicesFor(lang), exact = null, all = [];
+    try{ all = synth.getVoices() || []; }catch(e){}
+    for(var i = 0; i < pool.length; i++){
+      if(String(pool[i].lang || "").toLowerCase() === String(lang).toLowerCase()){ exact = pool[i]; break; }
+    }
+    if(all.length && !pool.length){
+      sayToast((LANG_NAMES[String(lang).split("-")[0]] || "이 말") + " 목소리가 이 기기에 없어서 소리가 안 날 수 있어요.");
+    }
+    var u = new SpeechSynthesisUtterance(word);
+    u.lang = lang;
+    u.rate = rate || 0.9;
+    u.pitch = 1;
+    u.volume = 1;
+    if(exact || pool[0]){ u.voice = exact || pool[0]; }
+    u.onstart = function(){ sayBtnNow = btn; sayPaint(btn, true); };
+    u.onend = function(){ if(sayBtnNow === btn){ sayPaint(btn, false); sayBtnNow = null; } };
+    u.onerror = function(ev){
+      if(sayBtnNow === btn){ sayPaint(btn, false); sayBtnNow = null; }
+      var err = (ev && ev.error) ? String(ev.error) : "";
+      if(err && err !== "canceled" && err !== "interrupted"){
+        sayToast("소리를 들려주지 못했어요. 잠시 뒤 다시 눌러 봐요.");
+      }
+    };
+    /* iOS는 onstart가 늦게 와서, 누르자마자 '듣는 중'으로 보여 줘요. */
+    sayBtnNow = btn; sayPaint(btn, true);
+    try{ if(synth.paused){ synth.resume(); } synth.speak(u); }
+    catch(e){
+      sayBtnNow = null; sayPaint(btn, false);
+      sayToast("소리를 들려주지 못했어요. 잠시 뒤 다시 눌러 봐요.");
+    }
+    setTimeout(function(){
+      if(sayBtnNow === btn && !synth.speaking && !synth.pending){ sayPaint(btn, false); sayBtnNow = null; }
+    }, 3000);
+  }
+  /* 버튼 만들기 — 말할 문장은 인코딩해서 속성에 넣어요. */
+  function sayHTML(text, lang, rate, label, cls){
+    var t = plainText(text);
+    if(!t) return "";
+    var lab = label || "듣기";
+    var ar = t.replace(/["<>]/g, " ");
+    return '<button class="say-btn' + (cls ? " " + cls : "") + '" type="button" data-say="' +
+      encodeURIComponent(t) + '" data-lang="' + lang + '" data-rate="' + (rate || 0.9) +
+      '" data-label="' + lab + '" aria-label="' + ar + ' 발음 듣기">' +
+      '<span class="spk" aria-hidden="true">🔊</span><span class="txt">' + lab + '</span></button>';
+  }
+  /* 한 곳에서 받아 모든 호·모든 카드·사전에 함께 적용돼요. */
+  document.addEventListener("click", function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest(".say-btn") : null;
+    if(!b || !b.dataset.say) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var txt = "";
+    try{ txt = decodeURIComponent(b.dataset.say); }catch(err){ txt = b.dataset.say; }
+    say(txt, b.dataset.lang || "ko-KR", parseFloat(b.dataset.rate) || 0.9, b);
+  });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden){ sayStop(); } });
+  if(canSpeak && synth.getVoices && !synth.getVoices().length && synth.addEventListener){
+    synth.addEventListener("voiceschanged", function(){ try{ synth.getVoices(); }catch(e){} });
+  }
 
   /* ── 시작 ────────────────────────────── */
   if(!EDITIONS[TODAY]){ TODAY = Object.keys(EDITIONS).sort().pop(); current = TODAY; }
