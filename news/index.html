@@ -268,7 +268,7 @@
   .chart{margin:14px 0 4px}
   .chart .ctitle{font-size:12.5px;font-weight:800;margin-bottom:2px}
   .chart .csub{font-size:11.5px;color:var(--ink-faint);margin-bottom:10px}
-  .bar{display:grid;grid-template-columns:44px 1fr 66px;gap:8px;align-items:center;margin:7px 0}
+  .bar{display:grid;grid-template-columns:78px 1fr 70px;gap:8px;align-items:center;margin:7px 0}
   .bar .lab{font-size:12px;color:var(--ink-soft);text-align:right}
   .track{position:relative;height:20px;background:color-mix(in srgb, var(--ink) 6%, transparent);border-radius:4px;min-width:0}
   .fill{
@@ -278,7 +278,7 @@
   }
   @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .val{font-size:11.5px;font-weight:800;color:var(--blue);white-space:nowrap;text-align:right}
-  .axis{display:flex;justify-content:space-between;margin:0 74px 0 52px;border-top:1px solid var(--rule);padding-top:3px;font-size:10px;color:var(--ink-faint)}
+  .axis{display:flex;justify-content:space-between;margin:0 78px 0 86px;border-top:1px solid var(--rule);padding-top:3px;font-size:10px;color:var(--ink-faint)}
 
   /* ── 사자성어 · 속담 ─────────────────── */
   .wisdom{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
@@ -963,14 +963,14 @@ var EDITIONS = {
         ]
       },
       chart: {
-        title: "캐릭터 상품, 누가 얼마나 살까?",
-        sub: "막대가 길수록 비율이 높아요. 한국콘텐츠진흥원 '2026 캐릭터산업백서', 만 10~69세 3,000명 조사.",
+        title: "피규어 하나에 얼마? — 세트 값과 중고 값",
+        sub: "해피밀 세트 1개는 4,800원인데, 그 안에 든 피규어가 중고로 9,000원에서 1만 5,000원까지 팔렸어요.",
         bars: [
-          { lab: "20대가 '나를 위해' 산 비율", w: "94%", val: "93.8%" },
-          { lab: "'나를 위해' 산 사람 전체", w: "79%", val: "78.6%" },
-          { lab: "일주일에 한 번 이상 쓰는 사람", w: "40%", val: "40.2%" }
+          { lab: "세트 값", w: "32%", val: "4,800원" },
+          { lab: "중고 값", w: "60%", val: "9,000원" },
+          { lab: "중고 최고 값", w: "100%", val: "1만 5,000원" }
         ],
-        axis: ["0", "50%", "100%"]
+        axis: ["0", "5,000원", "1만 원", "1만 5,000원"]
       },
       box: {
         h: "🧠 함께 생각해 봐요",
@@ -1154,8 +1154,8 @@ var EDITIONS = {
     { type: "art", k: "🤖 과학·기술", h: "춤추고 그림 그리는 '피지컬 AI' 로봇",
       html: "<p>카메라와 센서로 보고 스스로 판단해 모터로 몸을 움직이는 AI를 피지컬 AI라고 해요. 14일 도쿄 공연에서는 휴머노이드 로봇들이 사람 댄서와 함께 K팝에 맞춰 춤을 췄고 200석이 모두 팔렸어요.</p>" +
             "<p>로봇은 사람의 춤 영상을 3D로 바꾸고, 가상 공간에서 강화학습으로 수천 번 연습한 뒤 자기 몸에 맞게 고쳐요. 18~19일 부산 벡스코 '부산교육한마당'에서 휴머노이드 로봇 코딩을 현장에서 체험할 수 있어요.</p>" },
-    { type: "box", t: "📌 한 줄 소식",
-      html: "<p>서울식물원이 '2026 한국관광의 별' 무장애 관광지로 뽑혔어요. 턱 없는 동선과 휠체어·유모차 대여가 좋은 점으로 꼽혔어요.</p><p style='margin-bottom:0'>진주 실크등 1,200여 점이 이탈리아 로마에서 '빛의 터널'을 만들었어요. 내년 2월 19일까지 전시해요.</p>" }
+    { type: "box", t: "🧣 오늘 준비물",
+      html: "<p>따뜻한 외투, 목도리, 장갑, 두꺼운 양말을 챙겨요. 밤에 눈·비가 온 길은 얼어 미끄러울 수 있어요.</p><p style='margin-bottom:0'>따뜻한 물을 조금씩 자주 마시고, 핫팩은 옷 위에 붙여요.</p>" }
   ],
   printRight: [
     { type: "art", k: "🌿 문화·관광", h: "휠체어로도 온실까지, 서울식물원",
