@@ -3,7 +3,7 @@
    - 사진·아이콘·매니페스트: 저장된 것 먼저 주고, 뒤에서 조용히 새 사본으로 갱신
    - 새 호에 새 사진이 늘어도 처음 불러올 때 자동으로 저장됩니다.
 */
-var CACHE_VERSION = 10;
+var CACHE_VERSION = 11;
 var CACHE_NAME = "yoonseo-news-cache-v" + CACHE_VERSION;
 var CACHE_PREFIX = "yoonseo-news-cache-";
 var SCOPE = self.registration.scope;
@@ -37,7 +37,14 @@ var PRECACHE_URLS = [
   "./img/2026-12-18-optimus.jpg",
   "./img/2026-12-18-wafer.jpg",
   "./img/2026-12-18-botanic.jpg",
-  "./img/2026-12-18-robotaxi.jpg"
+  "./img/2026-12-18-robotaxi.jpg",
+  "./img/2026-12-19-classroom.jpg",
+  "./img/2026-12-19-acc.jpg",
+  "./img/2026-12-19-gingerbread.jpg",
+  "./img/2026-12-19-ballpark.jpg",
+  "./img/2026-12-19-snow.jpg",
+  "./img/2026-12-19-apollo17.jpg",
+  "./img/2026-12-19-dickens.jpg"
 ];
 
 var OFFLINE_FALLBACK_HTML = [
