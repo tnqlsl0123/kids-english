@@ -3,7 +3,7 @@
    - 사진·아이콘·매니페스트: 저장된 것 먼저 주고, 뒤에서 조용히 새 사본으로 갱신
    - 새 호에 새 사진이 늘어도 처음 불러올 때 자동으로 저장됩니다.
 */
-var CACHE_VERSION = 15;
+var CACHE_VERSION = 16;
 var CACHE_NAME = "hyoshin-news-cache-v" + CACHE_VERSION;
 var CACHE_PREFIX = "hyoshin-news-cache-";
 var SCOPE = self.registration.scope;
@@ -52,7 +52,12 @@ var PRECACHE_URLS = [
   "./img/2026-12-21-plane.jpg",
   "./img/2026-12-21-aicar.jpg",
   "./img/2026-12-21-laptop.jpg",
-  "./img/2026-12-21-apollo.jpg"
+  "./img/2026-12-21-apollo.jpg",
+  "./img/2026-12-22-patjuk.jpg",
+  "./img/2026-12-22-car.jpg",
+  "./img/2026-12-22-gwanghwamun.jpg",
+  "./img/2026-12-22-boat.jpg",
+  "./img/2026-12-22-beethoven.jpg"
 ];
 
 var OFFLINE_FALLBACK_HTML = [
