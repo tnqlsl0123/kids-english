@@ -3,7 +3,7 @@
    - 사진·아이콘·매니페스트: 저장된 것 먼저 주고, 뒤에서 조용히 새 사본으로 갱신
    - 새 호에 새 사진이 늘어도 처음 불러올 때 자동으로 저장됩니다.
 */
-var CACHE_VERSION = 19;
+var CACHE_VERSION = 20;
 var CACHE_NAME = "yoonseo-news-cache-v" + CACHE_VERSION;
 var CACHE_PREFIX = "yoonseo-news-cache-";
 var SCOPE = self.registration.scope;
@@ -17,14 +17,6 @@ var PRECACHE_URLS = [
   "./icon-192.png",
   "./icon-512.png",
   "./icon.svg",
-  "./img/ddp.jpg",
-  "./img/badminton.jpg",
-  "./img/galaxy.jpg",
-  "./img/bennu.jpg",
-  "./img/amundsen.jpg",
-  "./img/asiana.jpg",
-  "./img/gemini.jpg",
-  "./img/hungnam.jpg",
   "./img/hubble-freggs.jpg",
   "./img/2026-12-17-wright.jpg",
   "./img/2026-12-17-koreanair.jpg",
@@ -92,7 +84,15 @@ var PRECACHE_URLS = [
   "./img/2026-12-27-shin.jpg",
   "./img/2026-12-27-kbs.jpg",
   "./img/2026-12-27-beagle.jpg",
-  "./img/2026-12-27-peterpan.jpg"
+  "./img/2026-12-27-peterpan.jpg",
+  "./img/2026-12-28-snow.jpg",
+  "./img/2026-12-28-carton.jpg",
+  "./img/2026-12-28-hynix.jpg",
+  "./img/2026-12-28-heatpump.jpg",
+  "./img/2026-12-28-geunjeong.jpg",
+  "./img/2026-12-28-andreeva.jpg",
+  "./img/2026-12-28-lumiere.jpg",
+  "./img/2026-12-28-jeonbongjun.jpg"
 ];
 
 var OFFLINE_FALLBACK_HTML = [
