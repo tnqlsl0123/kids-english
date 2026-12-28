@@ -3,7 +3,7 @@
    - 사진·아이콘·매니페스트: 저장된 것 먼저 주고, 뒤에서 조용히 새 사본으로 갱신
    - 새 호에 새 사진이 늘어도 처음 불러올 때 자동으로 저장됩니다.
 */
-var CACHE_VERSION = 20;
+var CACHE_VERSION = 21;
 var CACHE_NAME = "yoonseo-news-cache-v" + CACHE_VERSION;
 var CACHE_PREFIX = "yoonseo-news-cache-";
 var SCOPE = self.registration.scope;
@@ -43,7 +43,6 @@ var PRECACHE_URLS = [
   "./img/2026-12-21-ces.jpg",
   "./img/2026-12-21-lggram.jpg",
   "./img/2026-12-21-sundial.jpg",
-  "./img/2026-12-21-earthrise.jpg",
   "./img/2026-12-22-patjuk.jpg",
   "./img/2026-12-22-kia.jpg",
   "./img/2026-12-22-gwanghwamun.jpg",
@@ -61,9 +60,7 @@ var PRECACHE_URLS = [
   "./img/2026-12-23-economy.jpg",
   "./img/2026-12-24-santa.jpg",
   "./img/2026-12-24-starship.jpg",
-  "./img/2026-12-24-karm.jpg",
   "./img/2026-12-24-moon.jpg",
-  "./img/2026-12-24-earthrise.jpg",
   "./img/2026-12-25-winter.jpg",
   "./img/2026-12-25-sledding.jpg",
   "./img/2026-12-25-slim.jpg",
@@ -80,19 +77,18 @@ var PRECACHE_URLS = [
   "./img/2026-12-27-tiangong.jpg",
   "./img/2026-12-27-sk-hynix.jpg",
   "./img/2026-12-27-snake.jpg",
-  "./img/2026-12-27-dog.jpg",
-  "./img/2026-12-27-shin.jpg",
   "./img/2026-12-27-kbs.jpg",
   "./img/2026-12-27-beagle.jpg",
   "./img/2026-12-27-peterpan.jpg",
   "./img/2026-12-28-snow.jpg",
-  "./img/2026-12-28-carton.jpg",
   "./img/2026-12-28-hynix.jpg",
   "./img/2026-12-28-heatpump.jpg",
   "./img/2026-12-28-geunjeong.jpg",
-  "./img/2026-12-28-andreeva.jpg",
-  "./img/2026-12-28-lumiere.jpg",
-  "./img/2026-12-28-jeonbongjun.jpg"
+  "./img/2026-12-28-jeonbongjun.jpg",
+  "./img/2026-12-29-snow.jpg",
+  "./img/2026-12-29-ftc.jpg",
+  "./img/2026-12-29-hwang.jpg",
+  "./img/2026-12-29-suwon.jpg"
 ];
 
 var OFFLINE_FALLBACK_HTML = [
