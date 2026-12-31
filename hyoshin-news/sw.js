@@ -3,7 +3,7 @@
    - 사진·아이콘·매니페스트: 저장된 것 먼저 주고, 뒤에서 조용히 새 사본으로 갱신
    - 새 호에 새 사진이 늘어도 처음 불러올 때 자동으로 저장됩니다.
 */
-var CACHE_VERSION = 25;
+var CACHE_VERSION = 26;
 var CACHE_NAME = "hyoshin-news-cache-v" + CACHE_VERSION;
 var CACHE_PREFIX = "hyoshin-news-cache-";
 var SCOPE = self.registration.scope;
@@ -152,32 +152,71 @@ self.addEventListener("fetch", function(event){
     (req.headers.get("accept") || "").indexOf("text/html") !== -1;
 
   if(isHTML){
-    event.respondWith(networkFirstHTML(req));
+    networkFirstHTML(event, req);
   }else{
     event.respondWith(staleWhileRevalidate(event, req));
   }
 });
 
-/* 1면 HTML: 온라인이면 항상 최신 호를 받아 저장, 오프라인이면 저장된 마지막 호 */
-async function networkFirstHTML(req){
-  var cache = await caches.open(CACHE_NAME);
-  try{
-    var res = await fetch(req, { cache: "no-store" });
+/* 1면 HTML: 온라인이면 3초 안에 최신 호를 받아 저장하고 보여 줌.
+   3초가 지나거나 실패하면 저장된 마지막 호를 바로 보여 주고(없으면 오프라인 안내),
+   뒤에서 늦게 받아진 최신 호가 성공하면 다음 열기를 위해 캐시만 조용히 갱신합니다. */
+var HTML_TIMEOUT_MS = 3000;
+var HTML_BACKGROUND_TIMEOUT_MS = 20000;
+
+function networkFirstHTML(event, req){
+  var cachePromise = caches.open(CACHE_NAME);
+  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var fetchInit = { cache: "no-store" };
+  if(controller) fetchInit.signal = controller.signal;
+
+  var networkPromise = fetch(req, fetchInit).then(function(res){
+    return (res && res.ok) ? res : null;
+  }).catch(function(){ return null; });
+
+  /* 성공한 응답은 타임아웃 여부와 상관없이 캐시에 조용히 저장 */
+  var backgroundUpdate = networkPromise.then(function(res){
+    if(!res) return null;
+    return cachePromise.then(function(cache){
+      return cache.put(INDEX_URL, res.clone());
+    }).catch(function(){});
+  }).catch(function(){});
+
+  /* 3초 타임아웃 뒤에도 백그라운드 요청이 영원히 남지 않도록 타이머로 정리 */
+  var backgroundTimer = setTimeout(function(){
+    try{ if(controller) controller.abort(); }catch(e){}
+  }, HTML_BACKGROUND_TIMEOUT_MS);
+  backgroundUpdate.then(function(){ clearTimeout(backgroundTimer); });
+
+  var timeoutTimer = null;
+  var timeoutPromise = new Promise(function(resolve){
+    timeoutTimer = setTimeout(function(){ resolve(null); }, HTML_TIMEOUT_MS);
+  });
+
+  event.waitUntil(backgroundUpdate);
+
+  event.respondWith((async function(){
+    var cached = null;
+    try{
+      var cache = await cachePromise;
+      cached = await cache.match(INDEX_URL);
+      if(!cached) cached = await cache.match(new URL("./", SCOPE).href);
+      if(!cached) cached = await cache.match(req, { ignoreSearch: true });
+    }catch(e){}
+
+    var res = await Promise.race([networkPromise, timeoutPromise]);
+    clearTimeout(timeoutTimer);
+
     if(res && res.ok){
-      try{ await cache.put(INDEX_URL, res.clone()); }catch(e){}
+      await backgroundUpdate; /* 캐시 저장이 끝나면 그대로 반환 */
       return res;
     }
-    throw new Error("bad response");
-  }catch(e){
-    var cached = await cache.match(INDEX_URL);
-    if(!cached) cached = await cache.match(new URL("./", SCOPE).href);
-    if(!cached) cached = await cache.match(req, { ignoreSearch: true });
     if(cached) return cached;
     return new Response(OFFLINE_FALLBACK_HTML, {
       status: 200,
       headers: { "Content-Type": "text/html; charset=utf-8" }
     });
-  }
+  })());
 }
 
 /* 사진·아이콘 등: 저장된 것 먼저, 없으면 받아서 저장 */
