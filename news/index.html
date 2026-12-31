@@ -7758,7 +7758,6 @@ var EDITIONS = {
 
     renderStreak(key);
     buildEdList();
-    try{ sessionStorage.setItem("ynp_edition", key); }catch(e){}
     fitA4();
   }
 
@@ -7920,15 +7919,11 @@ var EDITIONS = {
     synth.addEventListener("voiceschanged", function(){ try{ synth.getVoices(); }catch(e){} });
   }
 
-  /* ── 시작 ───────────────────────────── */
-  var savedEd = null, savedTab = null;
-  try{
-    savedEd = sessionStorage.getItem("ynp_edition");
-    savedTab = sessionStorage.getItem("ynp_tab");
-  }catch(e){}
-  selectEdition(savedEd && EDITIONS[savedEd] ? savedEd : LATEST);
+  /* ── 시작: 열 때마다 항상 최신 호(오늘자) 1면으로 열기 ── */
+  try{ sessionStorage.removeItem("ynp_edition"); }catch(e){}
+  selectEdition(LATEST);
   renderBoard();
-  show(savedTab && views[savedTab] ? savedTab : "paper");
+  show("paper");
   fitA4();
 })();
 </script>
